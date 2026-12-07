@@ -1,36 +1,36 @@
 {
-  "lastUpdated": "2026-11-30",
+  "lastUpdated": "2026-12-07",
   "method": "Perplexity Sonar web research with citation validation (scripts/market-refresh.ts). Zillow excluded by policy.",
   "sourceNames": [
     "redfin.com",
     "realtor.com",
-    "movoto.com",
-    "marketreports.longrealty.com"
+    "homes.com",
+    "movoto.com"
   ],
   "counties": {
     "maricopa": {
-      "medianHomePrice": 499990,
-      "pricePerSqFt": 251,
-      "avgDaysOnMarket": 71,
+      "medianHomePrice": 448000,
+      "pricePerSqFt": 265,
+      "avgDaysOnMarket": 53,
       "inventoryLevel": "low",
       "marketTrend": "softening",
-      "yearOverYearChange": "0.0%",
-      "asOf": "2026-10",
+      "yearOverYearChange": "+1.2%",
+      "asOf": "2026-11",
       "confidence": "medium",
       "citations": [
-        "https://www.jaybrugroup.com/maricopa-county-housing-market-october-2026/",
-        "https://arizonahomesandcondos.com/arizona-market-reports/",
-        "https://blog.bluekeyhomebuyers.com/2026/11/13/title-closing-speed-arizona/",
-        "https://www.bestwestagent.com/phoenix-metro-market-updates/",
-        "https://dianaramirezrealestate.com/blog/phoenix-market-snapshot-october-2026/"
+        "https://www.therfgaz.com/blog/november-2026-maricopa-county-real-estate-market-update",
+        "https://www.dgpaz.com/market-reports/maricopa-county-arizona/",
+        "https://www.thewestvalleyhometeam.com/listings/county/Maricopa/home-values/",
+        "https://azflat.com/blog/phoenix-real-estate-market-november-2026",
+        "https://www.therfgaz.com/blog/october-2026-maricopa-county-real-estate-market-update-1"
       ],
-      "narrative": "Maricopa County home prices were essentially flat in October 2026, with a median sales price of just under $500,000, while active inventory rose 11.6% year over year to 16,708 homes and supply increased to 4.3 months.[1][2] Buyer activity weakened: closed sales fell 18.2% to 3,214 and pending sales dropped 46.2% to 2,147, giving buyers more leverage while sellers faced slower demand.[1][2] Affordability also deteriorated, with the affordability index declining from 76 to 70, meaning the median household income covered 70% of the income needed for a median-priced home.[2] Local demand continues to receive support from semiconductor and data-center development, with about 189,000 semiconductor-related jobs in the Phoenix region, while population growth has slowed and roughly 16,000 apartment units are in the construction pipeline.[3]",
+      "narrative": "In October 2026, Maricopa County home prices were broadly flat to slightly lower: the median single-family sales price was $499,990, essentially unchanged year over year, while another ARMLS-based measure put the median at $440,050, down 2.2% from September.[2][4] Inventory increased, with 16,708 single-family homes for sale, 11.6% more than a year earlier, and 4.3 months of supply, up from 3.8 months.[5] Buyer activity weakened: closed sales fell 18.2% year over year to 3,214, while higher supply gave buyers more negotiating leverage.[5] The cited reports attribute the slowdown primarily to mortgage rates rising to 7.57% by early October; the available results do not provide a current, citable figure for employer activity, construction, or migration.[10]",
       "narrativeCitations": [
-        "https://www.mercedsunstar.com/news/nation-world/national/article317794437.html",
-        "https://voce.com/@joshjohnson/arizona-housing-market-2026-actually-happening-6gvgy1",
+        "https://www.therfgaz.com/blog/october-2026-maricopa-county-real-estate-market-update-1",
         "https://www.jaybrugroup.com/maricopa-county-housing-market-october-2026/",
-        "https://azflat.com/blog/armls-october-2026-market-report",
-        "https://denisehurd.com/blog/are-phoenix-home-prices-dropping-in-2026/"
+        "https://www.therfgaz.com/blog/november-2026-maricopa-county-real-estate-market-update",
+        "https://www.bestscottsdaleagent.com/blog/tale-of-two-markets-why-national-and-arizona-housing-data-tell-opposite-stories",
+        "https://phoenixagentmagazine.com/2026/11/11/maricopa-county-report-oct-26/"
       ],
       "history": [
         {
@@ -92,6 +92,10 @@
         {
           "month": "2026-10",
           "medianHomePrice": 473939
+        },
+        {
+          "month": "2026-11",
+          "medianHomePrice": 448000
         }
       ]
     },
@@ -151,28 +155,28 @@
       ]
     },
     "pima": {
-      "medianHomePrice": 353810,
+      "medianHomePrice": 348000,
       "pricePerSqFt": 219,
       "avgDaysOnMarket": 35,
       "inventoryLevel": "balanced",
       "marketTrend": "softening",
-      "yearOverYearChange": "-1.4%",
+      "yearOverYearChange": "-0.6%",
       "asOf": "2026-10",
       "confidence": "medium",
       "citations": [
-        "https://www.redfin.com/county/223/AZ/Pima-County/page-12",
-        "https://www.tucsonrealtors.org/wp-content/uploads/MLSSAZ-All-Oct-2026.pdf",
+        "https://bigdecisions.app/learn/tucson-az",
+        "https://www.lintonglobalsolutions.com/market-map/arizona/pima-county",
         "https://www.nestcash.co/research/arizona-home-price-run-up",
-        "https://www.tucsonrealtors.org/wp-content/uploads/MLSSAZ-TAR-Oct-2026.pdf",
+        "https://www.tucson-re.com/blog/tucson-housing-market-report-november-2026/",
         "https://southwestlifestyles.com/why-did-pima-county-home-sales-fall-25-while-prices-rose.html"
       ],
-      "narrative": "Pima County’s median sale price was $353,810 in October 2026, down 1.4% year over year, while another local report recorded a $385,000 median for single-family homes, up 2.7% year over year.[1][4] Inventory has increased, with 3,789 single-family homes actively listed and 5.5 months of supply in October; a separate market measure reported 4.4 months of inventory, up from 3.3 months a year earlier.[4][3] Sales fell 25% year over year to 686 homes, indicating slower buyer activity and more choice for buyers, while sellers face longer marketing conditions.[4] Local economic development has generated more than $3.6 billion in investment, including 180 direct jobs and about 3,000 construction jobs, supporting employment-related housing demand.[8]",
+      "narrative": "Pima County’s residential market is showing stable to slightly declining prices: the October median sale price was $358,460, flat year over year, while the median asking price was $375,000, down 2.6% year over year.[2][3] Inventory has increased, with 4,237 homes for sale in October, up 6.3% from a year earlier, and 4.4 months of supply compared with 3.3 months previously.[6][8] Sales fell 17% year over year to 888 in October, giving buyers more selection and negotiating leverage as the market moves closer to balance.[2][8] Pima County added 35,767 jobs, while Redfin relocation data identified Tucson as an outflow destination from other Arizona metros, both notable factors for local housing demand.[9]",
       "narrativeCitations": [
-        "https://www.redfin.com/county/223/AZ/Pima-County/page-12",
-        "https://www.arizonaluxurypartners.com/blog/phoenix-home-sales-october-2026-market-trends",
-        "https://www.housingalerts.com/housing-market/arizona/pima-county/",
         "https://southwestlifestyles.com/why-did-pima-county-home-sales-fall-25-while-prices-rose.html",
-        "https://voce.com/@joshjohnson/arizona-housing-market-2026-actually-happening-6gvgy1"
+        "https://www.kyleberglund.com/community/blog/whats-happening-tucson-real-estate-october-2026",
+        "https://bigdecisions.app/learn/tucson-az",
+        "https://azflat.com/blog/tucson-real-estate-market-november-2026",
+        "https://www.oliverrealty.net/blog/2026/11/23/tucson-housing-market-week-of-november-23-2026"
       ],
       "history": [
         {
@@ -204,147 +208,147 @@
   },
   "cities": {
     "phoenix": {
-      "medianHomePrice": 450000,
-      "pricePerSqFt": 272,
-      "avgDaysOnMarket": 59,
+      "medianHomePrice": 484000,
+      "pricePerSqFt": 281,
+      "avgDaysOnMarket": 49,
       "marketType": "buyer",
-      "yearOverYearChange": "-0.07%",
-      "asOf": "2026-10",
+      "yearOverYearChange": "+1.2%",
+      "asOf": "2026-11",
       "confidence": "medium",
       "citations": [
-        "https://www.realtor.com/news/local/phoenix-az/real-estate-market-phoenix-az-october-2026/",
-        "https://pillarmortgagegroup.com/post/phoenix-housing-market-november-2026",
-        "https://urbanhouserealty.com/phoenix-real-estate-market-november-2026/",
-        "https://www.einpresswire.com/article/958557425/new-november-2026-data-phoenix-ends-october-with-5-2-months-of-supply-giving-buyers-more-choice",
-        "https://www.theholmgroupaz.com/phoenix-real-estate-market-update"
+        "https://www.redfin.com/city/14240/AZ/Phoenix/page-18",
+        "https://azflat.com/blog/phoenix-real-estate-market-november-2026",
+        "https://finviz.com/news/430464/2026-housing-markets-early-promise-gives-way-to-a-fall-slowdown-realtorcom-november-housing-report",
+        "https://www.redfin.com/city/14240/AZ/Phoenix/page-16",
+        "https://www.realtor.com/news/local/phoenix-az/real-estate-market-phoenix-az-october-2026/"
       ]
     },
     "scottsdale": {
-      "medianHomePrice": 964500,
-      "pricePerSqFt": 435,
-      "avgDaysOnMarket": 76,
-      "marketType": "buyer",
-      "yearOverYearChange": "+8.98%",
-      "asOf": "2026-10",
+      "medianHomePrice": 1200000,
+      "pricePerSqFt": 464,
+      "avgDaysOnMarket": 46,
+      "marketType": "seller",
+      "yearOverYearChange": "+5.5%",
+      "asOf": "2026-11",
       "confidence": "medium",
       "citations": [
-        "https://www.arizonaluxurypartners.com/blog/scottsdale-market-trends-october-2026",
-        "https://www.scottsdalerealtors.org/wp-content/uploads/2026/11/Scottsdale_Residential_Market_Report_Oct-2026.pdf",
-        "https://templetonwalker.com/blog/what-scottsdales-fall-contract-numbers-say-about-its-winter-prices",
-        "https://www.arizonaluxurypartners.com/blog/scottsdale-85255-home-sales-recap-october-2026",
-        "https://www.redbarnhomebuyers.com/arizona/scottsdale/"
+        "https://www.historicphoenix.com/scottsdale-arizona-market-report/",
+        "https://jenkeenehomes.com/blog/are-scottsdale-home-prices-dropping",
+        "https://scottsdalerealestateassociates.com/scottsdale-housing-market-update-november-2026/",
+        "https://www.arizonaluxurypartners.com/scottsdale-az-housing-market",
+        "https://merrittestatesaz.com/blog/what-a-carefree-asking-price-means-this-winter"
       ]
     },
     "mesa": {
-      "medianHomePrice": 499000,
-      "pricePerSqFt": 263,
-      "avgDaysOnMarket": 50,
+      "medianHomePrice": 486250,
+      "pricePerSqFt": 266,
+      "avgDaysOnMarket": 65,
       "marketType": "buyer",
+      "yearOverYearChange": "-0.8%",
+      "asOf": "2026-11",
+      "confidence": "medium",
+      "citations": [
+        "https://denisehurd.com/blog/moving-to-mesa-az-what-you-should-know-before-making-the-move/",
+        "https://denisehurd.com/blog/what-does-your-money-buy-in-mesa-az/",
+        "https://azandrea.com/mesa-az-housing-market-november-2026/",
+        "https://www.wowktv.com/business/press-releases/cision/20261207LA12797/2026-housing-markets-early-promise-gives-way-to-a-fall-slowdown-realtor-com-november-housing-report",
+        "https://lowerypremier.com/blog/dobson-ranch-now-outprices-red-mountain-ranch-per-square-foot-heres-why-thats-not-a-verdict"
+      ]
+    },
+    "chandler": {
+      "medianHomePrice": 524950,
+      "pricePerSqFt": 292,
+      "avgDaysOnMarket": 73,
+      "marketType": "balanced",
+      "yearOverYearChange": "-2.2%",
+      "asOf": "2026-11",
+      "confidence": "medium",
+      "citations": [
+        "https://livelovelaughchandleraz.com/2026-november-chandler-az-market-report/",
+        "https://www.findazvalleyhomes.com/chandler-az-housing-market/",
+        "https://sharpdwellings.com/blog/selling-your-home-during-the-holidays-in-mesa-and-the-east-valley-list-now-pause-or-wait-for-january",
+        "https://pontikasteam.com/blog/november-market-reportty",
+        "https://www.theholmgroupaz.com/chandler-real-estate-market-update"
+      ]
+    },
+    "gilbert": {
+      "medianHomePrice": 579000,
+      "pricePerSqFt": 295,
+      "avgDaysOnMarket": 71,
+      "marketType": "balanced",
+      "yearOverYearChange": null,
+      "asOf": "2026-10",
+      "confidence": "medium",
+      "citations": [
+        "https://phoenix-public.stats.showingtime.com/docs/lmu/2026-10/x/Gilbert?src=page",
+        "https://dougsellsphx.com/zip/85296",
+        "https://www.realtor.com/realestateandhomes-detail/21407-S-154th-St_Gilbert_AZ_85298_M27906-34657",
+        "https://sellingphoenixaz.net/post/housing-market-forecast-gilbert",
+        "https://www.findazvalleyhomes.com/gilbert-az-housing-market/"
+      ]
+    },
+    "tempe": {
+      "medianHomePrice": 490000,
+      "pricePerSqFt": 293,
+      "avgDaysOnMarket": 47,
+      "marketType": "buyer",
+      "yearOverYearChange": "-4.8%",
+      "asOf": "2026-11",
+      "confidence": "medium",
+      "citations": [
+        "https://www.prostarrealty.com/tempe-market-report/",
+        "https://www.theholmgroupaz.com/tempe-real-estate-market-update",
+        "https://www.dgpaz.com/market-reports/maricopa-county-arizona/",
+        "https://www.mynestaz.com/blog/coffee-at-the-nest-november-2026",
+        "https://azandrea.com/tempe-housing-market-november-2026/"
+      ]
+    },
+    "glendale": {
+      "medianHomePrice": 408000,
+      "pricePerSqFt": 224,
+      "avgDaysOnMarket": 56,
+      "marketType": "balanced",
       "yearOverYearChange": null,
       "asOf": "2026-11",
       "confidence": "medium",
       "citations": [
-        "https://www.redbarnhomebuyers.com/arizona/mesa/",
-        "https://www.historicphoenix.com/mesa-arizona-market-report/",
-        "https://www.housingalerts.com/housing-market/zip/85210/",
-        "https://www.housingalerts.com/housing-market/zip/85202/",
-        "https://azandrea.com/mesa-az-housing-market-november-2026/"
-      ]
-    },
-    "chandler": {
-      "medianHomePrice": 535000,
-      "pricePerSqFt": 300,
-      "avgDaysOnMarket": 56,
-      "marketType": "balanced",
-      "yearOverYearChange": "-7.4%",
-      "asOf": "2026-11",
-      "confidence": "medium",
-      "citations": [
-        "https://danielbarash.com/blog/chandler-housing-market-update-november-2026",
-        "https://www.sweephoenixazhomes.com/market-trends/2026-october-chandler-az-housing-market-update/",
-        "https://www.findazvalleyhomes.com/chandler-az-housing-market/",
-        "https://bradenazhomes.com/blog/how-chandler-resale-homes-stack-up-against-queen-creeks-builder-deals-this-winter",
-        "https://dougsellsphx.com/zip/85224"
-      ]
-    },
-    "gilbert": {
-      "medianHomePrice": 624990,
-      "pricePerSqFt": 270,
-      "avgDaysOnMarket": 61,
-      "marketType": "buyer",
-      "yearOverYearChange": "+5.4%",
-      "asOf": "2026-11",
-      "confidence": "medium",
-      "citations": [
-        "https://activerain.com/blogsview/5956709/a-look-back---valley-stats-for-gilbert-ariz--27----yourvalleyproperty",
-        "https://www.yourvalley.net/gilbert-independent/stories/gilbert-home-sales-decline-in-third-quarter,744303",
-        "https://www.lovingphoenixrealty.com/marketreport/?city=Gilbert&mo_neighborhood=Crossroads&subdivision=all&type=res&type=con&type=twn&list_price_min=all&list_price_max=all&sold_within=6&area_min=all&area_max=all&beds_min=all&beds_max=all&baths_min=all&lot_size_min=all&new_construction=all&year_built_min=all&short_sale=all&foreclosure=all&stories_max=all&garage_spaces_min=all&parking_features=all&pool=all&community_features=all&property_desc=all&land_features=all&elementary_school=all&middle_school=all&high_school=all&school_district=all&age_restricted=all&hoa=all",
-        "https://www.housingalerts.com/housing-market/zip/85297/",
-        "https://www.housingalerts.com/housing-market/zip/85234/"
-      ]
-    },
-    "tempe": {
-      "medianHomePrice": 500000,
-      "pricePerSqFt": 299,
-      "avgDaysOnMarket": 65,
-      "marketType": "buyer",
-      "yearOverYearChange": "-6.2%",
-      "asOf": "2026-10",
-      "confidence": "medium",
-      "citations": [
-        "https://www.sweephoenixazhomes.com/market-trends/2026-october-tempe-az-housing-market-update/",
-        "https://www.redbarnhomebuyers.com/arizona/tempe/",
-        "https://phoenix-public.stats.showingtime.com/docs/lmu/x/Tempe",
-        "https://bendergroupaz.com/phoenix-housing-market-report/",
-        "https://lyndsayclark.com/neighborhoods/tempe/selling"
-      ]
-    },
-    "glendale": {
-      "medianHomePrice": 420000,
-      "pricePerSqFt": 247,
-      "avgDaysOnMarket": 60,
-      "marketType": "balanced",
-      "yearOverYearChange": "+0.0%",
-      "asOf": "2026-10",
-      "confidence": "high",
-      "citations": [
-        "https://phoenix-public.stats.showingtime.com/docs/lmu/rpt_1670665?src=list",
-        "https://www.historicphoenix.com/glendale-arizona-market-report/",
-        "https://mardellirealestate.com/blog/choosing-between-a-condo-and-a-house-in-glendale-this-winter",
-        "https://phoenix-public.stats.showingtime.com/docs/lmu/x/Glendale",
-        "https://bendergroupaz.com/phoenix-housing-market-report/"
+        "https://www.redfin.com/city/7102/AZ/Glendale/page-20",
+        "https://insider.realty/glendale/market-report/2026-11/",
+        "https://www.redfin.com/city/7102/AZ/Glendale/page-18",
+        "https://www.redfin.com/city/7102/AZ/Glendale/page-19",
+        "https://www.redfin.com/city/7102/AZ/Glendale/page-24"
       ]
     },
     "peoria": {
-      "medianHomePrice": 515000,
+      "medianHomePrice": 530000,
       "pricePerSqFt": null,
-      "avgDaysOnMarket": 76,
-      "marketType": "buyer",
-      "yearOverYearChange": "-2.7%",
+      "avgDaysOnMarket": 73,
+      "marketType": "balanced",
+      "yearOverYearChange": "+0.2%",
       "asOf": "2026-10",
       "confidence": "medium",
       "citations": [
-        "https://www.redbarnhomebuyers.com/arizona/peoria/",
-        "https://jansellsaz.com/areas-we-serve/peoria-real-estate-agent/market/",
-        "https://terishepherd.com/blog/peoria-market-update-october-2026/",
-        "https://premierrealtyaz.com/blog/listing-your-peoria-home-in-december-or-january-what-last-winter-shows",
-        "https://clearlysold.com/post/west-valley-market-development-briefing-december-2026/"
+        "https://terishepherd.com/market-report/",
+        "https://veteransnationalmortgage.com/va-loan-limits/arizona/peoria/",
+        "https://azflat.com/arizona/peoria-flat-fee-mls",
+        "https://phoenix-public.stats.showingtime.com/docs/lmu/x/Peoria?src=page",
+        "https://mdreteam.com/category/peoria-real-estate/"
       ]
     },
     "surprise": {
-      "medianHomePrice": 430000,
+      "medianHomePrice": 425694,
       "pricePerSqFt": null,
-      "avgDaysOnMarket": 81,
+      "avgDaysOnMarket": null,
       "marketType": "balanced",
-      "yearOverYearChange": "+1.8%",
+      "yearOverYearChange": "+1.4%",
       "asOf": "2026-10",
       "confidence": "medium",
       "citations": [
-        "https://www.scottschulte.com/marketreport/?city=Surprise&beds_min=3&baths_min=4&list_price_min=774500&list_price_max=874500&sort_latest=true",
-        "https://www.redfin.com/city/18267/AZ/Surprise/page-28",
+        "https://www.rosiearmenta.com/listings/city/Surprise/home-values/",
         "https://clearlysold.com/post/west-valley-market-development-briefing-december-2026/",
+        "https://www.scottschulte.com/marketreport/?city=Surprise&beds_min=3&baths_min=3&list_price_min=246950&list_price_max=346950&sort_latest=true",
         "https://www.housingalerts.com/housing-market/zip/85374/",
-        "https://www.jonahcoerealty.com/listings/city/Surprise/home-values/"
+        "https://icomps.io/markets/az/surprise/"
       ]
     },
     "goodyear": {
@@ -364,99 +368,99 @@
       ]
     },
     "avondale": {
-      "medianHomePrice": 419340,
-      "pricePerSqFt": null,
-      "avgDaysOnMarket": 81,
-      "marketType": "balanced",
-      "yearOverYearChange": "+0.1%",
-      "asOf": "2026-10",
+      "medianHomePrice": 410000,
+      "pricePerSqFt": 221,
+      "avgDaysOnMarket": 62,
+      "marketType": "buyer",
+      "yearOverYearChange": null,
+      "asOf": "2026-11",
       "confidence": "medium",
       "citations": [
+        "https://www.rosiearmenta.com/listings/city/Avondale/home-values/",
         "https://www.housingalerts.com/housing-market/zip/85392/",
-        "https://reyesteamaz.com/blog/avondales-prices-held-still-this-fall-heres-where-buyers-got-room-to-negotiate",
-        "https://azcoproperties.com/avondale-az-real-estate/",
-        "https://arizonaaaron.com/avondale-market-report",
-        "https://azbigmedia.com/real-estate/metro-phoenix-home-sales-drop-in-october-flattening-year-to-date-uptick/"
+        "https://www.redfin.com/AZ/Avondale/10929-W-2nd-St-85323/home/27731034",
+        "https://www.realtor.com/realestateandhomes-detail/12851-W-Buckeye-Rd_Avondale_AZ_85323_M19089-36460",
+        "https://reyesteamaz.com/blog/avondales-prices-held-still-this-fall-heres-where-buyers-got-room-to-negotiate"
       ]
     },
     "buckeye": {
-      "medianHomePrice": 400000,
-      "pricePerSqFt": 217,
-      "avgDaysOnMarket": 86,
+      "medianHomePrice": 399712,
+      "pricePerSqFt": 215,
+      "avgDaysOnMarket": 83,
       "marketType": "balanced",
-      "yearOverYearChange": "-2.0%",
+      "yearOverYearChange": "-0.1%",
       "asOf": "2026-10",
       "confidence": "medium",
       "citations": [
-        "https://realsanchez.com/blog/surprise-buckeye-housing-market-november-2026",
-        "https://www.lovingphoenixrealty.com/marketreport/?city=Buckeye&mo_neighborhood=Sunset%20Vista&subdivision=all&type=res&type=con&type=twn&list_price_min=all&list_price_max=all&sold_within=6&area_min=all&area_max=all&beds_min=all&beds_max=all&baths_min=all&lot_size_min=all&new_construction=all&year_built_min=all&short_sale=all&foreclosure=all&stories_max=all&garage_spaces_min=all&parking_features=all&pool=all&community_features=all&property_desc=all&land_features=all&elementary_school=all&middle_school=all&high_school=all&school_district=all&age_restricted=all&hoa=all",
-        "https://veteransnationalmortgage.com/va-loan-limits/arizona/buckeye/",
+        "https://www.rosiearmenta.com/listings/city/Buckeye/home-values/",
         "https://medranoaz.com/buckeye.html",
-        "https://phoenix-public.stats.showingtime.com/docs/lmu/x/Buckeye"
+        "https://www.redbarnhomebuyers.com/arizona/buckeye/",
+        "https://veteransnationalmortgage.com/va-loan-limits/arizona/buckeye/",
+        "https://www.movoto.com/buckeye-az/land/price-0-150000/"
       ]
     },
     "queen-creek": {
-      "medianHomePrice": 664990,
-      "pricePerSqFt": null,
-      "avgDaysOnMarket": 81,
-      "marketType": "balanced",
-      "yearOverYearChange": "+2.5%",
-      "asOf": "2026-10",
+      "medianHomePrice": 675000,
+      "pricePerSqFt": 259,
+      "avgDaysOnMarket": 96,
+      "marketType": "buyer",
+      "yearOverYearChange": "+0.7%",
+      "asOf": "2026-12",
       "confidence": "medium",
       "citations": [
-        "https://dougsellsphx.com/zip/85142",
-        "https://manaraproperties.com/sell-my-house-queen-creek/",
         "https://bigpicturerealestategroup.com/blog/what-queen-creeks-october-home-prices-leave-out",
-        "https://azandrea.com/queen-creek-housing-market-november-2026/",
-        "https://manaraproperties.com/blog/what-is-a-home-really-worth-in-queen-creek/"
+        "https://www.prostarrealty.com/queen-creek-market-report/",
+        "https://www.redpennyrealty.com/queen-creek-az-housing-data-hub/",
+        "https://www.findazvalleyhomes.com/queen-creek-az-housing-market/",
+        "https://azflat.com/arizona/queen-creek-flat-fee-mls"
       ]
     },
     "paradise-valley": {
-      "medianHomePrice": 4234000,
-      "pricePerSqFt": 1050,
-      "avgDaysOnMarket": 54,
+      "medianHomePrice": 3800000,
+      "pricePerSqFt": 844,
+      "avgDaysOnMarket": null,
       "marketType": "buyer",
-      "yearOverYearChange": "+17.4%",
-      "asOf": "2026-10",
+      "yearOverYearChange": "-0.4%",
+      "asOf": "2026-12",
       "confidence": "medium",
       "citations": [
-        "https://www.scottsdalerealtors.org/wp-content/uploads/2026/11/Paradise_Valley_Residential_Market_Report_Oct-2026.pdf",
-        "https://www.historicphoenix.com/paradise-valley-arizona-market-report/",
+        "https://www.arizonaluxurypartners.com/paradise-valley-az-housing-market",
         "https://luxhomesandland.com/market-notes/paradise-valley-arcadia-november-2026/",
-        "https://hoyt.homes/blog/reading-paradise-valleys-october-sales-before-a-winter-offer",
-        "https://sell48.com/blog/what-paradise-valleys-price-per-square-foot-is-really-measuring"
+        "https://paradisevalley.azluxeproperty.com/paradise-valley-market-reports/",
+        "https://www.livebetterinscottsdale.com/wp-content/uploads/2026/12/ILHM_Luxury_Report_AZ_Paradise_Valley_Nov2026.pdf",
+        "https://www.lovingphoenixrealty.com/marketreport/?city=Paradise%20Valley&mo_neighborhood=Paradise%20Valley&subdivision=all&type=res&type=con&type=twn&list_price_min=all&list_price_max=all&sold_within=6&area_min=all&area_max=all&beds_min=all&beds_max=all&baths_min=all&lot_size_min=all&new_construction=all&year_built_min=all&short_sale=all&foreclosure=all&stories_max=all&garage_spaces_min=all&parking_features=all&pool=all&community_features=all&property_desc=all&land_features=all&elementary_school=all&middle_school=all&high_school=all&school_district=all&age_restricted=all&hoa=all"
       ]
     },
     "fountain-hills": {
-      "medianHomePrice": 711635,
+      "medianHomePrice": 709500,
       "pricePerSqFt": 322,
       "avgDaysOnMarket": 63,
-      "marketType": "seller",
+      "marketType": "balanced",
       "yearOverYearChange": "+1.9%",
       "asOf": "2026-10",
       "confidence": "medium",
       "citations": [
-        "https://www.arizonaluxurypartners.com/blog/fountain-hills-85268-home-sales-recap-october-2026",
-        "https://www.scottsdalerealtors.org/wp-content/uploads/2026/11/Fountain_Hills_Residential_Market_Report_Oct-2026.pdf",
-        "https://jenkeenehomes.com/blog/fountain-hills-housing-market",
-        "https://aaronbenson.com/areas/fountain-hills/",
-        "https://www.arizonaluxurypartners.com/blog/fountain-hills-home-prices-flat-three-years-november-2026"
+        "https://scottsdalerealtors.org/wp-content/uploads/2026/11/Fountain_Hills_Residential_Market_Report_Oct-2026.pdf",
+        "https://www.arizonaluxurypartners.com/blog/fountain-hills-homes-under-1-million-buyers-november-2026",
+        "https://www.housingalerts.com/housing-market/zip/85268/",
+        "https://www.realtor.com/realestateandhomes-detail/11220-N-Garland-Cir_Fountain-Hills_AZ_85268_M92100-47454",
+        "https://www.arizonaluxurypartners.com/blog/fountain-hills-luxury-homes-over-1-5-million-november-2026"
       ]
     },
     "cave-creek": {
-      "medianHomePrice": 870000,
+      "medianHomePrice": 869250,
       "pricePerSqFt": 357,
-      "avgDaysOnMarket": 61,
-      "marketType": "seller",
-      "yearOverYearChange": "+1.7%",
+      "avgDaysOnMarket": 58,
+      "marketType": "balanced",
+      "yearOverYearChange": "+5.4%",
       "asOf": "2026-11",
       "confidence": "medium",
       "citations": [
-        "https://dougsellsphx.com/cave-creek",
-        "https://valleyhomesaz.com/blog/carefree-az-home-buyers-guide",
-        "https://www.arizonaluxurypartners.com/blog/cave-creek-moving-from-colorado-november-2026",
-        "https://aaronbenson.com/areas/cave-creek-carefree/",
-        "https://www.theholmgroupaz.com/cave-creek-real-estate-market-update"
+        "https://www.arizonaluxurypartners.com/blog/cave-creek-home-prices-10-year-trend-november-2026",
+        "https://www.theholmgroupaz.com/cave-creek-real-estate-market-update",
+        "https://www.scottsdalerealtors.org/wp-content/uploads/2026/11/Cave_Creek_Residential_Market_Report_Oct-2026.pdf",
+        "https://azuniquehomes.com/blog/where-a-cave-creek-horse-property-lets-you-ride",
+        "https://www.arizonaluxurypartners.com/blog/cave-creek-85331-home-sales-recap-october-2026"
       ]
     },
     "carefree": {
@@ -492,19 +496,19 @@
       ]
     },
     "litchfield-park": {
-      "medianHomePrice": 535000,
-      "pricePerSqFt": 235,
-      "avgDaysOnMarket": 73,
+      "medianHomePrice": 547500,
+      "pricePerSqFt": null,
+      "avgDaysOnMarket": 74,
       "marketType": "buyer",
-      "yearOverYearChange": null,
-      "asOf": "2026-11",
+      "yearOverYearChange": "+0.5%",
+      "asOf": "2026-10",
       "confidence": "medium",
       "citations": [
-        "https://azcoproperties.com/litchfield-park-az-real-estate/",
-        "https://www.arizonaluxurypartners.com/litchfield-park-homes-for-sale",
+        "https://www.rosiearmenta.com/listings/city/Litchfield-Park/home-values/",
+        "https://www.thewestvalleyhometeam.com/dreaming-summit-litchfield-park-az-real-estate-market-report/",
         "https://www.housingalerts.com/housing-market/zip/85340/",
-        "https://phoenix-public.stats.showingtime.com/docs/lmu/rpt_1670644?src=list",
-        "https://www.thewestvalleyhometeam.com/renaissance-villas-on-the-park-condominiums-litchfield-park-az-real-estate-market-report/"
+        "https://www.redfin.com/zipcode/85340/filter/include=sold-3mo",
+        "https://dougsellsphx.com/market-2026-10"
       ]
     },
     "tolleson": {
@@ -524,19 +528,19 @@
       ]
     },
     "el-mirage": {
-      "medianHomePrice": 340000,
-      "pricePerSqFt": 221,
-      "avgDaysOnMarket": 51,
-      "marketType": "balanced",
-      "yearOverYearChange": "-6.4%",
-      "asOf": "2026-11",
+      "medianHomePrice": 337369,
+      "pricePerSqFt": null,
+      "avgDaysOnMarket": 48,
+      "marketType": "buyer",
+      "yearOverYearChange": "-2.21%",
+      "asOf": "2026-10",
       "confidence": "medium",
       "citations": [
-        "https://www.desmoinesregister.com/press-release/story/157369/new-november-2026-data-phoenix-ends-october-with-5-2-months-of-supply-giving-buyers-more-choice/",
-        "https://realsanchez.com/blog/el-mirage-glendale-az-community-guide",
-        "https://www.denverpost.com/2026/11/27/car-october-mountain-report-real-estate-voices/",
-        "https://www.yourvalley.net/gilbert-independent/stories/gilbert-home-sales-decline-in-third-quarter,744303",
-        "https://azcoproperties.com/el-mirage-az-real-estate/"
+        "https://www.rosiearmenta.com/listings/city/El-Mirage/home-values/",
+        "https://flipruns.com/blog/fix-and-flip-in-phoenix-timing-the-cooling-market-in-2026",
+        "https://sialim.com/zip/85335/",
+        "https://www.redfin.com/zipcode/85340/filter/include=sold-3mo",
+        "https://theravenscroftgroup.com/blog/phoenix-housing-market-update-year-end-2026"
       ]
     },
     "youngtown": {
@@ -556,67 +560,67 @@
       ]
     },
     "sun-city": {
-      "medianHomePrice": 265000,
-      "pricePerSqFt": 178,
-      "avgDaysOnMarket": 67,
+      "medianHomePrice": 257475,
+      "pricePerSqFt": null,
+      "avgDaysOnMarket": 75,
       "marketType": "buyer",
       "yearOverYearChange": null,
-      "asOf": "2026-11",
+      "asOf": "2026-10",
       "confidence": "medium",
       "citations": [
-        "https://azcoproperties.com/sun-city-west-az-real-estate/",
-        "https://www.arizonaluxurypartners.com/sun-city-homes-for-sale",
-        "https://www.prostarrealty.com/sun-city-market-report/",
-        "https://azflat.com/blog/armls-october-2026-market-report",
-        "https://soldsuncityorovalley.com/pdf/market-data/2026/sun-city-oro-valley-community-and-homes-for-sale-november-2026-market-report.pdf"
+        "https://justjarl.com/sun-city-festival-home-prices/",
+        "https://www.oliverrealty.net/blog/2026/11/27/tucson-55-plus-communities-compared",
+        "https://soldsuncityorovalley.com/pdf/market-data/2026/sun-city-oro-valley-community-and-homes-for-sale-november-2026-market-report.pdf",
+        "https://justjarl.com/sun-city-anthem-home-prices/",
+        "https://dhrealtor.com/blog/sun-city-grand-housing-market-numbers-november-2026/"
       ]
     },
     "sun-city-west": {
       "medianHomePrice": 372000,
       "pricePerSqFt": null,
       "avgDaysOnMarket": 57,
-      "marketType": "buyer",
+      "marketType": "seller",
       "yearOverYearChange": null,
-      "asOf": "2026-10",
+      "asOf": "2026-11",
       "confidence": "medium",
       "citations": [
-        "https://www.redfin.com/AZ/Sun-City-West/14113-W-Caballero-Dr-85375/home/28081218",
-        "https://www.redfin.com/AZ/Sun-City-West/23138-N-126th-Ln-85375/home/147919412",
-        "https://www.redfin.com/AZ/Sun-City-West/13233-W-Serenade-Cir-85375/home/28165452",
-        "https://www.redfin.com/AZ/Sun-City-West/20246-N-124th-Dr-85375/home/27459372",
-        "https://www.redfin.com/AZ/Sun-City-West/13502-W-Sky-Hawk-Dr-85375/home/27255095?msockid=3c7ad307bf736d1a18b7cb17be2d6cd8"
+        "https://www.realtor.com/realestateandhomes-detail/15018-W-Heritage-Dr_Sun-City-West_AZ_85375_M23422-00457",
+        "https://billfleck.com/sun-city-west",
+        "https://www.redfin.com/AZ/Sun-City-West/22119-N-Pedregosa-Dr-85375/home/27661409",
+        "https://www.longrealtyonline.com/MarketReportGenerate.asp?agent=2014025&Source=LRC&File=Q126_PHX",
+        "https://www.realtor.com/realestateandhomes-detail/15117-W-Heritage-Dr_Sun-City-West_AZ_85375_M19522-49634"
       ]
     },
     "wickenburg": {
-      "medianHomePrice": 395000,
-      "pricePerSqFt": null,
+      "medianHomePrice": 392000,
+      "pricePerSqFt": 258,
       "avgDaysOnMarket": 145,
       "marketType": "buyer",
-      "yearOverYearChange": null,
-      "asOf": "2026-09",
+      "yearOverYearChange": "+5.65%",
+      "asOf": "2026-11",
       "confidence": "medium",
       "citations": [
-        "https://conniejenson.com/blog/wickenburgs-prices-went-up-so-why-are-homes-taking-longer-to-sell",
-        "https://www.redfin.com/AZ/Wickenburg/746-N-Don-Frank-Ln-85390/home/49763205",
-        "https://www.redfin.com/AZ/Wickenburg/205-N-Stirrup-Dr-85390/home/27901001",
-        "https://www.redfin.com/AZ/Wickenburg/3275-Buckaroo-Ct-85390/home/167259692",
-        "https://www.redfin.com/AZ/Wickenburg/18730-W-Roper-RD-85390/home/207089928"
+        "https://themoderndesertgroup.com/blog/in-wickenburg-prices-are-up-and-overpriced-listings-still-sit",
+        "https://www.realtor.com/realestateandhomes-detail/190-Genung-Ave_Wickenburg_AZ_85390_M26560-08031",
+        "https://www.redfin.com/AZ/Wickenburg/200-Swilling-Ave-85390/home/27975788",
+        "https://wickenburgrealestate.com/blog/how-to-compare-new-and-resale-homes-at-wickenburg-ranch-this-winter",
+        "https://www.redfin.com/AZ/Wickenburg/185-Cavaness-Ave-85390/home/27629885"
       ]
     },
     "apache-junction": {
-      "medianHomePrice": 415909,
-      "pricePerSqFt": null,
-      "avgDaysOnMarket": null,
+      "medianHomePrice": 427187,
+      "pricePerSqFt": 266,
+      "avgDaysOnMarket": 41,
       "marketType": "balanced",
-      "yearOverYearChange": "-3.3%",
-      "asOf": "2026-09",
+      "yearOverYearChange": null,
+      "asOf": "2026-11",
       "confidence": "medium",
       "citations": [
-        "https://www.arizonaluxurypartners.com/apache-junction-homes-for-sale",
-        "https://azandrea.com/apache-junction-housing-market-november-2026/",
-        "https://dougsellsphx.com/zip/85140",
-        "https://www.movoto.com/apache-junction-az/bath-1-1/",
-        "https://icomps.io/markets/zip/85120/"
+        "https://www.thewestvalleyhometeam.com/marketreport/2tsg/",
+        "https://www.redpennyrealty.com/apache-junction-az-housing-data-hub/",
+        "https://www.realtor.com/realestateandhomes-detail/2199-W-Renaissance-Ave_Apache-Junction_AZ_85120_M25175-97703",
+        "https://www.housingalerts.com/housing-market/zip/85120/",
+        "https://azandrea.com/apache-junction-housing-market-november-2026/"
       ]
     },
     "gold-canyon": {
@@ -636,19 +640,19 @@
       ]
     },
     "san-tan-valley": {
-      "medianHomePrice": 419995,
-      "pricePerSqFt": 213,
-      "avgDaysOnMarket": 71,
+      "medianHomePrice": 434900,
+      "pricePerSqFt": 218,
+      "avgDaysOnMarket": 87,
       "marketType": "buyer",
       "yearOverYearChange": "+1.4%",
-      "asOf": "2026-11",
+      "asOf": "2026-12",
       "confidence": "medium",
       "citations": [
+        "https://www.5starpropertybrokers.com/listings/city/San-Tan-Valley/home-values/",
+        "https://www.redpennyrealty.com/san-tan-valley-az-housing-data-hub/",
         "https://azandrea.com/san-tan-valley-housing-market-november-2026/",
-        "https://www.findazvalleyhomes.com/san-tan-valley-az-housing-market/",
         "https://dougsellsphx.com/zip/85143",
-        "https://dougsellsphx.com/zip/85140",
-        "https://www.movoto.com/san-tan-valley-az/single-family/price-0-350000/"
+        "https://www.trulia.com/home/436-e-maddison-st-san-tan-valley-az-85140-67428241"
       ]
     },
     "florence": {
@@ -668,51 +672,51 @@
       ]
     },
     "maricopa-city": {
-      "medianHomePrice": 340000,
-      "pricePerSqFt": 177,
-      "avgDaysOnMarket": 93,
-      "marketType": "buyer",
-      "yearOverYearChange": "-3.3%",
-      "asOf": "2026-10",
+      "medianHomePrice": 346440,
+      "pricePerSqFt": 181,
+      "avgDaysOnMarket": 65,
+      "marketType": "balanced",
+      "yearOverYearChange": "-0.2%",
+      "asOf": "2026-11",
       "confidence": "medium",
       "citations": [
-        "https://www.therfgaz.com/blog/november-2026-maricopa-county-real-estate-market-update",
-        "https://arizonahomesandcondos.com/arizona-market-reports/",
-        "https://www.maricoparealestateagents.com/maricopa-real-estate-market/sold-homes-update-october-31-2026/",
-        "https://arizonahomesandcondos.com/arizona-housing-market-november-2026/",
-        "https://www.jaybrugroup.com/maricopa-county-housing-market-october-2026/"
+        "https://www.maricoparealestateagents.com/maricopa-real-estate-market/sold-homes-update-november-30-2026/",
+        "https://bigdecisions.app/learn/phoenix-az",
+        "https://www.nestcash.co/research/arizona-home-price-run-up",
+        "https://www.dgpaz.com/market-reports/maricopa-county-arizona/",
+        "https://www.maricoparealestateagents.com/maricopa-real-estate-market/sold-homes-update-november-14-2026/"
       ]
     },
     "casa-grande": {
-      "medianHomePrice": 324296,
-      "pricePerSqFt": 172,
-      "avgDaysOnMarket": 66,
-      "marketType": "seller",
-      "yearOverYearChange": "-0.22%",
-      "asOf": "2026-09",
-      "confidence": "medium",
-      "citations": [
-        "https://pillarmortgagegroup.com/post/first-time-home-buyer-casa-grande-az",
-        "https://www.redfin.com/AZ/Casa-Grande/2441-E-Durango-Dr-85194/home/27118493",
-        "https://www.homecashoffer.com/resources/how-long-to-sell-a-house-phoenix/",
-        "https://www.weichert.com/AZ/Pinal/Casa_Grande/?mls=171&maxpr=200&pg=9&sortby=Price",
-        "https://www.housingalerts.com/housing-market/arizona/casa-grande/"
-      ]
-    },
-    "coolidge": {
-      "medianHomePrice": 275000,
-      "pricePerSqFt": null,
-      "avgDaysOnMarket": 76,
+      "medianHomePrice": 330000,
+      "pricePerSqFt": 190,
+      "avgDaysOnMarket": 72,
       "marketType": "buyer",
-      "yearOverYearChange": "-10.2%",
+      "yearOverYearChange": null,
       "asOf": "2026-10",
       "confidence": "medium",
       "citations": [
+        "https://bigdecisions.app/learn/casa-grande-az",
+        "https://casagrandehomedata.com/",
+        "https://dougsellsphx.com/zip/85248",
+        "https://www.realtor.com/realestateandhomes-detail/2743-E-Turquoise-Trl_Casa-Grande_AZ_85194_M27162-65134",
+        "https://www.redfin.com/AZ/Casa-Grande/1656-E-Caballero-Dr-85122/home/206934080"
+      ]
+    },
+    "coolidge": {
+      "medianHomePrice": 274804,
+      "pricePerSqFt": null,
+      "avgDaysOnMarket": 76,
+      "marketType": "buyer",
+      "yearOverYearChange": "-6.13%",
+      "asOf": "2026-11",
+      "confidence": "medium",
+      "citations": [
         "https://www.realtor.com/realestateandhomes-detail/287-W-Granite-Ct_Coolidge_AZ_85128_M92375-29512",
-        "https://www.argohomesaz.com/coolidge-market-report/",
-        "https://arizonahomesandcondos.com/arizona-market-reports/",
-        "https://www.redfin.com/AZ/Coolidge/263-W-Paseo-Crossing-Ln-85128/home/162400072",
-        "https://seayora.com/housing/arizona/zip/85128"
+        "https://www.longrealtyonline.com/MarketReportGenerate.asp?agent=2014025&Source=LRC&File=Q126_PHX",
+        "https://www.redfin.com/city/4024/AZ/Coolidge/for-sale-by-owner",
+        "https://www.redfin.com/AZ/Coolidge/1382-W-Pinkley-Way-85128/home/162313150",
+        "https://www.redfin.com/AZ/Coolidge/4459-E-Saddleback-Rd-85128/home/26964649"
       ]
     },
     "eloy": {
@@ -732,51 +736,51 @@
       ]
     },
     "arizona-city": {
-      "medianHomePrice": 256000,
-      "pricePerSqFt": 165,
-      "avgDaysOnMarket": 62,
-      "marketType": "balanced",
-      "yearOverYearChange": "-1.6%",
-      "asOf": "2026-08",
-      "confidence": "high",
-      "citations": [
-        "https://www.redfin.com/city/21311/AZ/Arizona-City/housing-market",
-        "https://www.redfin.com/AZ/Arizona-City/10577-W-Fernando-Dr-85123/home/26869272",
-        "https://www.redfin.com/AZ/Arizona-City/14733-S-Diablo-Rd-85123/home/26975365",
-        "https://www.redfin.com/AZ/Arizona-City/10580-W-Monaco-Blvd-85123/home/27112093",
-        "https://www.redfin.com/city/14240/AZ/Phoenix/housing-market"
-      ]
-    },
-    "tucson": {
-      "medianHomePrice": 354900,
-      "pricePerSqFt": 223,
-      "avgDaysOnMarket": 52,
-      "marketType": "balanced",
-      "yearOverYearChange": "0.0%",
+      "medianHomePrice": 243331,
+      "pricePerSqFt": null,
+      "avgDaysOnMarket": 70,
+      "marketType": "buyer",
+      "yearOverYearChange": "-4.38%",
       "asOf": "2026-10",
       "confidence": "medium",
       "citations": [
-        "https://www.realtor.com/news/local/tucson-az/real-estate-market-tucson-az-october-2026/",
-        "https://housing-market.org/tucson-housing-market/",
-        "https://agentsgather.com/homes-for-sale/arizona/tucson/",
-        "https://premiertucsonhomes.com/tucsons-housing-market-pulse-october-2026-results/",
-        "https://static1.squarespace.com/static/6791a7edd781ef658a3f3572/t/6a7259e7cac10e7081b10b15/1785879015574/MarketReportQ226+(2).pdf"
+        "https://pulsereal.com/resources/blog/details/arizona-housing-market-november-2026/",
+        "https://www.sellmyhouse.co/resources/housing-market-data/",
+        "https://www.bestscottsdaleagent.com/blog/tale-of-two-markets-why-national-and-arizona-housing-data-tell-opposite-stories",
+        "https://azflat.com/blog/average-days-on-market-arizona-by-city-2026",
+        "https://www.azgat.com/blog/arizona-city-housing-market-breakdown-2026/"
+      ]
+    },
+    "tucson": {
+      "medianHomePrice": 308785,
+      "pricePerSqFt": 202,
+      "avgDaysOnMarket": 65,
+      "marketType": "balanced",
+      "yearOverYearChange": "-2.0%",
+      "asOf": "2026-10",
+      "confidence": "medium",
+      "citations": [
+        "https://www.realtor.com/news/local/tucson-az/real-estate-market-tucson-az-november-2026/",
+        "https://www.tucson-re.com/blog/tucson-housing-market-report-november-2026/",
+        "https://www.kxan.com/business/press-releases/cision/20261207LA12797/2026-housing-markets-early-promise-gives-way-to-a-fall-slowdown-realtor-com-november-housing-report",
+        "https://azflat.com/blog/tucson-real-estate-market-november-2026",
+        "https://bigdecisions.app/learn/tucson-az"
       ]
     },
     "oro-valley": {
       "medianHomePrice": 510000,
       "pricePerSqFt": 257,
       "avgDaysOnMarket": 48,
-      "marketType": "buyer",
+      "marketType": "balanced",
       "yearOverYearChange": "+3.0%",
       "asOf": "2026-10",
       "confidence": "medium",
       "citations": [
-        "https://app.liveby.com/reports/market-report/3Pg5PlqGNSWr2R",
+        "https://www.housingalerts.com/housing-market/zip/85737/",
+        "https://strattonhomes.net/tucson-housing-market-by-town/",
+        "https://pillarmortgagegroup.com/post/first-time-home-buyer-oro-valley-az",
         "https://tucsonhomesandlots.com/tucson-housing-market-report-october-2026/",
-        "https://www.trulia.com/home/13935-n-eddington-pl-oro-valley-az-85755-8604842",
-        "https://www.trulia.com/home/655-w-vistoso-highlands-dr-oro-valley-az-85755-8605730",
-        "https://www.redfin.com/AZ/Oro-Valley/933-W-Fox-Ridge-Ln-85737/home/50579549"
+        "https://www.oliverrealty.net/blog/2026/11/28/tucson-private-schools-vs-catalina-foothills-district"
       ]
     },
     "marana": {
@@ -812,19 +816,19 @@
       ]
     },
     "green-valley": {
-      "medianHomePrice": 310000,
-      "pricePerSqFt": 193,
-      "avgDaysOnMarket": 66,
+      "medianHomePrice": 276000,
+      "pricePerSqFt": 195,
+      "avgDaysOnMarket": 46,
       "marketType": "balanced",
-      "yearOverYearChange": "-4.6%",
-      "asOf": "2026-10",
+      "yearOverYearChange": null,
+      "asOf": "2026-11",
       "confidence": "medium",
       "citations": [
-        "https://marketreports.longrealty.com/r?boundary=638f8b43ad194f0008960894&agent=2010419",
-        "https://www.movoto.com/green-valley-az/p-2/",
-        "https://vegasrealtysearch.com/blog/green-valley-real-estate-2026",
-        "https://mzhomes.us/communities/green-valley/",
-        "https://tucsonhomesandlots.com/tucson-housing-market-report-october-2026/"
+        "https://www.realtorantonetteaguilar.com/listings/city/Green-Valley/home-values/",
+        "https://www.movoto.com/green-valley-az/p-3/",
+        "https://veteransnationalmortgage.com/va-loan-limits/arizona/green-valley/",
+        "https://www.redfin.com/city/23055/AZ/Green-Valley/page-11",
+        "https://mlssaz.com/wp-content/uploads/2026/11/MLSSAZ-All-Oct-2026.pdf"
       ]
     },
     "south-tucson": {
@@ -860,19 +864,19 @@
       ]
     },
     "vail": {
-      "medianHomePrice": 433698,
-      "pricePerSqFt": 206,
-      "avgDaysOnMarket": 97,
-      "marketType": "seller",
-      "yearOverYearChange": "+8.2%",
-      "asOf": "2026-10",
+      "medianHomePrice": 410000,
+      "pricePerSqFt": 204,
+      "avgDaysOnMarket": 90,
+      "marketType": "buyer",
+      "yearOverYearChange": "+1.3%",
+      "asOf": "2026-11",
       "confidence": "medium",
       "citations": [
-        "https://static1.squarespace.com/static/6791a7edd781ef658a3f3572/t/6a7259e7cac10e7081b10b15/1785879015574/MarketReportQ226+(2).pdf",
-        "https://www.movoto.com/vail-az/new-7/",
-        "https://veteransnationalmortgage.com/va-loan-limits/arizona/vail/",
-        "https://teamwoodall.com/wp-content/uploads/2026/08/Vail-August-2026-Market-Report.pdf",
-        "https://www.movoto.com/vail-az/new-construction/"
+        "https://www.tucson-re.com/blog/vail-az-housing-market-report-november-2026/",
+        "https://www.vailhomesandcondos.com/edwards-real-estate-market-report/",
+        "https://strattonhomes.net/tucson-housing-market-by-town/",
+        "https://www.vailhomesandcondos.com/sandstone-real-estate-market-report/",
+        "https://tucsonhelpusell.com/tucson-housing-market-local-vs-national/"
       ]
     }
   },
