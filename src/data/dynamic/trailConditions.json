@@ -1,240 +1,240 @@
 {
-  "lastUpdated": "2026-12-06",
+  "lastUpdated": "2026-12-07",
   "conditions": {
     "camelback-echo-canyon": {
       "status": "open",
       "note": "A direct check of the City of Phoenix's trail heat safety page today found no closure notice for Echo Canyon Trail (Source: City of Phoenix Parks and Recreation). A search today surfaced a Phoenix Parks news item about an Echo Canyon closure for unstable boulders, but that article is dated December 5, 2025, over a year old, and does not reflect current status. Echo Canyon is restricted 8am to 5pm only when the National Weather Service has issued an Excessive Heat Warning for Phoenix metro. A direct check of NWS active alerts for Arizona today found no excessive heat warning anywhere in the state; the only Maricopa County products are Flood Warnings tied to Salt and Verde River dam releases, now extended through December 7 at 11am (Source: National Weather Service, api.weather.gov). Hike before 7am or after 6pm and carry extra water.",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "camelback-cholla": {
       "status": "open",
       "note": "A direct check of the City of Phoenix's trail heat safety page today found no closure, construction, or active alert for Cholla Trail (Source: City of Phoenix Parks and Recreation); the same page lists Cholla as one of the trails restricted 8am to 5pm only when an NWS Excessive Heat Warning is active. A direct check of NWS active alerts for Arizona today found no excessive heat warning anywhere in the state (Source: National Weather Service, api.weather.gov). Hike before 7am or after 6pm and carry extra water.",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "piestewa-peak": {
       "status": "open",
       "note": "A direct check of the City of Phoenix's trail heat safety page today confirms the Piestewa Peak Summit Trail and associated trails are restricted 8am to 5pm only when the National Weather Service has an active Excessive Heat Warning, and found no other closure or alert (Source: City of Phoenix Parks and Recreation). A direct check of NWS active alerts for Arizona today found no excessive heat warning in effect (Source: National Weather Service, api.weather.gov). Hike before 7am or after 6pm and carry extra water.",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "south-mountain-mormon": {
       "status": "open",
       "note": "A direct check of the City of Phoenix's trail heat safety page today confirms Mormon Trail at South Mountain Park is restricted 8am to 5pm only when the National Weather Service has an active Excessive Heat Warning, and found no other reported closure (Source: City of Phoenix Parks and Recreation). A direct check of NWS active alerts for Arizona today found no excessive heat warning in effect, so the trail is open (Source: National Weather Service, api.weather.gov). Hike before 7am or after 6pm and carry extra water.",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "papago-hole-in-rock": {
       "status": "open",
       "note": "A search of City of Phoenix Parks and Recreation sources today found no reported closure for Hole-in-the-Rock Trail; posted hours remain 5am to 7pm at the trailhead and 5am to 11pm on the trail (Source: City of Phoenix Parks and Recreation). A direct check of NWS active alerts for Arizona today found no excessive heat warning and no flood watch or advisory covering this area; the active Maricopa County Flood Warnings are tied to Salt and Verde River dam releases and are now extended through December 7 at 11am (Source: National Weather Service, api.weather.gov).",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "double-butte-loop": {
       "status": "open",
       "note": "A search of City of Phoenix Parks and Recreation sources today found no closure reported for Double Butte Loop Trail or for Papago Park overall (Source: City of Phoenix Parks and Recreation). There are no trail markers at the start where the route intersects other Papago Park paths, so watch for signage. A direct check of NWS active alerts for Arizona today found no excessive heat warning in effect; today's active Maricopa County Flood Warnings are limited to the Salt and Verde Rivers from dam releases, which do not cover this trail (Source: National Weather Service, api.weather.gov).",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "lookout-mountain": {
       "status": "open",
       "note": "A search of City of Phoenix Parks and Recreation sources today found no current closure affecting this trail (Source: City of Phoenix Parks and Recreation). A direct check of NWS active alerts for Arizona today found no excessive heat warning for Phoenix metro (Source: National Weather Service, api.weather.gov). Hike before 7am or after 6pm and carry extra water.",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "usery-wind-cave": {
       "status": "open",
       "note": "A search of Maricopa County Parks sources today found no current alert naming Wind Cave Trail or Usery Mountain Regional Park; the prior Merkle and Vista trail closure for improvements ran only February 12 through March 12, 2026, and the countywide May 1 through September 30 fire ban season has also ended (Source: Maricopa County Parks and Recreation). A direct check of NWS active alerts for Arizona today found no excessive heat warning anywhere in the state (Source: National Weather Service, api.weather.gov). Call the Nature Center at 602-506-2930 to confirm current conditions before visiting.",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "pass-mountain": {
       "status": "open",
       "note": "A search of Maricopa County Parks sources today found no current alert naming Pass Mountain Trail or Usery Mountain Regional Park (Source: Maricopa County Parks and Recreation). A direct check of NWS active alerts for Arizona today found no excessive heat warning anywhere in the state (Source: National Weather Service, api.weather.gov). Call 602-506-2930 to confirm current conditions before visiting.",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "white-tank-waterfall": {
       "status": "open",
       "note": "A search of Maricopa County Parks sources today found that the Trailhead Staging Area closure for construction at White Tank Mountain Regional Park ran only April 13 through August 31, 2026, and has ended; no current alert names the Waterfall Trail, Ford Canyon, Mesquite Canyon, or Mule Deer Trail (Source: Maricopa County Parks and Recreation). This session could not reach the park's live alerts page directly today, so confirm by phone before visiting, especially since these canyon trails can carry flash runoff after rain. Call the park's Nature Center at 602-506-2930 ext. 5 to confirm current access.",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "estrella-competitive": {
       "status": "open",
       "note": "A search of Maricopa County Parks sources today found no current notice naming the Competitive Track or Estrella Mountain Regional Park beyond an older, dated trailhead closure tied to campground construction (Source: Maricopa County Parks and Recreation). Call 602-506-2930 to confirm before visiting during any event.",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "thunderbird-h3": {
       "status": "open",
       "note": "A search of City of Glendale Parks and Recreation sources today confirms trailhead closures remain in progress for the Thunderbird Conservation Park upgrade project, with the 59th Avenue trailhead closed April 6 through December 2026 and the 55th Avenue trailhead closed August 2026 through February 2027, dates subject to change. The city states explicitly that all trails remain open during this construction (Source: City of Glendale Parks and Recreation). Call the project hotline at 602-532-6250 to confirm current access before visiting.",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "victory-steps-verrado": {
       "status": "restricted",
       "note": "No official Town of Buckeye or Verrado Community Association page confirming current status was found in today's check; this remains a privately managed community feature rather than a municipal trail (Source: Town of Buckeye, unconfirmed; Verrado Community Association, unconfirmed). Third party trail guides continue to describe ongoing public use with no permits or fees, but none is an official access notice. It stays marked restricted out of caution until an official source confirms current access; visitors should verify through the Verrado community or HOA.",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "sunrise-peak": {
       "status": "open",
       "note": "A direct check of the City of Scottsdale's McDowell Sonoran Preserve page today found no closure or alert listed for Sunrise Trailhead; the only trailhead closure named on the page today is Tom's Thumb (Source: City of Scottsdale / McDowell Sonoran Preserve). Dogs should stay home when conditions will exceed 90F, and e-bikes are prohibited preserve wide. A direct check of NWS active alerts for Arizona today found no excessive heat warning for the Scottsdale area (Source: National Weather Service, api.weather.gov).",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "toms-thumb": {
       "status": "closed",
       "note": "The City of Scottsdale's McDowell Sonoran Preserve page, re-checked directly today, confirms Tom's Thumb Trailhead remains closed to all public access since Wednesday, November 18, 2026, while crews remove boulders that shifted after rain on saturated, unstable soil. The page states it will reopen upon successful completion of this work, with no reopening date given (Source: City of Scottsdale / McDowell Sonoran Preserve). This trailhead has no drinking water.",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "pinnacle-peak": {
       "status": "open",
       "note": "A search of City of Scottsdale Parks and Recreation sources today found no current closures, parking restrictions, or trail work notices for Pinnacle Peak Park (Source: City of Scottsdale Parks and Recreation). This trailhead is a separate municipal park from McDowell Sonoran Preserve. Dogs and bikes remain prohibited; stay alert for rattlesnakes and remain on the trail at all times.",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "gateway-loop": {
       "status": "open",
       "note": "A direct check of the City of Scottsdale's McDowell Sonoran Preserve page today found no closure or alert listed for Gateway Trailhead; the only trailhead closure named on the page today is Tom's Thumb (Source: City of Scottsdale / McDowell Sonoran Preserve). A direct check of NWS active alerts for Arizona today found no excessive heat warning for the Scottsdale area (Source: National Weather Service, api.weather.gov).",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "lost-dog-wash": {
       "status": "open",
       "note": "A direct check of the City of Scottsdale's McDowell Sonoran Preserve page today found no closure or alert for Lost Dog Wash Trailhead; the only trailhead closure named on the page today is Tom's Thumb (Source: City of Scottsdale / McDowell Sonoran Preserve). This trail follows a desert wash; turn back at any flowing water. A direct check of NWS active alerts for Arizona today found no excessive heat warning for the Scottsdale area (Source: National Weather Service, api.weather.gov).",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "browns-ranch": {
       "status": "restricted",
       "note": "The City of Scottsdale's McDowell Sonoran Preserve page, re-checked directly today, lists no active closure for Brown's Ranch Trailhead itself, but also contains no explicit statement that the trailhead has reopened from its upgrade project; an earlier anticipated late October 2026 grand reopening date is unconfirmed and now well passed (Source: City of Scottsdale / McDowell Sonoran Preserve). Status stays restricted rather than open until an official source explicitly confirms reopening. No street or neighborhood parking is permitted as a workaround. Other alternate access points are Pima-Dynamite, Fraesfield, and Granite Mountain trailheads; Fraesfield and Granite Mountain lack water. Call 480-312-7013 or email preserve@ScottsdaleAZ.gov to confirm current status before visiting.",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "cathedral-rock": {
       "status": "restricted",
       "note": "The Coconino National Forest's alerts page, checked directly today, still lists the Red Rock Ranger District flooding alert as active since November 2, 2026, stating many recreation sites are closed for safety and advising visitors to avoid closed areas, with no reopening date given. Fire danger for the district remains Low with no fire restrictions in effect. No closure order names Cathedral Rock Trail specifically, but it stays marked restricted out of caution while the district wide flood alert remains active. A Red Rock Pass is required for trailhead parking. Call the Red Rock Ranger District at 928-203-2900 before visiting (Source: Coconino National Forest).",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "devils-bridge": {
       "status": "restricted",
       "note": "The Coconino National Forest's alerts page, checked directly today, still lists the Red Rock Ranger District flooding alert as active since November 2, 2026, with no reopening date given. Fire danger remains Low with no fire restrictions in effect. No closure order names Devil's Bridge Trail No. 120 specifically, but the unpaved Dry Creek Road access crosses washes that may still be affected by flooding, so it stays marked restricted out of caution. Call the Red Rock Ranger District at 928-203-2900 before visiting (Source: Coconino National Forest).",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "bell-rock-courthouse": {
       "status": "restricted",
       "note": "The Coconino National Forest's alerts page, checked directly today, still lists the Red Rock Ranger District flooding alert as active since November 2, 2026, with no reopening date given. Fire danger remains Low with no fire restrictions in effect. This trailhead sits along SR 179 in the Village of Oak Creek, an area with reported flood impacts, so it stays marked restricted out of caution. Call the Red Rock Ranger District at 928-203-2900 before visiting (Source: Coconino National Forest).",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "boynton-canyon": {
       "status": "restricted",
       "note": "The Coconino National Forest's alerts page, checked directly today, still lists the Red Rock Ranger District flooding alert as active since November 2, 2026, with no reopening date given. Fire danger remains Low with no fire restrictions in effect. Boynton Canyon Trail No. 47 carries no closure order found today, but it enters a canyon with burn scar terrain upstream, raising flood risk further, so it stays marked restricted out of caution. Call the Red Rock Ranger District at 928-203-2900 before visiting (Source: Coconino National Forest).",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "fay-canyon": {
       "status": "restricted",
       "note": "The Coconino National Forest's alerts page, checked directly today, still lists the Red Rock Ranger District flooding alert as active since November 2, 2026, with no reopening date given. Fire danger remains Low with no fire restrictions in effect. Fay Canyon Trail No. 53 carries no closure order found today, but it enters a canyon with burn scar terrain upstream, raising flood risk further, so it stays marked restricted out of caution. Call the Red Rock Ranger District at 928-203-2900 before visiting (Source: Coconino National Forest).",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "soldier-pass": {
       "status": "restricted",
       "note": "The Coconino National Forest's alerts page, checked directly today, still lists the Red Rock Ranger District flooding alert as active since November 2, 2026, with no reopening date given. Fire danger remains Low with no fire restrictions in effect. Soldier Pass Trail No. 66 carries no specific closure order found today, but its seasonal pools and washes can rise quickly after flooding, and access normally runs on a shuttle system with private vehicle parking otherwise closed. A Red Rock Pass is required. It stays marked restricted out of caution. Call the Red Rock Ranger District at 928-203-2900 before visiting (Source: Coconino National Forest).",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "bear-mountain": {
       "status": "restricted",
       "note": "The Coconino National Forest's alerts page, checked directly today, still lists the Red Rock Ranger District flooding alert as active since November 2, 2026, with no reopening date given. Fire danger remains Low with no fire restrictions in effect. Bear Mountain Trail carries no specific closure order found today. This is a steep, fully exposed trail with added runoff risk from recent flooding, so it stays marked restricted out of caution. Call the Red Rock Ranger District at 928-203-2900 before visiting (Source: Coconino National Forest).",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "airport-mesa": {
       "status": "restricted",
       "note": "The Coconino National Forest's alerts page, checked directly today, still lists the Red Rock Ranger District flooding alert as active since November 2, 2026, with no reopening date given. Fire danger remains Low with no fire restrictions in effect. Airport Mesa carries no specific closure order found today. A Red Rock Pass is required for parking at either the loop or vortex trailhead lots. It stays marked restricted out of caution. Call the Red Rock Ranger District at 928-203-2900 before visiting (Source: Coconino National Forest).",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "mescal-courthouse": {
       "status": "restricted",
       "note": "The Coconino National Forest's alerts page, checked directly today, still lists the Red Rock Ranger District flooding alert as active since November 2, 2026, with no reopening date given. Fire danger remains Low with no fire restrictions in effect. Mescal Trail No. 174C carries no specific closure order found today, but its Dry Creek Road access crosses washes that may still be affected by flooding, so it stays marked restricted out of caution. Call the Red Rock Ranger District at 928-203-2900 before visiting (Source: Coconino National Forest).",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "west-fork-oak-creek": {
       "status": "closed",
       "note": "West Fork Trail No. 108 and the Call of the Canyon Picnic Site remain closed under the Coconino National Forest's West Fork Temporary Area Closure, Forest Order #03-04-00-26-09, addressing rockfall and flood debris hazard in the West Fork watershed tied to the Pocket Fire. The forest's alerts page, checked directly today, confirms this closure remains active, extended through February 27, 2027, with no estimated reopening before that date. Call the Red Rock Ranger District at 928-203-2900 before visiting (Source: Coconino National Forest).",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "humphreys-peak": {
       "status": "open",
       "note": "The Coconino National Forest's alerts page, checked directly today, confirms Fire Danger remains Low for the Flagstaff Ranger District with no closure listed for Humphreys Peak Trail or the Kachina Peaks Wilderness; the standing San Francisco Peaks Alpine Tundra and Inner Basin order exempts hikers who stay on Forest System Trails, so the trail itself remains open (Source: Coconino National Forest). A direct check of today's full NWS active alerts list for Arizona found no winter weather watch, warning, or advisory anywhere in the state, including the San Francisco Peaks and the Kaibab Plateau; active alerts today are limited to flood warnings (Salt, Verde, Gila, Little Colorado, and Yuma area rivers), freeze watches for several lower elevation zones, and a dense fog advisory for the East Valley (Source: National Weather Service, api.weather.gov). It is now December, when this elevation typically carries significant snowpack regardless of active advisories; expect deep snow, ice, and subfreezing wind chill above treeline, and snowshoes or crampons and winter layers are strongly advised.",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "kachina-trail": {
       "status": "open",
       "note": "The Coconino National Forest's alerts page, checked directly today, lists no closure or restriction naming Kachina Trail; Fire Danger for the Flagstaff Ranger District is rated Low (Source: Coconino National Forest). A direct check of today's full NWS active alerts list for Arizona found no winter weather watch, warning, or advisory for this area or anywhere in the state (Source: National Weather Service, api.weather.gov). It is now December, when this elevation typically carries significant snowpack regardless of active advisories; expect a fully snow covered trail with icy, shaded sections, and snowshoes or traction devices are strongly advised.",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "walnut-canyon": {
       "status": "restricted",
       "note": "Walnut Canyon National Monument's dedicated conditions page, re-checked today, still shows an empty alerts section stamped with a stale March 23, 2016 timestamp, so current trail status cannot be freshly confirmed from that page (Source: National Park Service). The park's Superintendent's Compendium states standard hours of 9am to 5pm daily, closed December 25 and January 1, and that trails may close during periods of snow cover; a cold front is bringing rain and high elevation snow showers to the Flagstaff area today, and no current snow data for the park specifically could be confirmed. It stays marked restricted out of caution until a live confirmation of today's actual condition is available. Call the monument at 928-526-3367 before visiting.",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "lava-river-cave": {
-      "status": "closed",
-      "note": "Recreation.gov's official timed-entry listing for Lava River Cave, checked directly today, states plainly: Lava River Cave is CLOSED for the 2026 season, with no reopening date given (Source: Recreation.gov / Coconino National Forest, Flagstaff Ranger District). The Coconino National Forest's Forest Roads Status page, checked directly today, lists both FR 245 and FR 171 Bellemont Access as open, so the access roads are not the obstacle; the cave itself is closed by forest order for the season. Fire Danger for the Flagstaff Ranger District remains Low with no closure order found naming the cave. Call the Flagstaff Ranger District at 928-526-0866 before planning a visit.",
-      "lastChecked": "2026-12-06"
+      "status": "open",
+      "note": "Correcting a prior day error: that entry cited Recreation.gov's Lava River Cave timed entry listing as closed for the season, but that listing is for a different cave, Oregon's Lava River Cave in Deschutes National Forest near Bend, not this one. A direct check of the Coconino National Forest's own Lava River Cave page today shows Site Open, with no closure order found on the Coconino's alerts page (Source: Coconino National Forest, fs.usda.gov/r03/coconino/recreation/lava-river-cave). A direct check of the Coconino's Forest Roads Status page today shows both access roads, FR 245 and FR 171 Bellemont Access, open (Source: Coconino National Forest). Access roads can still become impassable with snow or mud in winter without notice, and the cave interior holds ice near the entrance and stays near freezing year round, so bring multiple light sources, sturdy boots, and a helmet. Call the Flagstaff Ranger District at 928-526-0866 to confirm current road conditions before visiting.",
+      "lastChecked": "2026-12-07"
     },
     "peralta-fremont-saddle": {
       "status": "open",
       "note": "The Tonto National Forest's alerts page, checked directly today, confirms Fire Danger remains Low with a current statement that there are no fire restrictions on the Tonto National Forest; no closure order names the Superstition Wilderness, Peralta Trail, or Fremont Saddle (Source: Tonto National Forest). A direct check of NWS active alerts for Arizona today found no excessive heat warning anywhere in the state (Source: National Weather Service, api.weather.gov).",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "flatiron-siphon-draw": {
       "status": "restricted",
       "note": "A direct fetch of azstateparks.com's Lost Dutchman State Park trails page was again refused today, so the park's own page could not be confirmed live. Search corroboration today again found only an undated description of Siphon Draw Trail being detoured inside the park for construction, with hikers routed via Treasure Loop and Jacob's Crosscut, but no confirmation the detour or its dates are still current (Source: Arizona State Parks, access unconfirmed live today). The Tonto National Forest, bordering the Superstition Wilderness access, was reconfirmed today at Fire Danger Low with no fire restrictions in effect (Source: Tonto National Forest). Marked restricted out of caution until the park's own page can be confirmed live; call the park at 480-982-4485 before visiting.",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "fossil-springs": {
       "status": "restricted",
       "note": "The Coconino National Forest's alerts page, checked directly today, confirms the Fossil Creek Wild and Scenic River corridor remains in its non permit season, October 2, 2026 through March 31, 2027, so a day use permit is not currently required. The Fossil Creek Wild and Scenic River Motor Vehicle Closure, Forest Order #03-04-06-26-06 effective November 19, 2026, remains listed as active today with no end date, restricting vehicle access on Forest Roads 502 and 708, the roads that reach the Fossil Springs trailhead. The trail itself carries no closure order, but with vehicle access restricted, status stays restricted until the vehicle closure is confirmed lifted. The Red Rock Ranger District's flood alert, active since November 2, 2026, also remains in effect today. Call the Fossil Creek hotline at 928-226-4611 for current road status (Source: Coconino National Forest).",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "seven-falls-sabino": {
       "status": "open",
       "note": "A direct check of the Coronado National Forest's official alerts page today reconfirms a current statement that there are no fire restrictions within the Coronado National Forest, with fire danger listed as Moderate, and the page names no closure for Seven Falls Trail or Sabino Canyon Recreation Area (Source: Coronado National Forest). The standing Sabino and Bear Canyon Closure Order 03-05-03-25-002 restricts camping, alcohol, glass containers, and wheeled vehicles in the corridor; hiking is not a prohibited activity under the order. This trail has multiple unbridged creek crossings with a history of flash flood rescues, so turn back if water is flowing. A direct check of NWS active alerts for Arizona today found a Flood Warning for Pima County tied to the Vamori Wash area well south of Sabino Canyon, and no excessive heat warning anywhere in the state (Source: National Weather Service, api.weather.gov).",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "romero-pools": {
       "status": "open",
       "note": "A direct check of the Coronado National Forest's official alerts page today reconfirms a current statement that there are no fire restrictions in effect, with fire danger listed as Moderate, and the page names no closure for Romero Canyon Trail (Source: Coronado National Forest). This trail crosses a wash, so seasonal streamflow and flooding remain possible; today's active Pima County Flood Warning is tied to the Vamori Wash area well south of this trail and does not cover it (Source: National Weather Service, api.weather.gov). Call Arizona State Parks at 877-697-2757 to confirm conditions, especially after recent rain.",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "finger-rock": {
       "status": "open",
       "note": "A direct check of the Coronado National Forest's official alerts page today reconfirms a current statement that there are no fire restrictions in effect, with fire danger listed as Moderate, and the page names no closure order for Finger Rock Trail or the surrounding area (Source: Coronado National Forest). No official forest closure order tied to the earlier 2026 Finger Ridge Fire was found today. Treat recent burn scar terrain as an ongoing hazard after storms. A direct check of NWS active alerts for Arizona today found no excessive heat warning anywhere in the state (Source: National Weather Service, api.weather.gov).",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "tumamoc-hill": {
       "status": "open",
       "note": "A direct fetch of the University of Arizona Desert Laboratory's own Tumamoc Hill pages again failed today because that host was not reachable from this session, so the page could not be freshly re-confirmed live. A web search today found no report of any current closure or schedule change and confirmed the standard public hours of 4am to 10pm daily remain in place; visitors must stay on the paved road and marked overlook areas, and pets, bikes, and firearms are prohibited (Source: University of Arizona Desert Laboratory, via search corroboration). A direct check of NWS active alerts for Arizona today found no excessive heat warning anywhere in the state (Source: National Weather Service, api.weather.gov).",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "wasson-peak": {
       "status": "open",
       "note": "Saguaro National Park's official conditions page, checked directly again today and still last updated September 9, 2026, lists only the permanent closure of Golden Gate Road to vehicle traffic (now a multi use trail) for the Tucson Mountain District, with no closure, alert, or restriction named for Wasson Peak Trail (Source: National Park Service). A direct check of NWS active alerts for Arizona today found no excessive heat warning anywhere in the state (Source: National Weather Service, api.weather.gov).",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "valley-view-overlook": {
       "status": "open",
       "note": "Saguaro National Park's official conditions page, checked directly again today and still last updated September 9, 2026, lists only the permanent closure of Golden Gate Road to vehicle traffic (now a multi use trail) for the Tucson Mountain District, with no closure named for this trail (Source: National Park Service). A direct check of NWS active alerts for Arizona today found no excessive heat warning anywhere in the state (Source: National Weather Service, api.weather.gov).",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "tanque-verde-ridge": {
       "status": "open",
       "note": "Saguaro National Park's official conditions page, checked directly again today and still last updated September 9, 2026, explicitly states that all roads, picnic areas, comfort stations, and trails in the Rincon Mountain District are open, with no closure listed for Tanque Verde Ridge Trail (Source: National Park Service). Happy Valley Road, serving the Miller Creek and Turkey Creek trailheads, has seasonal stream crossings; call the Rincon Mountain Visitor Center at 520-733-5153 for current road conditions. A direct check of NWS active alerts for Arizona today found no excessive heat warning anywhere in the state (Source: National Weather Service, api.weather.gov).",
-      "lastChecked": "2026-12-06"
+      "lastChecked": "2026-12-07"
     },
     "south-kaibab-ooh-aah": {
       "status": "open",
-      "note": "The National Park Service's Grand Canyon Key Hiking Messages page, last updated December 3, 2026 and reconfirmed directly today, still lists South Kaibab Trail as open from the South Kaibab Trailhead to Black Bridge, which covers Ooh Aah Point and Cedar Ridge well within the open section (Source: National Park Service, Grand Canyon National Park). Black Bridge and Silver Bridge, which span the Colorado River, remain closed due to hazardous flash flood conditions with no estimated reopening at this time. Through hikes to Phantom Ranch or the North Rim are not possible. Call the Backcountry Information Center at 928-638-7875 to confirm current status before descending.",
-      "lastChecked": "2026-12-06"
+      "note": "The National Park Service's Grand Canyon Key Hiking Messages page, last updated December 5, 2026 and reconfirmed directly today, still lists South Kaibab Trail as open from the South Kaibab Trailhead to Black Bridge, which covers Ooh Aah Point and Cedar Ridge well within the open section (Source: National Park Service, Grand Canyon National Park). Black Bridge and Silver Bridge, which span the Colorado River, remain closed due to hazardous flash flood conditions with no estimated reopening at this time. Through hikes to Phantom Ranch or the North Rim are not possible. Call the Backcountry Information Center at 928-638-7875 to confirm current status before descending.",
+      "lastChecked": "2026-12-07"
     },
     "bright-angel-indian-garden": {
       "status": "open",
-      "note": "The National Park Service's Grand Canyon Key Hiking Messages page, last updated December 3, 2026 and reconfirmed directly today, still lists Bright Angel Trail as open from the Bright Angel Trailhead to the River Resthouse, which covers Havasupai Gardens, formerly Indian Garden, well within the open section (Source: National Park Service, Grand Canyon National Park). Since November 18, 2026, expect 30 to 45 minute delays just above Three Mile Resthouse for rockfall mitigation work. Stock use remains closed between Mile and a Half Resthouse and Havasupai Gardens. Beyond River Resthouse, Black Bridge and Silver Bridge remain closed with no estimated reopening, so Phantom Ranch stays inaccessible. Confirm current status with the Backcountry Information Center at 928-638-7875 before descending.",
-      "lastChecked": "2026-12-06"
+      "note": "The National Park Service's Grand Canyon Key Hiking Messages page, last updated December 5, 2026 and reconfirmed directly today, still lists Bright Angel Trail as open from the Bright Angel Trailhead to the River Resthouse, which covers Havasupai Gardens, formerly Indian Garden, well within the open section (Source: National Park Service, Grand Canyon National Park). Since November 18, 2026, expect 30 to 45 minute delays just above Three Mile Resthouse for rockfall mitigation work. Stock use remains closed between Mile and a Half Resthouse and Havasupai Gardens. Beyond River Resthouse, Black Bridge and Silver Bridge remain closed with no estimated reopening, so Phantom Ranch stays inaccessible. Confirm current status with the Backcountry Information Center at 928-638-7875 before descending.",
+      "lastChecked": "2026-12-07"
     },
     "rim-trail": {
       "status": "open",
-      "note": "The National Park Service's Grand Canyon Key Hiking Messages page, last updated December 3, 2026 and reconfirmed directly today, still lists no trail closure for the South Rim Trail; the page's items concern road and facility status and inner canyon corridor trails, not this trail (Source: National Park Service, Grand Canyon National Park). A direct check of today's full NWS active alerts list for Arizona found no winter weather watch, warning, or advisory anywhere in the state, including the South Rim and the Kaibab Plateau (Source: National Weather Service, api.weather.gov); December conditions commonly bring snow and ice regardless, so use caution near the rim and on paved sections during any lightning, snow, or icy conditions.",
-      "lastChecked": "2026-12-06"
+      "note": "The National Park Service's Grand Canyon Key Hiking Messages page, last updated December 5, 2026 and reconfirmed directly today, still lists no trail closure for the South Rim Trail; the page's items concern road and facility status and inner canyon corridor trails, not this trail (Source: National Park Service, Grand Canyon National Park). A direct check of today's full NWS active alerts list for Arizona found no winter weather watch, warning, or advisory anywhere in the state, including the South Rim and the Kaibab Plateau (Source: National Weather Service, api.weather.gov); December conditions commonly bring snow and ice regardless, so use caution near the rim and on paved sections during any lightning, snow, or icy conditions.",
+      "lastChecked": "2026-12-07"
     },
     "north-kaibab-coconino": {
       "status": "closed",
-      "note": "The National Park Service's Grand Canyon Key Hiking Messages page, last updated December 3, 2026 and reconfirmed directly today, still shows the entirety of North Kaibab Trail, from the North Kaibab Trailhead to Phantom Ranch including Cottonwood Campground, closed following significant flash flooding in Bright Angel Canyon on August 29, 2026, with no estimated reopening at this time (Source: National Park Service, Grand Canyon National Park). All of Phantom Ranch, including Bright Angel Campground, the Canteen, and the cabins, remains closed. Separately, a direct check of today's full NWS active alerts list for Arizona found no winter weather watch, warning, or advisory currently active for the Kaibab Plateau (Source: National Weather Service, api.weather.gov); regardless, the North Rim's State Route 67 access gate closes annually at sunset on November 30 or after the first major snowstorm, whichever comes first, so North Rim road access is now considered closed for the winter season regardless of the flood closure, with the North Rim Campground already closed for 2026 (Source: National Park Service, Grand Canyon National Park).",
-      "lastChecked": "2026-12-06"
+      "note": "The National Park Service's Grand Canyon Key Hiking Messages page, last updated December 5, 2026 and reconfirmed directly today, still shows the entirety of North Kaibab Trail, from the North Kaibab Trailhead to Phantom Ranch including Cottonwood Campground, closed following significant flash flooding in Bright Angel Canyon on August 29, 2026, with no estimated reopening at this time (Source: National Park Service, Grand Canyon National Park). All of Phantom Ranch, including Bright Angel Campground, the Canteen, and the cabins, remains closed. Separately, a direct check of today's full NWS active alerts list for Arizona found no winter weather watch, warning, or advisory currently active for the Kaibab Plateau (Source: National Weather Service, api.weather.gov); regardless, the North Rim's State Route 67 access gate closes annually at sunset on November 30 or after the first major snowstorm, whichever comes first, so North Rim road access is now considered closed for the winter season regardless of the flood closure, with the North Rim Campground already closed for 2026 (Source: National Park Service, Grand Canyon National Park).",
+      "lastChecked": "2026-12-07"
     }
   }
 }
