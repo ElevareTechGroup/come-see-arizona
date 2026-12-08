@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-07",
+  "lastUpdated": "2026-12-08",
   "events": [
     {
       "id": "evt-20261203-1",
@@ -1987,6 +1987,40 @@
       "sourceUrl": "https://www.tucsonmariachi.org/",
       "source": "manual",
       "imageKeyword": "mariachi performance stage",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "evt-20261208-2",
+      "title": "Scottsdale Artists League Spring Art Show",
+      "startDate": "2027-03-11",
+      "endDate": "2027-03-13",
+      "time": "11:00 AM to 8:00 PM",
+      "venueName": "Pearson & Company",
+      "venueCity": "Scottsdale",
+      "venueAddress": "7022 E Main St, Scottsdale, AZ 85251",
+      "category": "Arts",
+      "description": "The Scottsdale Artists League hosts a free three day fine art show in a garden setting at Pearson and Company in Old Town Scottsdale. Local award winning artists display paintings in a range of media and styles, along with jewelry, and visitors can meet the artists in person.",
+      "sourceUrl": "https://www.experiencescottsdale.com/event/spring-2027-art-show/373653/",
+      "source": "manual",
+      "imageKeyword": "outdoor fine art show garden",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "evt-20261208-3",
+      "title": "Maricopa County Fair",
+      "startDate": "2027-04-02",
+      "endDate": "2027-04-11",
+      "time": "Hours vary, closed Monday to Wednesday",
+      "venueName": "Arizona State Fairgrounds",
+      "venueCity": "Phoenix",
+      "venueAddress": "1826 W McDowell Rd, Phoenix, AZ 85007",
+      "category": "Family",
+      "description": "The Maricopa County Fair returns to the Arizona State Fairgrounds with livestock shows, creative exhibits, carnival rides and free entertainment on three stages. The ten day run is closed Monday through Wednesday, with admission covering midway attractions and headline acts.",
+      "sourceUrl": "https://maricopacountyfair.org/faq/",
+      "source": "manual",
+      "imageKeyword": "county fair carnival rides",
       "lat": null,
       "lng": null
     }
