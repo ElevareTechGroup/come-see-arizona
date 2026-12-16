@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15",
+  "lastUpdated": "2026-12-16",
   "events": [
     {
       "id": "evt-20261211-1",
@@ -32,40 +32,6 @@
       "sourceUrl": "https://experiencescottsdale.com/event/scottsdazzle/374574",
       "source": "manual",
       "imageKeyword": "holiday lights downtown district",
-      "lat": null,
-      "lng": null
-    },
-    {
-      "id": "evt-20261119-1",
-      "title": "Christmas with CeCe Winans",
-      "startDate": "2026-12-15",
-      "endDate": null,
-      "time": "7:00 PM",
-      "venueName": "Arizona Financial Theatre",
-      "venueCity": "Phoenix",
-      "venueAddress": "400 W Washington St, Phoenix, AZ 85003",
-      "category": "Music",
-      "description": "Gospel singer CeCe Winans brings her Christmas with CeCe Winans tour to Arizona Financial Theatre, joined by her sisters Angie and Debbie Winans for an evening of holiday and gospel music. The Phoenix stop is one of six cities on the 2026 tour.",
-      "sourceUrl": "https://gospelmusic.org/news/cece-winans-announces-return-of-christmas-with-cece-winans-for-2026",
-      "source": "manual",
-      "imageKeyword": "gospel holiday concert theater",
-      "lat": null,
-      "lng": null
-    },
-    {
-      "id": "evt-20261120-drag-queen-christmas-mesa",
-      "title": "A Drag Queen Christmas",
-      "startDate": "2026-12-15",
-      "endDate": null,
-      "time": "7:30 PM",
-      "venueName": "Tom and Janet Ikeda Theater, Mesa Arts Center",
-      "venueCity": "Mesa",
-      "venueAddress": "1 E Main St, Mesa, AZ 85201",
-      "category": "Arts",
-      "description": "Now in its 12th year as the longest-running drag tour in the country, this touring holiday variety show stops at Mesa Arts Center with a cast of drag performers and hosted entertainment. The show is part of a national tour of theaters this winter.",
-      "sourceUrl": "https://www.mesaartscenter.com/show-details/a-drag-queen-christmas",
-      "source": "manual",
-      "imageKeyword": "theater drag performance stage",
       "lat": null,
       "lng": null
     },
@@ -1868,6 +1834,23 @@
       "sourceUrl": "https://www.azfamily.com/2026/12/02/foo-fighters-slayyyter-announce-arizona-shows-summer-2027/",
       "source": "manual",
       "imageKeyword": "rock concert stadium crowd",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "evt-20261216-1",
+      "title": "SAVOR Heritage Foods Festival",
+      "startDate": "2027-01-23",
+      "endDate": null,
+      "time": "12:00 PM - 3:00 PM",
+      "venueName": "Tucson Botanical Gardens",
+      "venueCity": "Tucson",
+      "venueAddress": "2150 N Alvernon Way, Tucson, AZ 85712",
+      "category": "Food and Drink",
+      "description": "This adults only festival at Tucson Botanical Gardens pairs tastings from local restaurants and artisan beverage makers with themed garden settings. Co presented by Art State Arizona, Local First Arizona and the Botanical Gardens, it celebrates Southern Arizona's culinary heritage.",
+      "sourceUrl": "https://events.humanitix.com/savor-heritage-foods-festival",
+      "source": "manual",
+      "imageKeyword": "food festival garden tasting",
       "lat": null,
       "lng": null
     }
