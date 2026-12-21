@@ -1,23 +1,6 @@
 {
-  "lastUpdated": "2026-12-20",
+  "lastUpdated": "2026-12-21",
   "events": [
-    {
-      "id": "evt-20261220-1",
-      "title": "Arizona Cardinals vs. New York Jets",
-      "startDate": "2026-12-20",
-      "endDate": null,
-      "time": "TBD",
-      "venueName": "State Farm Stadium",
-      "venueCity": "Glendale",
-      "venueAddress": "1 Cardinals Dr, Glendale, AZ 85305",
-      "category": "Sports",
-      "description": "The Arizona Cardinals host the New York Jets in a Week 15 home game at State Farm Stadium, part of the team's Inspire Change / Walter Payton Man of the Year themed game.",
-      "sourceUrl": "https://www.azcardinals.com/news/arizona-cardinals-announce-themes-for-2026-home-games",
-      "source": "manual",
-      "imageKeyword": "nfl football stadium",
-      "lat": null,
-      "lng": null
-    },
     {
       "id": "evt-20261116-3",
       "title": "Mickey Guyton & Friends Holiday",
@@ -1681,6 +1664,23 @@
       "sourceUrl": "https://www.azfamily.com/2026/12/02/foo-fighters-slayyyter-announce-arizona-shows-summer-2027/",
       "source": "manual",
       "imageKeyword": "rock concert stadium crowd",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "evt-20261221-1",
+      "title": "Scottsdazzle",
+      "startDate": "2026-12-21",
+      "endDate": "2026-12-31",
+      "time": "Varies",
+      "venueName": "Old Town Scottsdale",
+      "venueCity": "Scottsdale",
+      "venueAddress": "Old Town Scottsdale, Scottsdale, AZ 85251",
+      "category": "Festival",
+      "description": "The City of Scottsdale wraps up its month long holiday celebration through Old Town, the Scottsdale Waterfront, 5th Avenue and the Arts District. The event includes an illuminated Christmas tree, nightly canal walks, holiday art walks through Old Town galleries and family activities, with free parking in Old Town garages.",
+      "sourceUrl": "https://www.experiencescottsdale.com/event/scottsdazzle/374574",
+      "source": "manual",
+      "imageKeyword": "holiday lights festival old town",
       "lat": null,
       "lng": null
     }
