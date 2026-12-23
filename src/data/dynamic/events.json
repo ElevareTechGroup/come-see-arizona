@@ -1,6 +1,23 @@
 {
-  "lastUpdated": "2026-12-22",
+  "lastUpdated": "2026-12-23",
   "events": [
+    {
+      "id": "evt-20261223-1",
+      "title": "Downtown Phoenix Farmers Market",
+      "startDate": "2026-12-26",
+      "endDate": null,
+      "time": "8:00 AM - 1:00 PM",
+      "venueName": "Downtown Phoenix Farmers Market, Arizona Center",
+      "venueCity": "Phoenix",
+      "venueAddress": "455 N 3rd St, Phoenix, AZ 85004",
+      "category": "Food and Drink",
+      "description": "The Downtown Phoenix Farmers Market sets up at Arizona Center with local growers, prepared food vendors and craft goods. The market runs every Saturday morning year round.",
+      "sourceUrl": "https://dtphx.org/do/downtown-phoenix-farmers-market",
+      "source": "manual",
+      "imageKeyword": "farmers market produce stalls",
+      "lat": null,
+      "lng": null
+    },
     {
       "id": "evt-20261102-4",
       "title": "Phoenix Suns vs. Indiana Pacers",
