@@ -55,7 +55,7 @@ export default function CityHousingMarketPage() {
         breadcrumbs={crumbs}
       />
 
-      <PlaceHero image={getCityImage(row.slug)} alt={`${name}, Arizona`} crumbs={crumbs} title={`Home prices in ${name}`} tagline={`Reported figures, updated ${getReportMonth()}`} />
+      <PlaceHero image={getCityImage(row.slug)} alt={`${name}, Arizona`} crumbs={crumbs} title={`Home prices in ${name}`} tagline={`Redfin medians, updated ${getReportMonth()}`} />
 
       <PlaceOpen
         lead={lead}
@@ -63,7 +63,7 @@ export default function CityHousingMarketPage() {
           [`Median price, ${month}`, formatPriceFull(market.medianHomePrice)],
           ...(market.yearOverYearChange ? [['Change in a year', market.yearOverYearChange] as [string, string]] : []),
           ...(market.pricePerSqFt ? [['Price per square foot', '$' + market.pricePerSqFt] as [string, string]] : []),
-          ...(market.avgDaysOnMarket ? [['Average days to sell', market.avgDaysOnMarket] as [string, number]] : []),
+          ...(market.avgDaysOnMarket ? [['Median days to sell', market.avgDaysOnMarket] as [string, number]] : []),
         ]}
       />
 

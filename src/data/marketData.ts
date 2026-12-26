@@ -6,35 +6,27 @@
 
 import marketPrices from './dynamic/marketPrices.json';
 
+/** Redfin's median for all home types over the three months ending with asOf */
 interface DynamicCityPrice {
   medianHomePrice: number;
   pricePerSqFt: number | null;
   avgDaysOnMarket: number | null;
-  marketType: string;
+  /** Left empty when few homes sold or the swing says more about which homes sold */
   yearOverYearChange?: string | null;
+  homesSold?: number | null;
   asOf?: string;
-  confidence?: string;
   citations?: string[];
 }
 
-interface DynamicCountyPrice {
-  medianHomePrice: number;
-  pricePerSqFt: number | null;
-  avgDaysOnMarket: number | null;
-  inventoryLevel: string;
-  marketTrend: string;
-  yearOverYearChange: string | null;
-  asOf?: string;
-  confidence?: string;
-  citations?: string[];
-  narrative?: string;
-  narrativeCitations?: string[];
+interface DynamicCountyPrice extends DynamicCityPrice {
   history?: Array<{ month: string; medianHomePrice: number }>;
-  historyCitations?: string[];
 }
 
 const cityPrices = (marketPrices?.cities ?? {}) as Record<string, DynamicCityPrice>;
 const countyPrices = (marketPrices?.counties ?? {}) as Record<string, DynamicCountyPrice>;
+
+/** Under this many sales in three months, one expensive house can move the median */
+export const FEW_SALES = 30;
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -85,5 +77,5 @@ export function getMarketAttribution(): string {
   const updated = getMarketPricesLastUpdated();
   if (!updated) return '';
   const date = new Date(updated + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-  return 'City and county home prices were gathered by automated web search on ' + date + ' and have not been checked by hand. Treat them as approximate.';
+  return 'Home prices are Redfin’s medians for all types of home over three months, collected automatically on ' + date + '. Treat them as approximate.';
 }

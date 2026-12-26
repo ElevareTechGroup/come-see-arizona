@@ -7,6 +7,7 @@ export const NAV_ITEMS = [
   { label: 'Where to Stay in Arizona', shortLabel: 'Where to Stay', href: '/where-to-stay' },
   { label: 'Arizona Travel Guides', shortLabel: 'Travel Guides', href: '/travel-guides' },
   { label: 'Explore Arizona Communities', shortLabel: 'Explore AZ', href: '/explore' },
+  { label: 'Moving to Arizona', shortLabel: 'Moving Here', href: '/moving-to-arizona' },
 ];
 
 export const FOOTER_LINKS = {
@@ -17,6 +18,7 @@ export const FOOTER_LINKS = {
     { label: 'Where to Stay in Arizona', href: '/where-to-stay' },
     { label: 'Arizona Travel Guides', href: '/travel-guides' },
     { label: 'Explore Arizona Communities', href: '/explore' },
+    { label: 'Moving to Arizona', href: '/moving-to-arizona' },
     { label: 'Housing Market Report', href: '/housing-market' },
   ],
   plan: [

@@ -85,6 +85,10 @@ async function prerender() {
     '/photo-credits',
   ];
 
+  // Moving guide and its chapters
+  routes.push('/moving-to-arizona');
+  for (const slug of extractSlugs('src/data/movingGuide.ts', /^ {2}slug:\s*'([^']+)'/gm)) routes.push(`/moving-to-arizona/${slug}`);
+
   // Things-to-do sub-pages
   const ttdSlugs = extractSlugs('src/data/thingsToDo.ts', /slug:\s*"([^"]+)"/g);
   for (const slug of ttdSlugs) routes.push(`/things-to-do/${slug}`);

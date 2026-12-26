@@ -1,24 +1,26 @@
 /**
- * Market data refresh via the Perplexity API.
+ * Market data refresh.
  *
- * Researches current residential market metrics (median sale price, price per
- * square foot, days on market, YoY change, market balance) for Arizona
- * counties and cities using web-grounded Perplexity Sonar with citations,
- * validates every number against sanity bounds and the previous dataset, and
- * writes src/data/dynamic/marketPrices.json.
+ * Reads one measure from one source for every county and city: the median sale
+ * price of all home types over the latest three months, as stated on Redfin's
+ * own "Housing Market" page for the whole place. It asks the Perplexity API to
+ * find the page and quote its sentence, then checks the numbers against that
+ * sentence before writing src/data/dynamic/marketPrices.json.
+ *
+ * Earlier versions let each place come from whichever website turned up that
+ * week. In December 2026 Tempe went from $490,000 to $580,250 in seven days
+ * because the source changed, not the market. Do not go back to mixed sources.
  *
  * POLICY:
- *  - zillow.com is excluded from search at the API level and its citations
- *    are rejected. Never remove this exclusion.
- *  - A value that fails validation keeps the previous verified value; it is
- *    never replaced with a guess.
- *  - This script only writes the data file. Review `git diff
- *    src/data/dynamic/marketPrices.json` before building and deploying.
+ *  - Only redfin.com is searched. Zillow is never a source.
+ *  - A figure that fails a check keeps the previous entry. It is never guessed.
+ *  - This script only writes the data file. Review the diff before publishing.
  *
  * Usage:
- *   npm run market:refresh            # full refresh (3 counties + all cities)
- *   npm run market:refresh -- --dry   # research + validate, print, write nothing
- *   npm run market:refresh -- --limit 5   # first 5 cities only (plus counties)
+ *   npm run market:refresh                 # everything
+ *   npm run market:refresh -- --dry        # look and check, write nothing
+ *   npm run market:refresh -- --only tempe,mesa
+ *   npm run market:refresh -- --rebase     # skip the comparison with the previous figure
  *
  * Requires PERPLEXITY_API_KEY in .env.local (never a VITE_ variable).
  */
@@ -29,394 +31,202 @@ import { fileURLToPath } from 'node:url';
 import { CITIES } from '../src/data/cities';
 import { COUNTIES } from '../src/data/counties';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_FILE = path.join(ROOT, 'src/data/dynamic/marketPrices.json');
+const ENV_FILE = path.join(ROOT, '.env.local');
 
-// ── env ─────────────────────────────────────────────────────────────────────
-
-function loadEnvLocal(): void {
-  const envPath = path.join(ROOT, '.env.local');
-  if (!fs.existsSync(envPath)) return;
-  for (const line of fs.readFileSync(envPath, 'utf8').split('\n')) {
+if (fs.existsSync(ENV_FILE)) {
+  for (const line of fs.readFileSync(ENV_FILE, 'utf8').split('\n')) {
     const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
     if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
   }
 }
-loadEnvLocal();
 
 const API_KEY = process.env.PERPLEXITY_API_KEY;
 const DRY = process.argv.includes('--dry');
-const limitArg = process.argv.indexOf('--limit');
-const LIMIT = limitArg !== -1 ? Number(process.argv[limitArg + 1]) : Infinity;
-const COUNTIES_ONLY = process.argv.includes('--counties-only');
+const REBASE = process.argv.includes('--rebase');
+const onlyArg = process.argv.indexOf('--only');
+const ONLY = onlyArg === -1 ? null : new Set(process.argv[onlyArg + 1].split(','));
+
+/** Below this many sales in three months, a yearly change is mostly noise. */
+const FEW_SALES = 30;
+/** A larger swing than this in a year says more about which homes sold than about prices. */
+const MAX_YEAR_CHANGE = 15;
+/** Search engines sometimes hold an old copy of a page */
+const MAX_AGE_MONTHS = 5;
+
+function monthsAgo(month: string): number {
+  const now = new Date();
+  return (now.getFullYear() - Number(month.slice(0, 4))) * 12 + now.getMonth() + 1 - Number(month.slice(5));
+}
 
 if (!API_KEY) {
-  console.error(
-    'PERPLEXITY_API_KEY is not set.\n' +
-    'Add it to .env.local in the project root:\n\n' +
-    '  PERPLEXITY_API_KEY=pplx-...\n\n' +
-    'Get a key at https://www.perplexity.ai/settings/api',
-  );
+  console.error('PERPLEXITY_API_KEY is not set. Add it to .env.local in the project root.');
   process.exit(1);
 }
 
-// ── types ───────────────────────────────────────────────────────────────────
+interface Page {
+  found: boolean;
+  medianSalePrice: number | null;
+  yearOverYearPercent: number | null;
+  medianDaysOnMarket: number | null;
+  pricePerSqFt: number | null;
+  homesSold: number | null;
+  month: string | null;
+  pageUrl: string | null;
+  exactWords: string | null;
+}
 
-interface MetricsResult {
+interface Entry {
   medianHomePrice: number;
   pricePerSqFt: number | null;
   avgDaysOnMarket: number | null;
   yearOverYearChange: string | null;
-  marketBalance: 'buyer' | 'seller' | 'balanced' | null;
-  asOfMonth: string;
-  confidence: 'high' | 'medium' | 'low';
+  homesSold: number | null;
+  asOf: string;
+  citations: string[];
+  history?: Array<{ month: string; medianHomePrice: number }>;
 }
 
-interface Citation { url: string }
-
-interface HistoryResult {
-  history: Array<{ month: string; medianHomePrice: number }>;
-}
-
-const HISTORY_SCHEMA = {
+const NUMBER = { type: ['number', 'null'] };
+const TEXT = { type: ['string', 'null'] };
+const SCHEMA = {
   type: 'object',
   properties: {
-    history: {
-      type: 'array',
-      description: 'Monthly median residential sale price for the last 12 months, oldest first',
-      items: {
-        type: 'object',
-        properties: {
-          month: { type: 'string', description: 'Month in YYYY-MM format' },
-          medianHomePrice: { type: 'number', description: 'Median sale price in USD for that month' },
-        },
-        required: ['month', 'medianHomePrice'],
-      },
-    },
+    found: { type: 'boolean' },
+    medianSalePrice: NUMBER,
+    yearOverYearPercent: NUMBER,
+    medianDaysOnMarket: NUMBER,
+    pricePerSqFt: NUMBER,
+    homesSold: NUMBER,
+    month: { ...TEXT, description: 'YYYY-MM, the latest month the figures cover' },
+    pageUrl: TEXT,
+    exactWords: { ...TEXT, description: 'The sentence on the page that states the median sale price and its change' },
   },
-  required: ['history'],
-} as const;
+  required: ['found', 'medianSalePrice', 'yearOverYearPercent', 'medianDaysOnMarket', 'pricePerSqFt', 'homesSold', 'month', 'pageUrl', 'exactWords'],
+};
 
-function validateHistory(name: string, h: HistoryResult, currentMedian: number): boolean {
-  const pts = h.history ?? [];
-  if (pts.length < 6 || pts.length > 14) {
-    console.warn(`  REJECTED ${name} history: ${pts.length} points`);
-    return false;
-  }
-  const months = pts.map(p => p.month);
-  if ([...months].sort().join() !== months.join() || new Set(months).size !== months.length) {
-    console.warn(`  REJECTED ${name} history: months not ascending/unique`);
-    return false;
-  }
-  for (const p of pts) {
-    if (!/^\d{4}-\d{2}$/.test(p.month) || !(p.medianHomePrice >= 100_000 && p.medianHomePrice <= 5_000_000)) {
-      console.warn(`  REJECTED ${name} history: bad point ${p.month} ${p.medianHomePrice}`);
-      return false;
-    }
-    if (Math.abs(p.medianHomePrice / currentMedian - 1) > 0.35) {
-      console.warn(`  REJECTED ${name} history: ${p.month} value ${p.medianHomePrice} drifts >35% from current median`);
-      return false;
-    }
-  }
-  const distinct = new Set(pts.map(p => p.medianHomePrice)).size;
-  if (distinct < Math.max(3, Math.floor(pts.length / 3))) {
-    console.warn(`  REJECTED ${name} history: only ${distinct} distinct values across ${pts.length} months (flat series)`);
-    return false;
-  }
-  return true;
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function readPage(place: string, kind: 'city' | 'county'): Promise<Page> {
+  const res = await fetch('https://api.perplexity.ai/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${API_KEY}` },
+    body: JSON.stringify({
+      model: 'sonar-pro',
+      temperature: 0,
+      max_tokens: 700,
+      search_domain_filter: ['redfin.com'],
+      web_search_options: { search_context_size: 'high' },
+      response_format: { type: 'json_schema', json_schema: { schema: SCHEMA } },
+      messages: [
+        { role: 'system', content: 'Report only what the Redfin housing market page itself states. Never estimate. If the page for the whole place is not among your sources, set found to false and every figure to null.' },
+        { role: 'user', content: `Open the Redfin "Housing Market" page for the whole ${kind === 'county' ? 'county' : 'city or place'} of ${place}, Arizona (redfin.com/${kind}/.../AZ/.../housing-market), all home types. Report the latest median sale price, its year over year change, median days on market, median sale price per square foot, homes sold, and the month. Do not use a neighborhood page, ZIP code page, listing page or list prices.` },
+      ],
+    }),
+  });
+  if (!res.ok) throw new Error(`API ${res.status}`);
+  const data = await res.json() as { choices: Array<{ message: { content: string } }> };
+  return JSON.parse(data.choices[0]?.message?.content ?? '{}') as Page;
 }
 
-// ── Perplexity client ───────────────────────────────────────────────────────
-
-const METRICS_SCHEMA = {
-  type: 'object',
-  properties: {
-    medianHomePrice: { type: 'number', description: 'Median residential sale price in USD' },
-    pricePerSqFt: { type: ['number', 'null'], description: 'Median price per square foot in USD, null if not found' },
-    avgDaysOnMarket: { type: ['number', 'null'], description: 'Average or median days on market, null if not found' },
-    yearOverYearChange: { type: ['string', 'null'], description: 'Year-over-year median price change, e.g. "+3.2%" or "-1.5%", null if not found' },
-    marketBalance: { type: ['string', 'null'], enum: ['buyer', 'seller', 'balanced', null], description: 'Whether conditions favor buyers, sellers, or are balanced' },
-    asOfMonth: { type: 'string', description: 'The month the data reflects, e.g. "2026-06"' },
-    confidence: { type: 'string', enum: ['high', 'medium', 'low'], description: 'Confidence that figures are accurate and recent' },
-  },
-  required: ['medianHomePrice', 'pricePerSqFt', 'avgDaysOnMarket', 'yearOverYearChange', 'marketBalance', 'asOfMonth', 'confidence'],
-} as const;
-
-async function perplexity(
-  userPrompt: string,
-  jsonSchema: object | null,
-  recency: 'month' | 'year' = 'month',
-): Promise<{ content: string; citations: Citation[] }> {
-  const body: Record<string, unknown> = {
-    model: 'sonar-pro',
-    messages: [
-      {
-        role: 'system',
-        content:
-          'You are a real estate data researcher. Report only figures you find in the cited sources — never estimate or interpolate. ' +
-          'Prefer the most recent month available from Redfin, Realtor.com, ARMLS market reports, Norada, or reputable local news. ' +
-          'Never use zillow.com or Zillow-derived figures.',
-      },
-      { role: 'user', content: userPrompt },
-    ],
-    // POLICY: exclude Zillow at the search layer. Never remove.
-    search_domain_filter: ['-zillow.com'],
-    search_recency_filter: recency,
-    temperature: 0.1,
-    max_tokens: 900,
-  };
-  if (jsonSchema) {
-    body.response_format = { type: 'json_schema', json_schema: { schema: jsonSchema } };
-  }
-
-  for (let attempt = 1; attempt <= 3; attempt++) {
-    const res = await fetch('https://api.perplexity.ai/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${API_KEY}` },
-      body: JSON.stringify(body),
-    });
-    if (res.status === 429 || res.status >= 500) {
-      const wait = attempt * 4000;
-      console.warn(`  API ${res.status}, retrying in ${wait / 1000}s…`);
-      await new Promise(r => setTimeout(r, wait));
-      continue;
-    }
-    if (!res.ok) throw new Error(`Perplexity API ${res.status}: ${(await res.text()).slice(0, 300)}`);
-    const data = await res.json() as {
-      choices: Array<{ message: { content: string } }>;
-      citations?: string[];
-      search_results?: Array<{ url: string }>;
-    };
-    const urls = (data.citations ?? data.search_results?.map(s => s.url) ?? [])
-      .filter(u => !/zillow\.com/i.test(u)) // belt-and-suspenders on the Zillow ban
-      .map(url => ({ url }));
-    return { content: data.choices[0]?.message?.content ?? '', citations: urls };
-  }
-  throw new Error('Perplexity API: retries exhausted');
+/** Reads "$451K" or "$4.4M" or "$459,667" */
+function dollars(text: string): number | null {
+  const m = /\$([\d,.]+)\s*([KM])?/i.exec(text);
+  if (!m) return null;
+  return Number(m[1].replace(/,/g, '')) * ({ K: 1e3, M: 1e6 }[(m[2] ?? '').toUpperCase()] ?? 1);
 }
 
-// ── text hygiene ────────────────────────────────────────────────────────────
-
-/** Strip markdown and normalize dashes; site copy uses no em dashes. */
-function sanitizeProse(text: string): string {
-  return text
-    .replace(/\*\*([^*]+)\*\*/g, '$1')
-    .replace(/\*([^*]+)\*/g, '$1')
-    .replace(/^#+\s*/gm, '')
-    .replace(/[\u2011\u2012\u2013]/g, '-')
-    .replace(/\s*\u2014\s*/g, ', ')
-    .replace(/\\\$/g, '$')
-    .replace(/\s{2,}/g, ' ')
-    .trim();
-}
-
-// Recognizable market-data publishers; used to rank the footer source list.
-const PREFERRED_SOURCES = [
-  'redfin.com', 'realtor.com', 'armls.com', 'homes.com', 'movoto.com',
-  'marketreports.longrealty.com', 'census.gov', 'fred.stlouisfed.org',
-  'realestate.usnews.com', 'norada.com',
-];
-
-// ── validation ──────────────────────────────────────────────────────────────
-
-interface PrevEntry { medianHomePrice?: number }
-
-function validateMetrics(
-  name: string,
-  m: MetricsResult,
-  prev: PrevEntry | undefined,
-  citations: Citation[],
-): string[] {
+function problemsWith(place: string, kind: 'city' | 'county', p: Page, previous?: Entry): string[] {
   const problems: string[] = [];
-  if (citations.length < 1) problems.push('no citations returned');
-  if (!(m.medianHomePrice >= 100_000 && m.medianHomePrice <= 5_000_000)) {
-    problems.push(`median ${m.medianHomePrice} outside sane bounds`);
+  if (!p.found || !p.medianSalePrice) return ['page not found'];
+  const words = p.exactWords ?? '';
+  const quoted = dollars(words);
+  if (!new RegExp(`redfin\\.com/${kind}/\\d+/AZ/[^/]+/housing-market`).test(p.pageUrl ?? '')) problems.push('not a citywide or countywide page');
+  if (!words.includes(place)) problems.push('the quoted sentence does not name the place');
+  // Redfin rounds to $451K or $4.4M in the sentence
+  const rounding = quoted && quoted >= 1e6 ? 50_500 : 1_000;
+  if (!quoted || Math.abs(quoted - p.medianSalePrice) > rounding) problems.push('price does not match the quoted sentence');
+  if (p.yearOverYearPercent !== null && p.yearOverYearPercent !== 0) {
+    const m = /\b(up|down)\s+([\d.]+)%/i.exec(words);
+    const stated = m ? Number(m[2]) * (m[1].toLowerCase() === 'down' ? -1 : 1) : null;
+    if (stated === null || Math.abs(stated - p.yearOverYearPercent) > 0.11) problems.push('change does not match the quoted sentence');
   }
-  if (prev?.medianHomePrice) {
-    const drift = Math.abs(m.medianHomePrice / prev.medianHomePrice - 1);
-    if (drift > 0.25) problems.push(`median moved ${(drift * 100).toFixed(0)}% vs previous — implausible`);
-  }
-  if (m.pricePerSqFt !== null && !(m.pricePerSqFt >= 80 && m.pricePerSqFt <= 1200)) {
-    problems.push(`price/sqft ${m.pricePerSqFt} outside sane bounds`);
-  }
-  if (m.avgDaysOnMarket !== null && !(m.avgDaysOnMarket >= 3 && m.avgDaysOnMarket <= 180)) {
-    problems.push(`days on market ${m.avgDaysOnMarket} outside sane bounds`);
-  }
-  if (m.yearOverYearChange !== null && !/^[+-]?\d{1,2}(\.\d+)?%$/.test(m.yearOverYearChange.trim())) {
-    problems.push(`YoY "${m.yearOverYearChange}" not a percentage`);
-  }
-  if (m.confidence === 'low') problems.push('model reported low confidence');
-  if (problems.length) console.warn(`  REJECTED ${name}: ${problems.join('; ')}`);
+  if (!/^\d{4}-\d{2}$/.test(p.month ?? '')) problems.push('no month');
+  else if (monthsAgo(p.month!) > MAX_AGE_MONTHS) problems.push(`page copy is from ${p.month}`);
+  else if (previous?.citations?.[0]?.includes('/housing-market') && p.month! < previous.asOf) problems.push(`older than the ${previous.asOf} figure we have`);
+  if (!REBASE && previous && Math.abs(p.medianSalePrice / previous.medianHomePrice - 1) > 0.25 && (p.homesSold ?? 0) >= FEW_SALES) problems.push(`moved more than 25% from ${previous.medianHomePrice}`);
   return problems;
 }
 
-function hostnames(citations: Citation[]): string[] {
-  return [...new Set(citations.map(c => {
-    try { return new URL(c.url).hostname.replace(/^www\./, ''); } catch { return c.url; }
-  }))];
-}
-
-// ── research tasks ──────────────────────────────────────────────────────────
-
-async function researchMetrics(label: string, query: string, prev: PrevEntry | undefined) {
-  const { content, citations } = await perplexity(
-    `${query}\n\nReturn the requested JSON. Use null for any figure you cannot find in a cited source.`,
-    METRICS_SCHEMA,
-  );
-  const parsed = JSON.parse(content) as MetricsResult;
-  const problems = validateMetrics(label, parsed, prev, citations);
-  return { parsed, citations, ok: problems.length === 0 };
+async function research(place: string, kind: 'city' | 'county', previous?: Entry): Promise<Entry | null> {
+  let last = '';
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    try {
+      const p = await readPage(place, kind);
+      const problems = problemsWith(place, kind, p, previous);
+      if (problems.length === 0) {
+        const change = p.yearOverYearPercent;
+        const steady = change !== null && Math.abs(change) <= MAX_YEAR_CHANGE && (p.homesSold === null || p.homesSold >= FEW_SALES);
+        const inRange = (n: number | null, low: number, high: number) => (n !== null && n >= low && n <= high ? Math.round(n) : null);
+        return {
+          medianHomePrice: Math.round(p.medianSalePrice!),
+          pricePerSqFt: inRange(p.pricePerSqFt, 80, 1500),
+          avgDaysOnMarket: inRange(p.medianDaysOnMarket, 3, 365),
+          yearOverYearChange: steady ? `${change > 0 ? '+' : ''}${change}%` : null,
+          homesSold: p.homesSold,
+          asOf: p.month!,
+          citations: [p.pageUrl!],
+        };
+      }
+      last = problems.join('; ');
+    } catch (err) {
+      last = err instanceof Error ? err.message : String(err);
+    }
+    await wait(4000 * attempt);
+  }
+  console.warn(`  KEPT PREVIOUS ${place}: ${last}`);
+  return null;
 }
 
 async function main() {
-  const prev = JSON.parse(fs.readFileSync(OUT_FILE, 'utf8')) as {
-    counties: Record<string, Record<string, unknown>>;
-    cities: Record<string, Record<string, unknown>>;
-    neighborhoods?: Record<string, unknown>;
-  };
+  const previous = JSON.parse(fs.readFileSync(OUT_FILE, 'utf8')) as { method?: string; counties: Record<string, Entry>; cities: Record<string, Entry> };
+  const counties: Record<string, Entry> = { ...previous.counties };
+  const cities: Record<string, Entry> = { ...previous.cities };
+  const kept: string[] = [];
 
-  const today = new Date().toISOString().slice(0, 10);
-  const out = {
-    lastUpdated: today,
-    method: 'Perplexity Sonar web research with citation validation (scripts/market-refresh.ts).',
-    sourceNames: [] as string[],
-    counties: {} as Record<string, unknown>,
-    cities: {} as Record<string, unknown>,
-    neighborhoods: prev.neighborhoods ?? {},
-  };
-  const allSources = new Set<string>();
-  let accepted = 0, rejected = 0;
+  const jobs = [
+    ...COUNTIES.map((c) => ({ slug: c.slug, place: c.name.replace(/ County$/, '') + ' County', kind: 'county' as const, into: counties })),
+    ...CITIES.map((c) => ({ slug: c.slug, place: c.name, kind: 'city' as const, into: cities })),
+  ].filter((job) => !ONLY || ONLY.has(job.slug));
+  const total = jobs.length;
 
-  // Counties: metrics + a short cited trend narrative
-  for (const county of COUNTIES) {
-    console.log(`County: ${county.name}`);
-    const prevEntry = prev.counties?.[county.slug] as PrevEntry | undefined;
-    const { parsed, citations, ok } = await researchMetrics(
-      county.name,
-      `What are the current residential real estate market statistics for ${county.name} County, Arizona? I need: median sale price, median price per square foot, average days on market, year-over-year median price change, and whether conditions currently favor buyers or sellers.`,
-      prevEntry,
-    );
-
-    // 12-month price history for trend charts
-    let history: Array<{ month: string; medianHomePrice: number }> | null = null;
-    let historyCitations: string[] = [];
-    try {
-      const { content: histContent, citations: histCites } = await perplexity(
-        `Find the monthly median residential sale price series for ${county.name} County, Arizona (or its principal metro area) covering the last 12 months, oldest first. Redfin and Realtor.com publish these monthly series; ARMLS publishes monthly reports. Report each month you can support with a cited source.`,
-        HISTORY_SCHEMA,
-        'year',
-      );
-      const parsedHist = JSON.parse(histContent) as HistoryResult;
-      if (validateHistory(county.name, parsedHist, parsed.medianHomePrice)) {
-        history = parsedHist.history.map(p => ({ month: p.month, medianHomePrice: Math.round(p.medianHomePrice) }));
-        historyCitations = histCites.slice(0, 5).map(c => c.url);
+  await Promise.all([0, 1].map(async () => {
+    for (let job = jobs.shift(); job; job = jobs.shift()) {
+      const before = job.into[job.slug];
+      const entry = await research(job.place, job.kind, before);
+      if (!entry) { kept.push(job.slug); continue; }
+      if (job.kind === 'county') {
+        // The trend line only ever holds figures from this one source
+        const past = (before?.citations?.[0]?.includes('/housing-market') ? before.history : undefined) ?? [];
+        entry.history = [...past.filter((h) => h.month !== entry.asOf), { month: entry.asOf, medianHomePrice: entry.medianHomePrice }]
+          .sort((a, b) => a.month.localeCompare(b.month)).slice(-24);
       }
-    } catch (err) {
-      console.warn(`  history failed for ${county.name}: ${err instanceof Error ? err.message : err}`);
+      console.log(`${job.slug}: ${before?.medianHomePrice ?? 'none'} -> ${entry.medianHomePrice} (${entry.yearOverYearChange ?? 'no change given'}, ${entry.homesSold ?? '?'} sales, ${entry.asOf})`);
+      job.into[job.slug] = entry;
     }
+  }));
 
-    const { content: narrative, citations: narrCites } = await perplexity(
-      `In 3-4 factual sentences, summarize the current residential real estate trend in ${county.name} County, Arizona: price direction, inventory, buyer/seller dynamics, and any notable local drivers (employers, construction, migration). Plain prose, no numbers you cannot cite, no marketing language.`,
-      null,
-    );
-
-    if (ok) {
-      out.counties[county.slug] = {
-        medianHomePrice: Math.round(parsed.medianHomePrice),
-        pricePerSqFt: parsed.pricePerSqFt !== null ? Math.round(parsed.pricePerSqFt) : (prevEntry as Record<string, unknown> | undefined)?.pricePerSqFt ?? null,
-        avgDaysOnMarket: parsed.avgDaysOnMarket !== null ? Math.round(parsed.avgDaysOnMarket) : (prevEntry as Record<string, unknown> | undefined)?.avgDaysOnMarket ?? null,
-        inventoryLevel: (prev.counties?.[county.slug]?.inventoryLevel as string) ?? 'unreported',
-        marketTrend: parsed.marketBalance === 'seller' ? 'appreciating' : parsed.marketBalance === 'buyer' ? 'softening' : 'stable',
-        yearOverYearChange: parsed.yearOverYearChange ?? prev.counties?.[county.slug]?.yearOverYearChange ?? null,
-        asOf: parsed.asOfMonth,
-        confidence: parsed.confidence,
-        citations: citations.slice(0, 5).map(c => c.url),
-        narrative: sanitizeProse(narrative),
-        narrativeCitations: narrCites.slice(0, 5).map(c => c.url),
-        // History strategy: prefer a validated researched series; otherwise
-        // grow a truthful series by appending each refresh's verified median.
-        ...(function buildHistory() {
-          const prevHist = (prevEntry as { history?: Array<{ month: string; medianHomePrice: number }> } | undefined)?.history ?? [];
-          const base = history ?? prevHist;
-          const month = parsed.asOfMonth;
-          const merged = /^\d{4}-\d{2}$/.test(month) && !base.some(p => p.month === month)
-            ? [...base, { month, medianHomePrice: Math.round(parsed.medianHomePrice) }]
-            : base;
-          const sorted = [...merged].sort((a, b) => a.month.localeCompare(b.month)).slice(-24);
-          return sorted.length > 0 ? { history: sorted, ...(historyCitations.length ? { historyCitations } : {}) } : {};
-        })(),
-      };
-      accepted++;
-      citations.forEach(c => hostnames([c]).forEach(h => allSources.add(h)));
-    } else {
-      out.counties[county.slug] = prev.counties?.[county.slug] ?? {};
-      rejected++;
-    }
-    await new Promise(r => setTimeout(r, 600));
-  }
-
-  // Cities
-  if (COUNTIES_ONLY) {
-    out.cities = prev.cities ?? {};
-  }
-  const cities = COUNTIES_ONLY ? [] : CITIES.slice(0, LIMIT);
-  for (const city of cities) {
-    console.log(`City: ${city.name}`);
-    const prevEntry = prev.cities?.[city.slug] as PrevEntry | undefined;
-    try {
-      const { parsed, citations, ok } = await researchMetrics(
-        city.name,
-        `What are the current residential real estate market statistics for ${city.name}, Arizona? I need: median sale price, median price per square foot, average days on market, year-over-year median price change, and whether conditions currently favor buyers or sellers.`,
-        prevEntry,
-      );
-      if (ok) {
-        out.cities[city.slug] = {
-          medianHomePrice: Math.round(parsed.medianHomePrice),
-          pricePerSqFt: parsed.pricePerSqFt !== null ? Math.round(parsed.pricePerSqFt) : null,
-          avgDaysOnMarket: parsed.avgDaysOnMarket !== null ? Math.round(parsed.avgDaysOnMarket) : null,
-          marketType: parsed.marketBalance ?? 'balanced',
-          yearOverYearChange: parsed.yearOverYearChange,
-          asOf: parsed.asOfMonth,
-          confidence: parsed.confidence,
-          citations: citations.slice(0, 5).map(c => c.url),
-        };
-        accepted++;
-        citations.forEach(c => hostnames([c]).forEach(h => allSources.add(h)));
-      } else if (prev.cities?.[city.slug]) {
-        out.cities[city.slug] = prev.cities[city.slug];
-        rejected++;
-      } else {
-        rejected++;
-      }
-    } catch (err) {
-      console.warn(`  ERROR ${city.name}: ${err instanceof Error ? err.message : err} — keeping previous entry`);
-      if (prev.cities?.[city.slug]) out.cities[city.slug] = prev.cities[city.slug];
-      rejected++;
-    }
-    await new Promise(r => setTimeout(r, 600));
-  }
-
-  const ranked = [...allSources].sort((a, b) => {
-    const ai = PREFERRED_SOURCES.indexOf(a); const bi = PREFERRED_SOURCES.indexOf(b);
-    return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi) || a.localeCompare(b);
-  });
-  out.sourceNames = ranked.filter(h => PREFERRED_SOURCES.includes(h)).slice(0, 6);
-  if (out.sourceNames.length === 0) out.sourceNames = ranked.slice(0, 4);
-
-  console.log(`\nAccepted: ${accepted}, rejected/kept-previous: ${rejected}`);
-  console.log(`Sources: ${out.sourceNames.join(', ')}`);
-
-  if (DRY) {
-    console.log('\n--dry: not writing. Sample output:');
-    console.log(JSON.stringify(out.counties, null, 2).slice(0, 2000));
-    return;
-  }
-
-  fs.writeFileSync(OUT_FILE, JSON.stringify(out, null, 2) + '\n');
-  console.log(`\nWrote ${OUT_FILE}`);
-  console.log('Review with: git diff src/data/dynamic/marketPrices.json');
-  console.log('Then: npm run build && deploy');
+  console.log(`\nUpdated ${total - kept.length} of ${total}.${kept.length ? ' Kept previous: ' + kept.join(', ') : ''}`);
+  if (DRY) return;
+  fs.writeFileSync(OUT_FILE, JSON.stringify({
+    lastUpdated: new Date().toISOString().slice(0, 10),
+    method: 'Median sale price, all home types, latest three months, from the Redfin housing market page for each place (scripts/market-refresh.ts).',
+    sourceNames: ['redfin.com'],
+    counties,
+    cities,
+  }, null, 2) + '\n');
+  console.log('Wrote ' + OUT_FILE);
 }
 
-main().catch(err => { console.error(err); process.exit(1); });
+main().catch((err) => { console.error(err); process.exit(1); });

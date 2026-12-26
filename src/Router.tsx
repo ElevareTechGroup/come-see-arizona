@@ -75,6 +75,8 @@ const AIHubPage = lazy(() => import('./pages/AIHubPage'));
 const ItinerariesLandingPage = lazy(() => import('./pages/ItinerariesLandingPage'));
 const HousingMarketPage = lazy(() => import('./pages/HousingMarketPage'));
 const CityHousingMarketPage = lazy(() => import('./pages/CityHousingMarketPage'));
+const MovingGuidePage = lazy(() => import('./pages/MovingGuidePage'));
+const MovingChapterPage = lazy(() => import('./pages/MovingChapterPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
 const TermsOfUsePage = lazy(() => import('./pages/TermsOfUsePage'));
@@ -125,6 +127,8 @@ export default function Router() {
           <Route path="/photo-credits" element={<PhotoCreditsPage />} />
           <Route path="/housing-market" element={<HousingMarketPage />} />
           <Route path="/housing-market/:citySlug" element={<CityHousingMarketPage />} />
+          <Route path="/moving-to-arizona" element={<MovingGuidePage />} />
+          <Route path="/moving-to-arizona/:chapter" element={<MovingChapterPage />} />
           <Route path="/explore" element={<ExplorePage />} />
           <Route path="/explore/county/:countySlug" element={<CountyPage />} />
           <Route path="/explore/city/:citySlug" element={<CityPage />} />

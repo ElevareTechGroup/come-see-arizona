@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
-import { formatPriceFull, formatReportMonth } from '../data/marketData';
+import { FEW_SALES, formatPriceFull, formatReportMonth } from '../data/marketData';
 import type { MarketReportRow } from '../data/housingMarket';
 
-/** Reported prices by city. "Not found" marks a figure the search did not turn up. */
+/** Three-month medians by city, with the number of sales behind each one. */
 export default function PriceTable({ rows, caption, here }: { rows: MarketReportRow[]; caption: string; here?: string }) {
   return (
     <table className="trail-table place-table price-table">
@@ -12,9 +12,9 @@ export default function PriceTable({ rows, caption, here }: { rows: MarketReport
           <th scope="col">City or town</th>
           <th scope="col">Median price</th>
           <th scope="col">Change in a year</th>
-          <th scope="col">Per square foot</th>
+          <th scope="col">Homes sold</th>
           <th scope="col">Days to sell</th>
-          <th scope="col">Month</th>
+          <th scope="col">Three months to</th>
         </tr>
       </thead>
       <tbody>
@@ -22,10 +22,10 @@ export default function PriceTable({ rows, caption, here }: { rows: MarketReport
           <tr key={slug} className={slug === here ? 'place-table-here' : undefined}>
             <th scope="row">{slug === here ? name : <Link to={`/housing-market/${slug}`}>{name}</Link>}</th>
             <td data-label="Median price">{formatPriceFull(market.medianHomePrice)}</td>
-            <td data-label="Change in a year">{market.yearOverYearChange ?? 'Not found'}</td>
-            <td data-label="Per square foot">{market.pricePerSqFt ? '$' + market.pricePerSqFt : 'Not found'}</td>
-            <td data-label="Days to sell">{market.avgDaysOnMarket ?? 'Not found'}</td>
-            <td data-label="Month">{market.asOf ? formatReportMonth(market.asOf) : ''}</td>
+            <td data-label="Change in a year">{market.yearOverYearChange ?? (market.homesSold && market.homesSold < FEW_SALES ? 'Too few sales' : 'Not given')}</td>
+            <td data-label="Homes sold">{market.homesSold?.toLocaleString('en-US') ?? 'Not given'}</td>
+            <td data-label="Days to sell">{market.avgDaysOnMarket ?? 'Not given'}</td>
+            <td data-label="Three months to">{market.asOf ? formatReportMonth(market.asOf) : ''}</td>
           </tr>
         ))}
       </tbody>

@@ -13,7 +13,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Scottsdale Unified School District"],
     description: "Arcadia lies at the south foot of Camelback Mountain, roughly from 44th Street to 68th Street between Camelback Road and the Arizona Canal, and it crosses the city line from Phoenix into Scottsdale without much announcement.",
     more: [
-      "The Arcadia Water Company was founded in 1919 to bring irrigation to what became citrus groves, and the first lots were sold as small farms of four to ten acres. Most have been divided since, though half an acre and more is still common, and a good number of yards keep a few of the old orange and grapefruit trees. Ranch houses from the 1950s stand beside the large new houses that have been replacing them for the past twenty years.",
+      "The Arcadia Water Company was founded in 1919 to bring irrigation to what became citrus groves, and the first lots were sold as small farms of about five to ten acres. Most have been divided since, though half an acre and more is still common, and a good number of yards keep a few of the old orange and grapefruit trees. Ranch houses from the 1950s stand beside the large new houses that have been replacing them for the past twenty years.",
     ],
     homeTypes: ["Single-Family", "Luxury Estate", "Ranch"],
   },
@@ -39,7 +39,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: [],
     description: "North Central Phoenix follows Central Avenue north of Camelback Road, on land that William J. Murphy, the builder of the Arizona Canal, platted as the Orangewood subdivision in 1895.",
     more: [
-      "Wealthy families built country estates along the avenue in the 1920s and 1930s, when it was still well outside the city, and the larger lots date from then. The dirt path beside Central is the Murphy Bridle Path, about two and a half miles from Bethany Home Road to the canal. The Arizona Horse Lovers Club put up its sign in 1948, and these days it carries far more runners and dog walkers than horses.",
+      "Country estates went up along the avenue in the 1920s and 1930s, when it was still well outside the city, and the larger lots date from then. The dirt path beside Central is the Murphy Bridle Path, about two and a half miles from Bethany Home Road to the canal. The Arizona Horse Lovers Club put up its sign in 1948, and these days it carries far more runners and dog walkers than horses.",
     ],
     homeTypes: ["Single-Family", "Historic Bungalow", "Ranch", "Custom"],
   },
@@ -63,9 +63,9 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     countySlug: "maricopa",
     zipCodes: ["85050"],
     districts: ["Paradise Valley Unified School District"],
-    description: "Desert Ridge is a planned community of about 5,700 acres in northeast Phoenix, laid out on state trust land under a plan the city adopted in 1990. The first houses sold in 1996.",
+    description: "Desert Ridge is a planned community of about 5,700 acres in northeast Phoenix, laid out on state trust land under a plan the city adopted in 1990. The first residents moved in late in 1995.",
     more: [
-      "The Mayo Clinic hospital opened here in 1998 and Desert Ridge Marketplace followed in 2001, which gave the area jobs and a commercial center before many of the houses were finished. The JW Marriott resort and the Musical Instrument Museum are both close by, and Loop 101 runs along the south side.",
+      "The Mayo Clinic hospital opened here in 1998 and Desert Ridge Marketplace followed in 2001, which gave the area jobs and a commercial center before many of the houses were finished. The JW Marriott resort and the Musical Instrument Museum are both close by, and Loop 101 crosses the southern part.",
     ],
     homeTypes: ["Single-Family", "Townhome", "Condo"],
   },
@@ -141,7 +141,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     countySlug: "maricopa",
     zipCodes: ["85012", "85014", "85016"],
     districts: ["Phoenix Union High School District","Osborn Elementary School District"],
-    description: "Midtown follows Central Avenue north of McDowell Road toward Camelback Road, and it is where Phoenix put its first wave of high-rise offices in the 1960s.",
+    description: "Midtown follows Central Avenue north of McDowell Road toward Camelback Road, and it is where a wave of high-rise offices went up in the 1960s.",
     more: [
       "The Phoenix Art Museum and the Heard Museum are both on Central, with the light rail outside. One block back from the towers the streets turn residential again, and several of them belong to historic districts that were there long before the offices.",
     ],
@@ -182,7 +182,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Deer Valley Unified School District"],
     description: "Norterra is a cluster of offices, shops and new housing around Happy Valley Road and Interstate 17 in north Phoenix. The newest part, Union Park at Norterra, is a 400-acre project planned with its own parks and shops.",
     more: [
-      "USAA owned the land and has a large office campus here, and Sunbelt Holdings planned Union Park. Its first phase, 309 houses by three builders, began selling in late 2018, and later phases have added apartments and more houses since.",
+      "USAA owned the land and has a large office campus here, and Sunbelt Holdings planned Union Park. Its first phase, 309 houses by three builders, began selling in late 2018, and later phases have added more houses and rental homes. A 308-unit apartment building is under construction.",
     ],
     homeTypes: ["Single-Family", "Townhome"],
   },
@@ -195,7 +195,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Phoenix Union High School District","Laveen Elementary School District"],
     description: "Laveen is about eight miles southwest of downtown Phoenix, between South Mountain and the meeting of the Gila and Salt rivers. Part of it is in the city as Laveen Village, and part is unincorporated county land.",
     more: [
-      "Farmers and dairymen settled here in 1884, and alfalfa and cotton fields still separate some of the subdivisions. The South Mountain Freeway opened through the middle of it in December 2019, and shops and a good deal of new housing have followed.",
+      "Farmers and dairymen settled here in 1884, and it stayed farm country for more than a century. The South Mountain Freeway opened through the middle of it in December 2019, and shops and a good deal of new housing have followed.",
     ],
     homeTypes: ["Single-Family", "Townhome"],
   },
@@ -208,7 +208,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Phoenix Union High School District","Cartwright Elementary School District"],
     description: "Maryvale is the west Phoenix community that John F. Long began building in the mid-1950s and named for his wife, Mary.",
     more: [
-      "Long bought thousands of acres of farmland west of the city in 1954 and built houses at a price that ordinary wages could cover, on an assembly-line method he kept refining. The architect Victor Gruen, better known for shopping malls, helped plan it. Homes here have a median construction date of about 1958. The Milwaukee Brewers hold spring training here, at American Family Fields.",
+      "Long bought thousands of acres of farmland west of the city in 1954 and built houses at a price that ordinary wages could cover, on an assembly-line method he kept refining. The architect Victor Gruen, better known for shopping malls, helped plan it. The Milwaukee Brewers hold spring training here, at American Family Fields.",
     ],
     homeTypes: ["Single-Family", "Ranch", "Starter Home"],
   },
@@ -221,7 +221,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Phoenix Union High School District","Roosevelt Elementary School District"],
     description: "South Mountain is named for the park beside it, more than 16,000 acres of desert that is among the largest city parks in the United States.",
     more: [
-      "The land below the mountain was citrus, vegetables and flowers for much of the last century. Japanese American families grew acres of blooms along Baseline Road from the 1930s, and people drove out to see them in spring. The last fields were sold in the mid-2000s, though Baseline Flowers, founded in 1950, still has its shop at 3801 E. Baseline Road.",
+      "The land below the mountain was citrus, vegetables and flowers for much of the last century. Japanese American families grew acres of blooms along Baseline Road from the 1930s, and people drove out to see them in spring. The last fields were sold in the mid-2000s, though Baseline Flowers, a shop that dates to the 1950s, is still at 3801 E. Baseline Road.",
     ],
     homeTypes: ["Single-Family", "Ranch", "Manufactured"],
   },
@@ -232,7 +232,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     countySlug: "maricopa",
     zipCodes: ["85086"],
     districts: ["Deer Valley Unified School District"],
-    description: "North Gateway is the Phoenix planning village along Interstate 17 above Loop 303, about 45 square miles, much of it still open desert.",
+    description: "North Gateway is the Phoenix planning village along Interstate 17 north of the Central Arizona Project canal, about 45 square miles, much of it still open desert.",
     more: [
       "It has become one of the most closely watched pieces of land in the state because of the semiconductor plants TSMC is building here. In December 2025 the city council approved NorthPark, a 7,400-acre plan south of Loop 303 for housing, shops, trails and industry, over objections from some residents about traffic, chemicals and lost habitat. Anyone looking at a house nearby should ask what is planned for the land around it.",
     ],
@@ -247,7 +247,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Paradise Valley Unified School District"],
     description: "Desert View is the northeast corner of Phoenix, a planning village that begins at the Central Arizona Project canal and runs north toward Cave Creek and Carefree, with Scottsdale Road on the east.",
     more: [
-      "It was sparsely populated until the late 1990s, and most of the building came after Desert Ridge Marketplace opened in 2001. Desert Ridge and Tatum Ranch are both in it. The Reach 11 recreation area, a long strip of protected desert beside the canal, has sports fields at one end and trails for the rest of its length.",
+      "It was sparsely populated until the late 1990s, and most of the building has come since. Desert Ridge and Tatum Ranch are both in it. The Reach 11 recreation area, a long strip of protected desert beside the canal, has sports fields at one end and trails for the rest of its length.",
     ],
     homeTypes: ["Single-Family", "Townhome", "Patio Home"],
   },
@@ -258,9 +258,9 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     countySlug: "maricopa",
     zipCodes: ["85086"],
     districts: ["Deer Valley Unified School District"],
-    description: "Tramonto is a planned community in the far north of Phoenix, just off Interstate 17 at Carefree Highway, with the desert of the Phoenix Sonoran Preserve on its south side.",
+    description: "Tramonto is a planned community in the far north of Phoenix, just off Interstate 17 at Carefree Highway, with parts of the Phoenix Sonoran Preserve close by.",
     more: [
-      "Most of the houses were built between 2001 and 2014, and residents share pools, tennis courts and a network of paths. Downtown Phoenix is about half an hour south when the freeway is moving. The road is also the main route to Flagstaff, so Friday afternoons and holiday weekends are another matter.",
+      "Most of the houses date from the 2000s, and residents share pools, tennis courts and a network of paths. Downtown Phoenix is about half an hour south when the freeway is moving. The road is also the main route to Flagstaff, so Friday afternoons and holiday weekends are another matter.",
     ],
     homeTypes: ["Single-Family", "Patio Home"],
   },
@@ -273,7 +273,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Scottsdale Unified School District"],
     description: "DC Ranch is a planned community against the McDowell Mountains in north Scottsdale, on land that was once part of a cattle ranch of more than 40,000 acres.",
     more: [
-      "Dr. W. B. Crosby registered the DC brand in 1885, and E. O. Brown bought it along with the ranch around the turn of the century. The last cattle drive was in the late 1950s. DMB began planning the community in 1993 and the first residents arrived a few years later. Market Street has the shops and restaurants, and trails lead from the neighborhood into the McDowell Sonoran Preserve.",
+      "Dr. W. B. Crosby registered the DC brand in 1885, and E. O. Brown later bought it along with the ranch. The last cattle drive was in the late 1950s. DMB began planning the community in 1993 and the first residents arrived a few years later. Market Street has the shops and restaurants, and trails lead from the neighborhood into the McDowell Sonoran Preserve.",
     ],
     homeTypes: ["Luxury Estate", "Custom", "Single-Family"],
   },
@@ -286,7 +286,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Paradise Valley Unified School District"],
     description: "Grayhawk is a planned community of about 1,600 acres in north Scottsdale, just north of Loop 101, with nearly 3,800 homes.",
     more: [
-      "The golf club opened in 1994, before most of the houses. Its two courses, Talon and Raptor, are open to the public. Building ran from the mid-1990s to about 2012 and produced everything from condominiums to large houses behind gates, so prices inside Grayhawk cover a wide range.",
+      "The golf club opened in 1994. Its two courses, Talon and Raptor, are open to the public. The housing is everything from condominiums to large houses behind gates, so prices inside Grayhawk cover a wide range.",
     ],
     homeTypes: ["Single-Family", "Townhome", "Patio Home", "Condo"],
   },
@@ -299,7 +299,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Scottsdale Unified School District"],
     description: "Gainey Ranch was the Arabian horse ranch of Daniel C. Gainey, 640 acres on Scottsdale Road that became a planned community in the 1980s.",
     more: [
-      "There are 19 separate neighborhoods and roughly a thousand homes, from golf villas to large houses on lakes, arranged around 27 holes of golf and the Grand Hyatt resort. Gainey's own ranch house is now the Estate Club, where residents have their pool, tennis courts and meeting rooms.",
+      "There are 19 separate neighborhoods and roughly a thousand homes, from golf villas to large houses on lakes, arranged around 27 holes of golf and the Grand Hyatt resort. The Estate Club, rebuilt after Gainey's own house was torn down in 2021, is where residents have their pool, tennis courts and meeting rooms.",
     ],
     homeTypes: ["Luxury Estate", "Condo", "Villa", "Custom"],
   },
@@ -325,7 +325,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Scottsdale Unified School District"],
     description: "Old Town is the original center of Scottsdale, on part of the 640 acres that an army chaplain, Winfield Scott, began farming in 1888.",
     more: [
-      "The Little Red Schoolhouse, built in 1909, is now the historical museum, and the Cavalliere family's blacksmith shop still works out of the adobe it moved into in 1920. Around them are the galleries of Main Street and Marshall Way, the museums, the ballpark where the San Francisco Giants train, and several blocks of bars that are loud until late on weekends. Most of the housing is condominiums and apartments.",
+      "The Little Red Schoolhouse, built in 1909, is now the historical museum, and the Cavalliere family's blacksmith shop still works out of the adobe it moved into in 1920. Around them are the galleries of Main Street and Marshall Way, the museums, the ballpark where the San Francisco Giants train, and several blocks of bars and nightclubs.",
     ],
     homeTypes: ["Condo", "Townhome", "High-Rise", "Adaptive Reuse"],
   },
@@ -388,7 +388,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     countySlug: "maricopa",
     zipCodes: ["85254"],
     districts: [],
-    description: "Kierland is the area around Kierland Commons, an outdoor shopping center with homes above the stores that was finished in 2000. The center has a Scottsdale mailing address but is in Phoenix, right at the city line.",
+    description: "Kierland is the area around Kierland Commons, an outdoor shopping center that opened in 2000, with loft homes added above the stores a few years later. The center has a Scottsdale mailing address but is in Phoenix, right at the city line.",
     more: [
       "The plan covers a little over 1,000 acres and dates to 1975, long before anything was built. It now includes the Westin resort, three nine-hole golf courses, offices, condominium towers and streets of single-family houses. Scottsdale Quarter is across the road, on the Scottsdale side. Which city an address belongs to decides its taxes, its services and who issues the permits, so it is worth checking.",
     ],
@@ -494,7 +494,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Chandler Unified School District"],
     description: "Fulton Ranch is a 520-acre planned community in south Chandler, between Alma School Road and Arizona Avenue, developed by Fulton Homes.",
     more: [
-      "Most of the houses were built between 2006 and 2012. Lakes, streams and waterfalls cover roughly 30 acres, with paths beside them, and the shops and restaurants of Fulton Ranch Towne Center are on the Arizona Avenue side.",
+      "Building began in 2005 and went on through the 2010s. Lakes, streams and waterfalls cover roughly 30 acres, with paths beside them, and the shops and restaurants of Fulton Ranch Towne Center are on the Arizona Avenue side.",
     ],
     homeTypes: ["Single-Family", "Townhome", "Patio Home"],
   },
@@ -507,7 +507,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Chandler Unified School District"],
     description: "Sun Groves is in the southeast corner of Chandler, south of Riggs Road between Lindsay and Val Vista, with Hunt Highway and the Pinal County line at its southern edge.",
     more: [
-      "D.R. Horton and Fulton Homes built most of it between 2002 and 2010. Residents share a pool, sports courts and a good deal of grass. It is a long way from the freeway: Loop 202 is about five miles north, a drive that takes longer than the distance suggests at rush hour.",
+      "D.R. Horton and Fulton Homes built most of it between 2002 and 2010. Residents share parks, a lake, sports courts and a good deal of grass. It is a long way from the freeway: Loop 202 is about five miles north, a drive that takes longer than the distance suggests at rush hour.",
     ],
     homeTypes: ["Single-Family", "Townhome"],
   },
@@ -520,7 +520,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Chandler Unified School District"],
     description: "Downtown Chandler is the town that Dr. Alexander J. Chandler, a veterinary surgeon, laid out on his ranch and opened in May 1912.",
     more: [
-      "He built the San Marcos Hotel the same year, and it still stands on the west side of the square. Most of the buildings around it, with their covered sidewalks, date from the 1910s and 1920s and now hold restaurants and bars. Houses near the center range from the 1930s to a few years old, often on the same street.",
+      "He began the San Marcos Hotel the same year and opened it in November 1913, and it still stands on the west side of the square. Most of the buildings around it, with their covered sidewalks, date from the 1910s and 1920s and now hold restaurants and bars. Houses near the center range from the 1910s to a few years old, often on the same street.",
     ],
     homeTypes: ["Single-Family", "Condo", "Townhome", "Ranch"],
   },
@@ -572,7 +572,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Higley Unified School District"],
     description: "Agritopia is a 166-acre planned community near Loop 202 in Gilbert, built around a working farm that is certified organic, with shops, restaurants and an assisted living residence.",
     more: [
-      "Joe Johnston developed it in the 2000s on his family's farm. There are 452 house lots, with front porches near the sidewalk and low fences between neighbors, as he wanted. The old tractor shed is now Joe's Farm Grill, the farm sells what it grows, and Epicenter, a block of apartments over restaurants, opened beside it in 2022.",
+      "Joe Johnston developed it in the 2000s on his family's farm. There are 452 house lots, with front porches near the sidewalk and low fences between neighbors, as he wanted. The family's own house is now Joe's Farm Grill, the tractor shed became a coffee shop, the farm sells what it grows, and Epicenter, a block of apartments over restaurants, opened beside it in 2022.",
     ],
     homeTypes: ["Single-Family", "Cottage", "Custom"],
   },
@@ -609,9 +609,9 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     countySlug: "maricopa",
     zipCodes: ["85281"],
     districts: [],
-    description: "Maple-Ash is the oldest neighborhood in Tempe, a few shaded blocks west of Mill Avenue between University Drive and the streets just south.",
+    description: "Maple-Ash is one of the oldest neighborhoods in Tempe, a few shaded blocks west of Mill Avenue between University Drive and the streets just south.",
     more: [
-      "The city counts three subdivisions in it: the Gage Addition of 1909, Park Tract of 1924 and College View of 1945. Lots are large and many are still flood irrigated, which keeps the lawns green and the trees tall. It holds the greatest concentration of historic buildings in Tempe, and with the university across the street, plenty of the houses are rented to students.",
+      "The city counts three subdivisions in it: the Gage Addition of 1909, Park Tract of 1924 and College View of 1945. Lots are large and many are still flood irrigated, which keeps the lawns green and the trees tall. It holds the greatest concentration of historic buildings in Tempe, with the university across the street.",
     ],
     homeTypes: ["Historic Bungalow", "Ranch", "Craftsman", "Cottage"],
   },
@@ -622,9 +622,9 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     countySlug: "maricopa",
     zipCodes: ["85281", "85282"],
     districts: ["Tempe Union High School District","Tempe Elementary School District"],
-    description: "University Heights is a small neighborhood of about 100 acres east of the Arizona State University campus, built from 1954 to 1960 as Tempe spread south and east after the war.",
+    description: "University Heights is a small neighborhood just south of the Arizona State University campus, built from 1954 to 1960 as Tempe spread south and east after the war.",
     more: [
-      "The houses are mostly low brick and block ranches of that period on modest lots. The campus is an easy bicycle ride away. In a neighborhood this near the university, ask how the houses on either side are used before you buy.",
+      "The campus is close enough to reach on foot or by bicycle. In a neighborhood this near the university, ask how the houses on either side are used before you buy.",
     ],
     homeTypes: ["Single-Family", "Ranch", "Townhome", "Duplex"],
   },
@@ -676,7 +676,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Peoria Unified School District"],
     description: "Old Town Peoria is the few blocks between Peoria Avenue and Madison Street from 83rd to 84th avenues, settled in the late 1880s by families from Peoria, Illinois.",
     more: [
-      "The town well of 1889 was in what is now Osuna Park, and the two-room Central School of 1906 is the historical society's museum. A fire in 1917 destroyed most of the business district, which is why the older buildings are brick. The city built a performing arts center here in the 2000s to bring people back downtown.",
+      "The town well of 1889 was in what is now Osuna Park, and the two-room Central School of 1906, for years a museum, reopened in December 2026 as the city's Schoolhouse Art Center. A fire in 1917 destroyed most of the business district, and owners rebuilt with sturdier materials. The city built a performing arts center here in the 2000s to bring people back downtown.",
     ],
     homeTypes: ["Single-Family", "Ranch", "Starter Home"],
   },
@@ -713,7 +713,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     countySlug: "maricopa",
     zipCodes: ["85388"],
     districts: ["Dysart Unified School District"],
-    description: "Surprise Farms is a planned community of nearly 4,000 homes on the west side of Surprise, about four miles from the city center and close to Loop 303.",
+    description: "Surprise Farms is a planned community of about 4,400 homes on the west side of Surprise, a few miles from the city center and close to Loop 303.",
     more: [
       "It went up quickly, most of it between 2003 and 2009, in a dozen or so subdivisions by different builders. The city's Surprise Farms Community Park has ball fields and a lighted skate park. The White Tank Mountains fill the view to the southwest, and the regional park there has miles of trails.",
     ],
@@ -728,7 +728,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Buckeye Union High School District","Liberty Elementary School District"],
     description: "Estrella is a planned community of about 20,000 acres south of the Gila River in Goodyear, at the foot of the Sierra Estrella.",
     more: [
-      "Charles Keating started it in the 1980s, and it stalled when his savings and loan collapsed in 1989. Later owners finished two lakes, a golf course and several thousand houses, and a group led by Toll Brothers bought the remaining land in 2021. The setting is beautiful and somewhat removed, with Estrella Parkway as the main road north to Interstate 10.",
+      "Charles Keating started it in the 1980s, and it stalled when his savings and loan collapsed in 1989. The two lakes date from his time. Later owners added a golf course and several thousand houses, and Harvard Investments, Toll Brothers and Värde Partners bought the remaining land together in 2021. The setting is beautiful and somewhat removed, with Estrella Parkway as the main road north to Interstate 10.",
     ],
     homeTypes: ["Single-Family", "Townhome", "Custom"],
   },
@@ -741,7 +741,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Agua Fria Union High School District","Litchfield Elementary School District"],
     description: "Palm Valley is the planned community along the north side of Interstate 10 in Goodyear, next to Litchfield Park.",
     more: [
-      "It was farmland belonging to Goodyear until SunCor began developing it, and building has gone on in stages since the 1990s, which is why its subdivisions vary so much in age and size. Two golf courses run through it. McDowell Road has the shops, hospital and offices, and the Goodyear ballpark is a few miles south.",
+      "It was farmland belonging to Goodyear until SunCor began developing it, and building has gone on in stages since the 1990s, which is why its subdivisions vary so much in age and size. A public golf club with 27 holes runs through it. McDowell Road has the shops, hospital and offices, and the Goodyear ballpark is a few miles south.",
     ],
     homeTypes: ["Single-Family", "Patio Home", "Townhome"],
   },
@@ -752,9 +752,9 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     countySlug: "maricopa",
     zipCodes: ["85338"],
     districts: ["Agua Fria Union High School District","Avondale Elementary School District"],
-    description: "Canyon Trails is a planned community in Goodyear, about 22 miles west of downtown Phoenix, with Interstate 10 on its north side, Loop 303 on the west and Estrella Parkway on the east.",
+    description: "Canyon Trails is a planned community in Goodyear, with Interstate 10 on its north side, Cotton Lane on the west and Estrella Parkway on the east.",
     more: [
-      "The first houses were built around 2000 and builders are still working on the last pieces, with apartments and rental houses among the newest. Having two freeways at the corner is convenient, and it also means that streets near the edges hear them.",
+      "The first houses were built around 2000. Loop 303 now ends just to the north, at Van Buren Street, and the state is extending it south along Cotton Lane, with completion expected in 2030. Look at the route before choosing a house on that side.",
     ],
     homeTypes: ["Single-Family", "Townhome", "New Construction"],
   },
@@ -767,7 +767,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Agua Fria Union High School District","Litchfield Elementary School District"],
     description: "PebbleCreek is a gated golf community for residents 55 and older in Goodyear, opened by Robson Communities in 1993 and planned for about 6,200 homes.",
     more: [
-      "It has 54 holes of golf and two centers for everything else: Eagle's Nest, the original clubhouse, which opened in 1994, and Tuscany Falls, which was added in 2001. More than 10,000 people live here, so there are clubs for almost any interest and a theater for the ones that involve an audience.",
+      "It has 54 holes of golf and two centers for everything else: Eagle's Nest, the original clubhouse, which opened in 1994, and Tuscany Falls, whose clubhouse opened in 2004. More than 10,000 people live here, so there are clubs for almost any interest and a theater for the ones that involve an audience.",
     ],
     homeTypes: ["Single-Family", "Patio Home", "Villa"],
   },
@@ -806,7 +806,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Saddle Mountain Unified School District"],
     description: "Tartesso is a community in the desert west of the White Tank Mountains in Buckeye, about three and a half miles north of Interstate 10 on Sun Valley Parkway.",
     more: [
-      "The parkway was built in the 1980s for a development that failed, and for years it was known as the Road to Nowhere. Tartesso began in 2006, stopped at around 2,000 houses in the recession, and has started building again. Owners hold more than 10,000 acres around it, so expect it to look quite different in twenty years. Shops are still a drive away.",
+      "The parkway was built in the 1980s for a development that failed, and for years it was known as the Road to Nowhere. Tartesso began in the mid-2000s, stalled in the recession and has been building again since 2016. Owners hold more than 10,000 acres around it, so expect it to look quite different in twenty years. Shops are still a drive away.",
     ],
     homeTypes: ["Single-Family", "New Construction"],
   },
@@ -819,7 +819,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: [],
     description: "Festival Ranch is in the far north of Buckeye, about ten miles west of Surprise on Sun Valley Parkway, on the back side of the White Tank Mountains.",
     more: [
-      "Most of it is Sun City Festival, which Del Webb began in 2006 for residents 55 and older and planned for some 7,200 homes. Festival Foothills, beside it, is open to buyers of any age. The nearest full set of shops and hospitals is in Surprise.",
+      "Its best-known part is Sun City Festival, which Del Webb began in 2006 for residents 55 and older and planned for some 7,200 homes. Festival Foothills, beside it, is open to buyers of any age. A shopping center with a supermarket is planned, with construction due to start in 2027.",
     ],
     homeTypes: ["Single-Family", "Starter Home"],
   },
@@ -830,9 +830,9 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     countySlug: "maricopa",
     zipCodes: ["85142"],
     districts: ["Queen Creek Unified School District"],
-    description: "Circle G at Queen Creek is a neighborhood of large houses on half-acre to one-acre lots, west of Hawes Road and north of Chandler Heights Road.",
+    description: "Circle G at Queen Creek is a neighborhood of large houses on lots of about an acre, west of Hawes Road and north of Chandler Heights Road.",
     more: [
-      "The first houses were built in 1996 and others were added over the next two decades, so they differ more than they would in a subdivision by one builder. Some lots allow horses. Rules vary by section, and the county or town zoning for an address is the place to check what may be kept there.",
+      "The first houses were built in 1996 and others were added over the next two decades, so they differ more than they would in a subdivision by one builder. Some lots allow horses. The recorded rules and the zoning for an address are the place to check what may be kept there.",
     ],
     homeTypes: ["Single-Family", "Ranchette", "Custom"],
   },
@@ -843,9 +843,9 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     countySlug: "maricopa",
     zipCodes: ["85142"],
     districts: ["Queen Creek Unified School District"],
-    description: "Queen Creek Station is a neighborhood by Fulton Homes in the north of Queen Creek, near Rittenhouse and Ellsworth roads, that opened in 2015 and was largely complete by 2020.",
+    description: "Queen Creek Station is a neighborhood by Fulton Homes in the north of Queen Creek, near Rittenhouse and Ellsworth roads, that opened in 2015 and is now built out.",
     more: [
-      "The name refers to the railroad beside Rittenhouse Road, the line that gave the town its start. The town center, with most of its restaurants and shops, is a short drive south, and State Route 24 has shortened the drive to Loop 202 since it was extended in 2022.",
+      "The name refers to the railroad beside Rittenhouse Road, the line that gave the town its start. The town center, with most of its restaurants and shops, is a short drive south, and State Route 24, which has joined Ellsworth Road to Loop 202 since 2014, is close by.",
     ],
     homeTypes: ["Single-Family", "Townhome", "New Construction"],
   },
@@ -858,7 +858,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: [],
     description: "Paradise Valley Estates is a small group of large houses in the town of Paradise Valley, which incorporated in 1961 so that its residents could keep one-acre lots and keep out most commerce.",
     more: [
-      "The houses date from the 1970s to the 2000s and are being rebuilt one at a time, as they are all over town. Paradise Valley levies no town property tax and depends instead on its resorts, several of which are a few minutes away.",
+      "Older houses all over town are being replaced one at a time. Paradise Valley levies no town property tax and depends instead on its resorts, several of which are a few minutes away.",
     ],
     homeTypes: ["Luxury Estate", "Custom", "Compound"],
   },
@@ -871,7 +871,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Scottsdale Unified School District"],
     description: "Clearwater Hills is a guard-gated hillside neighborhood beside the Phoenix Mountains Preserve, with houses built from 1957 to the present.",
     more: [
-      "It has 217 lots, and 203 of them are on unincorporated county land inside the town of Paradise Valley, an arrangement known as a county island. That changes who issues a building permit and which rules apply to the slope, so it should be one of the first questions about any lot here.",
+      "Most of its lots are on unincorporated county land inside the town of Paradise Valley, an arrangement known as a county island. That changes who issues a building permit and which rules apply to the slope, so it should be one of the first questions about any lot here.",
     ],
     homeTypes: ["Luxury Estate", "Custom", "Compound"],
   },
@@ -923,7 +923,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: [],
     description: "Cave Creek was settled in 1870 and named for a cave beside the creek, with gold prospectors arriving a few years later.",
     more: [
-      "Its downtown is a mile or so of Cave Creek Road, with saloons, a rodeo ring, shops selling saddles and metal sculpture, and more hitching posts than most places still need. Harold's and the Buffalo Chip have live music most weekends. Houses are up the washes and hills on either side, usually on an acre or more.",
+      "Its downtown is a mile or so of Cave Creek Road, with saloons, a rodeo ring, shops selling saddles and metal sculpture, and more hitching posts than most places still need. Harold's and the Buffalo Chip have live music most weekends. Houses are up the washes and hills on either side, often on an acre or more.",
     ],
     homeTypes: ["Custom", "Ranchette", "Single-Family"],
   },
@@ -975,7 +975,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["J.O. Combs Unified School District"],
     description: "Pecan Creek is a neighborhood of about 1,300 houses in the north of San Tan Valley, near Gantzel and Combs roads, in two parts called Pecan Creek and Pecan Creek South.",
     more: [
-      "Most of the southern half was built by D.R. Horton from 2006 on. Queen Creek is just over the county line, and much of the shopping people here do is on that side.",
+      "D.R. Horton was one of the builders of the southern half, starting in the mid-2000s. Queen Creek is just over the county line, and much of the shopping people here do is on that side.",
     ],
     homeTypes: ["Single-Family", "Starter Home"],
   },
@@ -1025,9 +1025,9 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     countySlug: "pinal",
     zipCodes: ["85138"],
     districts: ["Maricopa Unified School District"],
-    description: "Province is a gated community in Maricopa for residents 55 and older, with 2,217 homes planned around 50 acres of lakes.",
+    description: "Province is a gated community in Maricopa for residents 55 and older, with about 2,000 homes planned around 50 acres of lakes.",
     more: [
-      "Engle Homes opened it in 2004 and Meritage took over four years later. More than 30 percent of the land is parks and open space, the lakes are stocked for catch-and-release fishing, and the main clubhouse looks out over the water. Phoenix is about 38 miles north on State Route 347.",
+      "Engle Homes started it in the early 2000s, and Meritage bought the remaining lots in 2009. More than 30 percent of the land is parks and open space, the lakes are stocked for catch-and-release fishing, and the main clubhouse looks out over the water. Phoenix is about 38 miles north on State Route 347.",
     ],
     homeTypes: ["Single-Family", "Patio Home", "Villa"],
   },
@@ -1077,9 +1077,9 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     countySlug: "pinal",
     zipCodes: ["85138"],
     districts: ["Maricopa Unified School District"],
-    description: "Glennwilde, also written as Glennwilde Groves, is a neighborhood of about 2,000 houses in Maricopa, most of them built between 2005 and 2012.",
+    description: "Glennwilde, also written as Glennwilde Groves, is a neighborhood of about 2,000 houses in Maricopa, under construction since 2005.",
     more: [
-      "Central Arizona College has its Maricopa campus nearby. Residents share a pool, parks and sports courts. The city's library, recreation center and Copper Sky park, which has a lake and an aquatic center, are a few miles away on the south side of town.",
+      "Residents share a pool, parks and sports courts. The city library and Central Arizona College's Maricopa campus are a short drive east, and Copper Sky, a park with a lake, a recreation center and an aquatic center, is a short drive southwest.",
     ],
     homeTypes: ["Single-Family", "Starter Home"],
   },
@@ -1105,7 +1105,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Casa Grande Union High School District","Casa Grande Elementary School District"],
     description: "Casa Grande began in 1879 at the end of the Southern Pacific line. Fires in 1886 and 1893 destroyed the wooden buildings of the early town.",
     more: [
-      "What was rebuilt in brick and stone is the downtown you see now, on Florence Street and the streets either side. Highway 84 came through in 1928 and brought motor courts and neon, and a set of those signs has been restored in a small park downtown that is best seen after dark. The streets nearby have bungalows and early ranch houses.",
+      "Merchants rebuilt gradually, many of them in brick, and a number of those buildings still stand on and around Florence Street. Highway 84 came through in 1928 and brought motor courts and neon, and a set of those signs has been restored in a small park downtown that is best seen after dark. The streets nearby have bungalows and early ranch houses.",
     ],
     homeTypes: ["Single-Family", "Ranch", "Adobe", "Starter Home"],
   },
@@ -1131,7 +1131,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Tucson Unified School District"],
     description: "Sam Hughes is the neighborhood just east of the University of Arizona, between Campbell Avenue and Country Club Road, developed from 1921 into the 1950s.",
     more: [
-      "It takes its name from the elementary school in the middle of it, which honors a merchant who helped start Tucson's public schools. The original historic district has 588 contributing buildings, among them Spanish Colonial and Tudor revivals, Pueblo-style houses and brick bungalows. Himmel Park, with its library and pool, is the green at the center, and Third Street is one of the main bicycle routes to the university.",
+      "It takes its name from the elementary school in the middle of it, which honors a merchant who helped start Tucson's public schools. The original historic district has 585 contributing buildings, among them Spanish Colonial and Tudor revivals, Pueblo-style houses and brick bungalows. Himmel Park, with its library and pool, is the green at the center, and Third Street is one of the main bicycle routes to the university.",
     ],
     homeTypes: ["Single-Family", "Historic Bungalow", "Spanish Colonial", "Ranch"],
   },
@@ -1144,7 +1144,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Tucson Unified School District"],
     description: "Armory Park is the historic district just south of downtown Tucson, on land that was a military camp from the 1860s and later the site of the state armory that opened in 1914.",
     more: [
-      "The arrival of the Southern Pacific in 1880 made it the first American-style neighborhood in an adobe town, and part of the eastern side was company housing for railroad workers. Queen Anne cottages stand beside Sonoran row houses as a result. The Temple of Music and Art and the Children's Museum are at its northern end.",
+      "The arrival of the Southern Pacific in 1880 brought American building styles to an adobe town, and part of the eastern side was company housing for railroad workers. Queen Anne cottages stand beside Sonoran row houses as a result. The Temple of Music and Art and the Children's Museum are at its northern end.",
     ],
     homeTypes: ["Historic", "Adobe", "Victorian", "Townhome"],
   },
@@ -1157,7 +1157,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Tucson Unified School District"],
     description: "Barrio Viejo is what remains of Tucson's old Mexican American neighborhood south of downtown, with adobe houses from the nineteenth century built right up to the sidewalk and painted in strong colors.",
     more: [
-      "Most of it was demolished in the late 1960s for the Tucson Convention Center. The streets that survived, around Convent and Meyer, are a historic district, and Teatro Carmen, which opened in 1915 as a Spanish-language theater, is being restored. El Tiradito, a shrine where people still leave candles, is on Main Avenue. These are people's homes, so walk it as you would anyone's street.",
+      "About half of it was demolished in the late 1960s for the Tucson Convention Center. The streets that survived, around Convent and Meyer, are a historic district, and Teatro Carmen, which opened in 1915 as a Spanish-language theater, is being restored. El Tiradito, a shrine where people still leave candles, is on Main Avenue. These are people's homes, so walk it as you would anyone's street.",
     ],
     homeTypes: ["Adobe", "Historic Row House", "Sonoran", "Townhome"],
   },
@@ -1196,7 +1196,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Vail Unified School District"],
     description: "Rita Ranch is a large planned community on the southeast side of Tucson, along Houghton and Rita roads, built mostly from the 1990s on.",
     more: [
-      "Purple Heart Park, 37 acres with a pool, ball fields and a skate park, is the center of it. The vanished railroad stop of Esmond was nearby, and in 1903 two trains met head-on close to it, killing 14 people. The University of Arizona's Tech Park is just across the interstate, and Davis-Monthan Air Force Base is about 20 minutes away.",
+      "Purple Heart Park, 37 acres with ball fields, a skate park and a splash pad, is the center of it. Its pool is closed until the summer of 2027. The vanished railroad stop of Esmond was nearby, and in 1903 two trains met head-on close to it, killing 14 people. The University of Arizona's Tech Park is just across the interstate, and Davis-Monthan Air Force Base is about 20 minutes away.",
     ],
     homeTypes: ["Single-Family", "Townhome", "Patio Home"],
   },
@@ -1209,7 +1209,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: [],
     description: "Tanque Verde is an unincorporated community northeast of Tucson. It has a Tucson mailing address but is outside the city.",
     more: [
-      "Ranchers settled along the wash in the 1800s, and the school district dates to 1886. Houses came in the 1960s and 1970s, mostly ranch style, with room for horses, and private covenants have kept much of the land open since. Two mountain ranges, the Catalinas and the Rincons, meet the valley, and the roads to Mount Lemmon and to Saguaro National Park East both start nearby.",
+      "Ranchers settled along the wash in the 1800s, and the school district dates to 1886. Suburban building followed the Second World War, and many of the larger lots allow horses. Two mountain ranges, the Catalinas and the Rincons, meet the valley, and the roads to Mount Lemmon and to Saguaro National Park East both start nearby.",
     ],
     homeTypes: ["Single-Family", "Ranchette", "Custom", "Equestrian"],
   },
@@ -1220,7 +1220,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     countySlug: "pima",
     zipCodes: ["85716"],
     districts: ["Tucson Unified School District"],
-    description: "Broadmoor-Broadway Village is a midtown Tucson neighborhood between Tucson Boulevard and Country Club Road, just south of Broadway, with the wash called Arroyo Chico running through the middle.",
+    description: "Broadmoor-Broadway Village is a midtown Tucson neighborhood between Tucson Boulevard and Country Club Road, just south of Broadway, with the wash called Arroyo Chico running through its southern part.",
     more: [
       "Broadmoor was laid out in 1944 on a former golf course, one of the first subdivisions in the city drawn with the car in mind, and it is a historic district. The Broadway Village shopping center on the corner was designed in 1939 by Josias Joesler for John and Helen Murphey, and it is generally called the first shopping center in Tucson.",
     ],
@@ -1233,7 +1233,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     countySlug: "pima",
     zipCodes: ["85746"],
     districts: ["Tucson Unified School District"],
-    description: "Midvale Park is a planned community of about 3,550 homes on the southwest side of Tucson, between Interstate 19 and Mission Road from Irvington Road to Valencia Road.",
+    description: "Midvale Park is a planned community of more than 3,000 homes on the southwest side of Tucson, between Interstate 19 and Mission Road from Irvington Road to Valencia Road.",
     more: [
       "It was Midvale Farms before the houses were built in the 1980s, on fields watered by the Santa Cruz River. The Loop, the paved path that now circles much of Tucson, follows the river along this side of town, and Mission San Xavier del Bac is about ten minutes south.",
     ],
@@ -1246,7 +1246,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     countySlug: "pima",
     zipCodes: ["85705", "85719"],
     districts: ["Tucson Unified School District"],
-    description: "Iron Horse is a small historic district between downtown Tucson and the University of Arizona, eight blocks from Fourth Avenue to Euclid Avenue.",
+    description: "Iron Horse is a small historic district between downtown Tucson and the University of Arizona, running from Fourth Avenue to Euclid Avenue.",
     more: [
       "It was built from the 1880s for people who worked on the Southern Pacific, who, by local account, were expected to live within earshot of the train whistle. The houses are modest, many of them brick, and have been on the National Register since 1986. Fourth Avenue's shops and bars and the streetcar are at the western edge. So are the trains, which still run day and night.",
     ],
@@ -1274,7 +1274,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Amphitheater Unified School District"],
     description: "Rancho Vistoso was a ranch when Lloyd Golder III bought it in the 1950s. Oro Valley annexed it in 1987, and it is now a planned community that makes up much of the northern half of the town.",
     more: [
-      "Sun City Oro Valley, for residents 55 and older, was the first part built, beginning in 1986. Honey Bee Canyon Park, where there are Hohokam petroglyphs, runs through the middle. The golf course closed in 2018, and after a long campaign by neighbors the land became a nature preserve.",
+      "Sun City Oro Valley, for residents 55 and older, was the first part built, beginning in 1986. Honey Bee Canyon Park, where there are Hohokam petroglyphs, runs through the middle. One of its golf courses, the Golf Club at Vistoso, closed in 2018, and after a long campaign by neighbors the land became a nature preserve.",
     ],
     homeTypes: ["Single-Family", "Townhome", "Patio Home"],
   },
@@ -1287,7 +1287,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: [],
     description: "This is the area around the Oro Valley Marketplace, a 114-acre shopping center at the southwest corner of Oracle and Tangerine roads that is being rebuilt as the Oro Valley Village Center.",
     more: [
-      "The center never filled up, and the town approved a new plan for it in 2023. Work on the first 320 apartments began in October 2025, with a park, two hotels and more apartments to follow. Catalina State Park is directly across Oracle Road, and the Loop path along the Cañada del Oro passes the property.",
+      "The center never filled up, and the town approved a new plan for it in 2022. Work on the first 320 apartments began in October 2025, with a park, two hotels and more apartments to follow. Catalina State Park is directly across Oracle Road, and the Loop path along the Cañada del Oro passes the property.",
     ],
     homeTypes: ["Single-Family", "Townhome", "Condo"],
   },
@@ -1300,7 +1300,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Marana Unified School District"],
     description: "Dove Mountain is a planned community in Marana, in the foothills of the Tortolita Mountains. It opened in 1998 and covers more than 6,200 acres. Tortolita means little turtle dove in Spanish.",
     more: [
-      "The Mehl family put the land together over 15 years, starting from a ranch of 1,350 acres. There are about 5,000 homes, among them Heritage Highlands, for residents 55 and older, and houses around the Ritz-Carlton. Two private clubs and one public course have golf, and the town keeps a network of trails into the Tortolitas.",
+      "The Mehl family put the land together over 15 years, starting from a ranch of 1,350 acres. Nearly 4,000 homes had been built by the middle of 2026, among them Heritage Highlands, for residents 55 and older, and houses around the Ritz-Carlton. Two private clubs and one public course have golf, and the town keeps a network of trails into the Tortolitas.",
     ],
     homeTypes: ["Luxury Estate", "Custom", "Villa", "Single-Family"],
   },
@@ -1313,7 +1313,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Marana Unified School District"],
     description: "Gladden Farms is a planned community of about 1,350 acres in northern Marana, on former farmland beside the Santa Cruz River.",
     more: [
-      "Engineering began in 2002, and Marana celebrated the neighborhood's twentieth anniversary in 2024. The town hall, the library and the community center are all close by, as are Heritage River Park and its splash pad. Shops have been slow to arrive, though a 14-acre center on Tangerine Road is planned.",
+      "Engineering began in 2002, and Marana celebrated the neighborhood's twentieth anniversary in 2024. The town hall and the community center are all close by, as are Heritage River Park and its splash pad. A shopping center with a Fry's supermarket has opened on Tangerine Road, and work on a second one, of 14 acres, began in 2025.",
     ],
     homeTypes: ["Single-Family", "Townhome", "New Construction"],
   },
@@ -1324,7 +1324,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     countySlug: "pima",
     zipCodes: ["85743"],
     districts: ["Marana Unified School District"],
-    description: "Continental Ranch is a large planned community in the southern part of Marana, between the Santa Cruz River and the Tucson Mountains, developed from 1989 to 2008.",
+    description: "Continental Ranch is a large planned community in the southern part of Marana, between the Santa Cruz River and the Tucson Mountains, developed from 1989 into the 2000s.",
     more: [
       "Del Webb built one section, Sunflower, for residents 55 and older. The rest is conventional single-family housing with parks along the river, where the Loop gives cyclists a paved route into Tucson with no traffic. Shops are at Cortaro Road and Interstate 10.",
     ],
@@ -1339,7 +1339,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Sahuarita Unified School District"],
     description: "Rancho Sahuarita is a planned community of about 3,000 acres south of Tucson, on farmland that Bob Sharpe bought in the 1990s. The first house closed in 2002.",
     more: [
-      "More than 20,000 people now live in some 6,000 homes, which is over half the town. Association dues cover a large clubhouse with a pool, a splash park and fitness classes. Sahuarita Lake, with a path around it, is open to the public and stocked with fish, and anyone 10 or older needs a state license to use a rod there.",
+      "The developer counts more than 25,000 residents in some 7,000 homes, which is well over half the town. Association dues cover a large clubhouse with a pool, a splash park and fitness classes. Sahuarita Lake, with a path around it, is open to the public and stocked with fish, and anyone 10 or older needs a state license to use a rod there.",
     ],
     homeTypes: ["Single-Family", "Townhome", "New Construction"],
   },
@@ -1352,7 +1352,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Continental Elementary School District"],
     description: "Quail Creek is a gated golf community for residents 55 and older in the south of Sahuarita, though its mailing address is Green Valley.",
     more: [
-      "It was started in the early 1990s, and Robson Communities bought it in 1999 and planned it for about 4,000 homes. There are 27 holes of golf, and the Madera Clubhouse has the ballroom, restaurant and workshops. The Santa Rita Mountains and the bird-watching trails of Madera Canyon are about half an hour away.",
+      "It was started in the early 1990s, and Robson Communities bought it in 1999. There are 27 holes of golf, a restaurant called the Grill, the Madera Clubhouse with its ballroom, and a creative arts center with workshops. The Santa Rita Mountains and the bird-watching trails of Madera Canyon are about half an hour away.",
     ],
     homeTypes: ["Single-Family", "Patio Home", "Villa"],
   },
@@ -1365,7 +1365,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: [],
     description: "Green Valley is an unincorporated retirement community on the west side of the Santa Cruz River, 20 miles south of Tucson.",
     more: [
-      "Investors from Chicago bought 2,900 acres of the old Canoa land grant in 1961, and the first apartments opened a few years later. The original center, with the shopping plazas and the first recreation center, is along Continental Road and La Cañada Drive, where golf carts have their own lanes. Most properties belong to Green Valley Recreation, which charges yearly dues and runs more than a dozen centers. The Titan Missile Museum is just north.",
+      "Investors from Chicago bought 2,900 acres of the old Canoa land grant in 1961, and the first apartments opened a few years later. Most properties belong to Green Valley Recreation, which charges yearly dues and runs more than a dozen centers. The Titan Missile Museum is just north.",
     ],
     homeTypes: ["Single-Family", "Townhome", "Patio Home", "Manufactured"],
   },
@@ -1378,7 +1378,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: [],
     description: "Superstition Foothills is a neighborhood in Gold Canyon, around Kings Ranch Road and the Gold Canyon golf courses, with the Superstition Mountains directly behind it.",
     more: [
-      "Its several small subdivisions were built mostly between 1998 and 2001, and a few new houses are still going up along Kings Ranch Road. The Dinosaur Mountain course, one of two at the resort, is known for its views and is open to the public. The trailhead for Hieroglyphic Canyon is reached from the same road.",
+      "Its several small subdivisions were built mostly from the late 1990s to the mid-2000s, and a few new houses are still going up along Kings Ranch Road. The Dinosaur Mountain course, one of two at the resort, is known for its views and is open to the public. The trailhead for Hieroglyphic Canyon is reached from the same road.",
     ],
     homeTypes: ["Single-Family", "Custom", "Ranchette"],
   },
@@ -1389,7 +1389,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     countySlug: "pinal",
     zipCodes: ["85120"],
     districts: [],
-    description: "Apache Junction is named for the place where the Apache Trail meets the Old West Highway, about 36 miles east of downtown Phoenix.",
+    description: "Apache Junction is named for the place where the Apache Trail meets the Old West Highway, about 33 miles east of downtown Phoenix.",
     more: [
       "There has never been much of a traditional downtown, and the city has been trying to make one, buying older property at the center and looking for builders. In the meantime the draws are up the road: Goldfield Ghost Town, the Superstition Mountain Museum and Lost Dutchman State Park are all within ten minutes on State Route 88.",
     ],
@@ -1404,7 +1404,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: [],
     description: "Litchfield Park is named for Paul Litchfield of Goodyear Tire and Rubber, who came to the valley in 1916 to find land for growing cotton.",
     more: [
-      "The company laid out the town for its managers and workers, and the oldest houses, on the streets around the Wigwam, are from those years and the decades just after. Palms and citrus line the roads, a paved path system runs through town, and the whole place can be crossed on a bicycle in about ten minutes.",
+      "The company laid out the town for its managers and workers, and the Wigwam resort at its center began as lodging for visiting executives. A paved path system runs through town, which covers only about three square miles.",
     ],
     homeTypes: ["Single-Family", "Historic Bungalow", "Ranch", "Custom"],
   },
@@ -1443,7 +1443,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: [],
     description: "The part of Sun City south of Grand Avenue is the original development, where Del Webb began building in 1959 on cotton fields that had been the Marinette Ranch.",
     more: [
-      "The streets here are straight, unlike the circles of the later phases. Oakmont was the first recreation center and Fairway, since rebuilt, the second. The houses are the smallest and oldest in Sun City, many of them duplexes and garden apartments with shared lawns, and a great number have been remodeled.",
+      "The circular streets Sun City is known for came with the later phases. Oakmont was the first recreation center and Fairway, since rebuilt, the second. The houses are the oldest in Sun City, and there are duplexes and garden apartments among them.",
     ],
     homeTypes: ["Single-Family", "Patio Home", "Ranch"],
   },
@@ -1454,9 +1454,9 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     countySlug: "maricopa",
     zipCodes: ["85375"],
     districts: [],
-    description: "Sun City West is the retirement community Del Webb began in 1978, two miles west of the original Sun City, and finished with about 16,900 homes.",
+    description: "Sun City West is the retirement community Del Webb began in 1978, about two and a half miles west of the original Sun City, and finished with about 16,900 homes.",
     more: [
-      "R. H. Johnson Boulevard is the main street, with the largest of the four recreation centers, the library and the shops along it. There are seven golf courses run by the recreation centers and two private ones. At least one resident of each home must be 55 or older, and the community has no city government, so Maricopa County provides the services.",
+      "R. H. Johnson Boulevard is the main street, with the largest of the four recreation centers, the library and the shops along it. The recreation centers run seven golf courses, and there are two more, the private Briarwood club and the public Hillcrest course. At least one resident of each home must be 55 or older, and the community has no city government, so Maricopa County provides the services.",
     ],
     homeTypes: ["Single-Family", "Patio Home", "Villa"],
   },
@@ -1467,9 +1467,9 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     countySlug: "pinal",
     zipCodes: ["85118"],
     districts: ["Apache Junction Unified School District"],
-    description: "Gold Canyon East is the part of Gold Canyon toward Peralta Road, southeast of the golf resorts, where houses date from 1996 to the present.",
+    description: "Gold Canyon East is a part of Gold Canyon Ranch, off Kings Ranch Road on the north side of US 60.",
     more: [
-      "It is a mixture of gated subdivisions and custom houses on an acre or more. Peralta Road ends at one of the most used trailheads in the Superstition Mountains, and the new Peralta Regional Park is off the same road. US 60 is the only highway, and it carries everyone going to the Renaissance Festival on February and March weekends.",
+      "The name is used loosely, so ask which subdivision an address belongs to and which association governs it. Peralta Road, a few miles southeast, ends at one of the most used trailheads in the Superstition Mountains, and Peralta Regional Park is off the same road. US 60 is the way in and out, and it also carries everyone going to the Renaissance Festival on weekends from February into early April.",
     ],
     homeTypes: ["Single-Family", "Custom", "Golf Villa", "Patio Home"],
   },
@@ -1495,7 +1495,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Wickenburg Unified School District"],
     description: "Wickenburg Ranch is a golf community a few miles north of Wickenburg on US 93. It is part of the town but across the line in Yavapai County.",
     more: [
-      "The golf course, Big Wick, was finished in 2008, sat closed through the recession and opened in 2015, when Shea Homes began selling houses as Trilogy at Wickenburg Ranch. Two thousand or so homes are planned, some in the section for residents 55 and older and some open to everyone. The clubhouse restaurant is open to the public.",
+      "The golf course, Big Wick, was finished in 2008, sat closed through the recession and opened in 2015, when Shea Homes began selling houses as Trilogy at Wickenburg Ranch. Two thousand or so homes are planned, some in the section for residents 55 and older and some open to everyone.",
     ],
     homeTypes: ["Single-Family", "Patio Home", "Villa"],
   },
@@ -1508,7 +1508,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: [],
     description: "Wickenburg is named for Henry Wickenburg, the prospector who found the Vulture Mine in 1863. The mine worked, on and off, until 1942.",
     more: [
-      "Downtown is a few blocks around Frontier and Tegner streets, with the 1895 railroad depot now the visitor center and the Desert Caballeros Western Museum around the corner. Team ropers fill the town in winter, and it is normal to be behind a horse trailer in the drive-through. Older houses are on the streets above, and land for horses is on the edges in every direction.",
+      "Downtown is a few blocks around Frontier and Tegner streets, with the 1895 railroad depot now the visitor center and the Sigler Western Museum, known until 2026 as the Desert Caballeros, around the corner. Team ropers fill the town in winter. Older houses are on the streets above, and land for horses is on the edges in every direction.",
     ],
     homeTypes: ["Single-Family", "Ranch", "Ranchette", "Historic"],
   },
@@ -1518,10 +1518,10 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "tolleson",
     countySlug: "maricopa",
     zipCodes: ["85353"],
-    districts: ["Tolleson Union High School District","Fowler Elementary School District"],
+    districts: ["Tolleson Union High School District","Tolleson Elementary School District"],
     description: "Tolleson began as a 160-acre ranch at 91st Avenue and Van Buren Street, which its owners divided into lots in 1912.",
     more: [
-      "The town still covers only about six square miles, and warehouses take up a good share of them, which gives it far more jobs than houses. The old center along Van Buren has been rebuilt with wider sidewalks and shade. Interstate 10 is half a mile north, and downtown Phoenix is about 15 minutes away outside rush hour.",
+      "The town still covers only about six square miles, and warehouses take up a good share of them, which gives it far more jobs than houses. The old center along Van Buren has been rebuilt with wider sidewalks and shade. Interstate 10 is less than a mile north, and downtown Phoenix is about 15 minutes away outside rush hour.",
     ],
     homeTypes: ["Single-Family", "Starter Home", "Ranch"],
   },
@@ -1532,7 +1532,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     countySlug: "maricopa",
     zipCodes: ["85335"],
     districts: [],
-    description: "El Mirage was settled by farm workers in the 1930s on the west bank of the Agua Fria River, and became a city in 1951.",
+    description: "El Mirage was settled by farm workers in the 1930s on the west bank of the Agua Fria River, and incorporated in 1951.",
     more: [
       "The oldest streets are near Grand Avenue and El Mirage Road, with small houses from the farm years. Most of the rest was built in the early 2000s, when the population more than tripled in a decade. Luke Air Force Base is a few miles south, and its jets are part of daily life.",
     ],
@@ -1547,7 +1547,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: [],
     description: "Youngtown opened in 1954 as the first planned retirement community in the United States, six years ahead of Sun City next door.",
     more: [
-      "Ben Schleifer started it on 320 acres of farmland and set out to build small, affordable houses. The town dropped its age limit in 1998, after a dispute over a teenager living with his grandparents. Maricopa Lake and the park around it are at the center, and the houses are mostly the original small block ranches.",
+      "Ben Schleifer started it on 320 acres of farmland and set out to build small, affordable houses. The town dropped its age limit in 1998, after a dispute over a teenager living with his grandparents. Maricopa Lake and the park around it are at the center, and many of the original small houses are still standing.",
     ],
     homeTypes: ["Single-Family", "Ranch", "Starter Home"],
   },
@@ -1571,9 +1571,9 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     countySlug: "pima",
     zipCodes: ["85641"],
     districts: [],
-    description: "Vail began as a siding and water stop on the Southern Pacific Railroad, on land given by the brothers Edward and Walter Vail, who owned the Empire Ranch.",
+    description: "Vail began as a siding and water stop on the Southern Pacific Railroad, and is named for the brothers Edward and Walter Vail, who ranched in the area.",
     more: [
-      "The shrine of Santa Rita in the Desert, built in 1935, and the old post office are most of what remains of the first town. Vail has no city government and no downtown to speak of, and its center is wherever the schools and shops are, chiefly along Colossal Cave Road and Mary Ann Cleveland Way. Trains pass through often, at street level.",
+      "The shrine of Santa Rita in the Desert, built in 1935, and the old post office are left from the first town. Vail has no city government and no downtown to speak of, and its center is wherever the schools and shops are, chiefly along Colossal Cave Road and Mary Ann Cleveland Way. Trains pass through often, at street level.",
     ],
     homeTypes: ["Single-Family", "Ranchette", "New Construction"],
   },
@@ -1599,7 +1599,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: [],
     description: "South Tucson is a separate city of about one square mile, completely surrounded by Tucson.",
     more: [
-      "It incorporated in 1936, was dissolved, and incorporated again before the decade was out, mostly to stay clear of Tucson's taxes and rules. South Fourth Avenue and South Sixth Avenue have the Mexican restaurants that people cross town for, and murals cover many of the walls between them. Most of the houses are small and were built before 1960.",
+      "It incorporated in 1936, was dissolved, and incorporated again before the decade was out, mostly to stay clear of Tucson's taxes and rules. South Fourth Avenue and South Sixth Avenue have the Mexican restaurants that people cross town for, and murals cover many of the walls between them. A little over half of the houses were built before 1970.",
     ],
     homeTypes: ["Single-Family", "Ranch", "Starter Home"],
   },
@@ -1607,12 +1607,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     slug: "saddlebrooke",
     name: "SaddleBrooke",
     citySlug: "catalina",
-    countySlug: "pima",
+    countySlug: "pinal",
     zipCodes: ["85739"],
     districts: ["Oracle Elementary School District"],
     description: "SaddleBrooke is a retirement community north of Catalina, across the line in Pinal County, on land that was once part of Golder Ranch.",
     more: [
-      "Robson Communities opened it in 1987. It has more than 5,000 homes in two parts, SaddleBrooke One and SaddleBrooke Two, each with its own association, golf and clubhouses, so the dues and rules depend on which side a house is on. At around 3,300 feet it is noticeably cooler than Tucson, and the north face of the Catalinas is the view from much of it.",
+      "Robson Communities opened it in 1987. It has more than 5,000 homes in two parts, SaddleBrooke One and SaddleBrooke Two, each with its own association, golf and clubhouses, so the dues and rules depend on which side a house is on. At around 3,400 feet it is noticeably cooler than Tucson, and the north face of the Catalinas is the view from much of it.",
     ],
     homeTypes: ["Single-Family", "Villa", "Patio Home"],
   },
@@ -1636,9 +1636,9 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     countySlug: "maricopa",
     zipCodes: ["85213"],
     districts: [],
-    description: "The Groves is in northeast Mesa, in the citrus belt north of Brown Road, where many streets are still lined with orange trees.",
+    description: "The Groves is in the old citrus belt of northeast Mesa, around Brown Road and Val Vista Drive, where many streets are still lined with orange trees.",
     more: [
-      "Growers planted this high ground because cold air drains away from it on winter nights. Houses have been built among the groves since the 1940s, often on an acre or more, and a number of owners still water their trees by flood irrigation. In March the smell of the blossoms carries for blocks, and produce stands along Val Vista Drive sell the fruit all winter.",
+      "Houses were built among the groves after the war, often on large lots, and a number of owners still water their trees by flood irrigation. The commercial orchards have been giving way to housing, and one of the last stands on Val Vista Drive closed early in 2025 for lack of fruit. In March the smell of the blossoms still carries for blocks.",
     ],
     homeTypes: ["Single-Family", "Townhome", "New Construction"],
   },
@@ -1651,7 +1651,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     districts: ["Queen Creek Unified School District"],
     description: "Cadence at Gateway is a 464-acre planned community in southeast Mesa, near Phoenix-Mesa Gateway Airport, that opened in October 2018.",
     more: [
-      "Harvard Investments planned it for about 1,800 houses and 400 attached homes, and most of the houses were built by 2022. The community center, which residents call the Square, has pools, a gym and courts. The airport is growing, so stand outside for a while at different hours before settling on a street.",
+      "Harvard Investments planned it for about 1,800 houses and 400 attached homes. The community center, which residents call the Square, has pools, a gym and courts. The airport is growing, so stand outside for a while at different hours before settling on a street.",
     ],
     homeTypes: ["Single-Family", "Townhome", "New Construction"],
   },

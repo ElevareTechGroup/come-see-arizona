@@ -29,12 +29,13 @@ Credentials: 2,688 homes personally sold across the Phoenix metropolitan area
 - /tourist-info: Practical visitor information
 - /explore: 42 cities, 128 neighborhoods, 180 ZIP codes and 34 school districts
 - /housing-market: Reported home prices for 42 cities
+- /moving-to-arizona: Moving guide in six chapters (where to live, costs, buying a home, work and schools, first year, heat and water), with sources and the date checked
 - /meetings, /travel-trade, /about-arizona-tourism: Industry pages
 - /ai: Notes for AI assistants
 
 ## Where the Data Comes From
 
-- Home prices: city and county figures were gathered by an automated web search. They have not been checked by hand. Treat them as approximate. The search date is shown on each page.
+- Home prices: three-month medians published by Redfin for all home types, collected automatically. Treat them as approximate. The end of the period is shown beside each figure.
 - Neighborhoods and ZIP codes: no home prices or rents are listed, because we do not have a source for them.
 - Events: confirm dates with the organizer.
 - Trail conditions: each carries the date it was last checked. Confirm with the land manager before hiking.

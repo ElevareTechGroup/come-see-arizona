@@ -9,7 +9,7 @@
 
 import { getAllCityMarkets, getCityMarket, getCountyMarket, getMarketPricesLastUpdated } from './dynamicLoader';
 import type { DynamicCityPrice } from './dynamicLoader';
-import { formatReportMonth } from './marketData';
+import { FEW_SALES, formatReportMonth } from './marketData';
 import { getCity, getCounty } from './lookups';
 
 export { formatPriceFull, formatReportMonth } from './marketData';
@@ -51,6 +51,11 @@ export function getMetroRows(metro: 'phoenix' | 'tucson'): MarketReportRow[] {
   return getMarketReportRows().filter((r) => counties.includes(r.countySlug));
 }
 
+/** Rows with enough sales behind them to name as the highest or lowest */
+export function withEnoughSales(rows: MarketReportRow[]): MarketReportRow[] {
+  return rows.filter((r) => !r.market.homesSold || r.market.homesSold >= FEW_SALES);
+}
+
 export function getReportRow(slug: string): MarketReportRow | undefined {
   const market = getCityMarket(slug);
   if (!market) return undefined;
@@ -74,9 +79,3 @@ export function getCountyPeers(slug: string): MarketReportRow[] {
 }
 
 export { getCountyMarket };
-
-export const MARKET_TYPE_LABELS: Record<string, string> = {
-  buyer: "buyer's market",
-  seller: "seller's market",
-  balanced: 'balanced market',
-};

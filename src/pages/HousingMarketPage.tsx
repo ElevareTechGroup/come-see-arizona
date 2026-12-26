@@ -8,10 +8,10 @@ import { PlaceHero, PlaceOpen, Band } from '../components/PlaceParts';
 import { photoSrc } from '../data/photos';
 import { homesSearchUrl } from '../data/homesSearch';
 import { siteConfig } from '../data/siteConfig';
-import { getCountyMarket, getMarketPricesLastUpdated, getMarketSourceNames } from '../data/dynamicLoader';
+import { getCountyMarket, getMarketPricesLastUpdated } from '../data/dynamicLoader';
 import { COUNTIES } from '../data/lookups';
-import { getMetroRows, getReportMonth, formatPriceFull, formatReportMonth } from '../data/housingMarket';
-import { list, marketSentences } from './contentGenerator';
+import { getMetroRows, getReportMonth, withEnoughSales, formatPriceFull, formatReportMonth } from '../data/housingMarket';
+import { marketSentences } from './contentGenerator';
 
 const CRUMBS = [{ name: 'Home', url: '/' }, { name: 'Housing Market', url: '/housing-market' }];
 
@@ -20,10 +20,12 @@ export default function HousingMarketPage() {
   const phoenix = getMetroRows('phoenix');
   const tucson = getMetroRows('tucson');
   const maricopa = getCountyMarket('maricopa');
-  const middle = phoenix[Math.floor(phoenix.length / 2)];
   const count = phoenix.length + tucson.length;
-  const lead = `Reported medians in the ${phoenix.length} Phoenix area cities and towns we follow run from ${formatPriceFull(phoenix[phoenix.length - 1].market.medianHomePrice)} in ${phoenix[phoenix.length - 1].name} to ${formatPriceFull(phoenix[0].market.medianHomePrice)} in ${phoenix[0].name}, with ${middle.name}, at ${formatPriceFull(middle.market.medianHomePrice)}, near the middle. Around Tucson they run from ${formatPriceFull(tucson[tucson.length - 1].market.medianHomePrice)} in ${tucson[tucson.length - 1].name} to ${formatPriceFull(tucson[0].market.medianHomePrice)} in ${tucson[0].name}.`;
-  const description = `Reported median home prices for ${count} cities and towns around Phoenix and Tucson, ${month}, with the change over a year, price per square foot and days to sell.`;
+  const [phx, tuc] = [withEnoughSales(phoenix), withEnoughSales(tucson)];
+  const middle = phx[Math.floor(phx.length / 2)];
+  const from = (rows: typeof phx) => `from ${formatPriceFull(rows[rows.length - 1].market.medianHomePrice)} in ${rows[rows.length - 1].name} to ${formatPriceFull(rows[0].market.medianHomePrice)} in ${rows[0].name}`;
+  const lead = `Around Phoenix, median prices run ${from(phx)}, with ${middle.name}, at ${formatPriceFull(middle.market.medianHomePrice)}, near the middle. Around Tucson they run ${from(tuc)}. Both ranges leave out the few towns where fewer than 30 homes sold in three months.`;
+  const description = `Reported median home prices for ${count} cities and towns around Phoenix and Tucson, ${month}, with the change over a year, homes sold and days to sell.`;
 
   return (
     <>
@@ -53,7 +55,7 @@ export default function HousingMarketPage() {
         facts={maricopa ? [
           ['Maricopa County median', formatPriceFull(maricopa.medianHomePrice)],
           ...(maricopa.yearOverYearChange ? [['Change in a year', maricopa.yearOverYearChange] as [string, string]] : []),
-          ...(maricopa.avgDaysOnMarket ? [['Average days to sell', maricopa.avgDaysOnMarket] as [string, number]] : []),
+          ...(maricopa.avgDaysOnMarket ? [['Median days to sell', maricopa.avgDaysOnMarket] as [string, number]] : []),
         ] : []}
       >
         <nav className="page-menu" aria-label="On this page">
@@ -91,10 +93,10 @@ export default function HousingMarketPage() {
       <Band id="sources" title="How to read these numbers">
         <div className="city-prose">
           <p>
-            An automated search collects these figures from public pages such as {list(getMarketSourceNames().slice(0, 3))}, most recently in {formatReportMonth(getMarketPricesLastUpdated())}. Nobody has checked them by hand, sites count sales in different ways, and a few towns have only an older figure, which is why the table gives the month. Where the search found nothing, it says so.
+            Every figure is Redfin’s median for all types of home sold over three months, so a condominium in Tempe and a ranch house in Mesa are counted the same way in every row. We collect them automatically and last did so in {formatReportMonth(getMarketPricesLastUpdated())}. Some of the smaller towns are a month or two behind the cities, which is why the table says when each period ended.
           </p>
           <p>
-            A median is the price in the middle, with half the sales above it and half below. In a town with few sales it can jump from one month to the next because three large houses happened to close, so give more weight to the big cities’ changes than to the small ones’. If a number here looks wrong to you, <Link to="/contact">tell us</Link> and we will look into it.
+            A median is the price in the middle, with half the sales above it and half below. In a town with few sales it can jump because three large houses happened to close, so we leave out the yearly change where fewer than 30 homes sold or where the swing was too large to mean much. If a number here looks wrong to you, <Link to="/contact">tell us</Link> and we will look into it.
           </p>
         </div>
       </Band>

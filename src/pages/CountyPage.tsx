@@ -2,7 +2,7 @@ import { useParams, Link } from 'react-router-dom';
 import Photo from '../components/Photo';
 import SEOHead from '../components/seo/SEOHead';
 import { getCounty, getCitiesByCounty, getDistrictsByCounty, COUNTIES, formatPrice, formatNumber } from '../data/lookups';
-import { getMarketAttribution, getCountyMarket } from '../data/dynamicLoader';
+import { FEW_SALES, getMarketAttribution, getCityMarket, getCountyMarket } from '../data/dynamicLoader';
 import { COUNTY_GUIDES } from '../data/countyGuides';
 import { photoSrc } from '../data/photos';
 import { PriceTrendChart } from '../components/MarketCharts';
@@ -23,7 +23,7 @@ export default function CountyPage() {
   const pictured = cities.slice(0, 3);
   const districts = getDistrictsByCounty(county.slug);
   const market = getCountyMarket(county.slug);
-  const byPrice = [...cities].sort((a, b) => b.medianHomePrice - a.medianHomePrice);
+  const byPrice = cities.filter((c) => (getCityMarket(c.slug)?.homesSold ?? FEW_SALES) >= FEW_SALES).sort((a, b) => b.medianHomePrice - a.medianHomePrice);
   const [high, low] = [byPrice[0], byPrice[byPrice.length - 1]];
 
   const crumbs = [

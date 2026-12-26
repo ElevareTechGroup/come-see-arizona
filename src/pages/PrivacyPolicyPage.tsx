@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import SEOHead from '../components/seo/SEOHead';
 import { siteConfig } from '../data/siteConfig';
 
-const EFFECTIVE_DATE = 'July 11, 2026';
+const EFFECTIVE_DATE = 'December 26, 2026';
 
 function LegalSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -41,7 +41,7 @@ export default function PrivacyPolicyPage() {
     <>
       <SEOHead
         title="Privacy Policy | Come See Arizona"
-        description="How Come See Arizona collects, uses, and protects your information, including newsletter signups, server logs, and third-party services."
+        description="How Come See Arizona collects, uses, and protects your information, including server logs, messages you send us, and third-party services."
         canonical="/privacy-policy"
         schema={webPageSchema}
         breadcrumbs={[
@@ -74,10 +74,6 @@ export default function PrivacyPolicyPage() {
 
           <LegalSection title="Information We Collect">
             <P>
-              <strong>Newsletter signups.</strong> If you subscribe to our newsletter, we collect the email address
-              you provide. Subscribing is optional and requires your explicit consent at the time of signup.
-            </P>
-            <P>
               <strong>Server and hosting logs.</strong> Like nearly every website, our hosting provider automatically
               records standard technical information when you visit, such as your IP address, browser type, the pages
               you request, and the time of the request. These logs are used for security, debugging, and capacity
@@ -93,15 +89,14 @@ export default function PrivacyPolicyPage() {
             <P>
               We do not sell your personal information. We do not run third-party advertising networks on the site,
               and we do not use cross-site tracking cookies. We do not require an account to read anything we publish.
+              If you use our moving planner, your dates and ticks are saved in your own browser and are not sent to us.
             </P>
           </LegalSection>
 
           <LegalSection title="How We Use Information">
             <P>
-              Newsletter email addresses are used only to send the Come See Arizona newsletter. Every issue includes
-              an unsubscribe link, and you can also unsubscribe at any time by emailing{' '}
-              <a href="mailto:info@comeseearizona.com" style={{ color: '#00666E', fontWeight: 600 }}>info@comeseearizona.com</a>.
-              Technical log data is used to keep the site secure, fast, and reliable.
+              If you write to us, we use your email address and message to answer you. Technical log data is used to
+              keep the site secure, fast, and reliable.
             </P>
           </LegalSection>
 
@@ -121,8 +116,7 @@ export default function PrivacyPolicyPage() {
 
           <LegalSection title="Data Retention">
             <P>
-              Newsletter addresses are kept until you unsubscribe, after which they are removed from our active
-              mailing list. Hosting logs are retained on our provider's standard rotation schedule and are not
+              Hosting logs are retained on our provider's standard rotation schedule and are not
               archived by us long term.
             </P>
           </LegalSection>
@@ -149,7 +143,7 @@ export default function PrivacyPolicyPage() {
           <LegalSection title="Changes to This Policy">
             <P>
               We may update this policy from time to time. When we do, we will update the effective date at the top
-              of this page. Material changes will be noted on the homepage or in the newsletter.
+              of this page. Material changes will be noted on the homepage.
             </P>
           </LegalSection>
 

@@ -77,7 +77,7 @@ export default function NeighborhoodPage() {
         breadcrumbs={crumbs}
       />
 
-      <PlaceHero image={getNeighborhoodImage(neighborhood.slug)} alt={`${city.name}, Arizona`} crumbs={crumbs} title={name} tagline={`${city.name}, ${county.name}`} />
+      <PlaceHero image={getNeighborhoodImage(neighborhood.slug)} alt={`${city.name}, Arizona`} crumbs={crumbs} title={name} tagline={county.slug === city.countySlug ? `${city.name}, ${county.name}` : `Near ${city.name}, in ${county.name}`} />
 
       <PlaceOpen
         lead={neighborhood.description}

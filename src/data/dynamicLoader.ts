@@ -14,7 +14,7 @@ import { getCityMarket, getCountyMarket } from './marketData';
 
 // ── Merged getters ──────────────────────────────────────────────────────
 
-export function getMergedCounty(slug: string): (County & { pricePerSqFt?: number; avgDaysOnMarket?: number; inventoryLevel?: string; marketTrend?: string; yearOverYearChange?: string }) | undefined {
+export function getMergedCounty(slug: string): (County & { pricePerSqFt?: number; avgDaysOnMarket?: number; yearOverYearChange?: string }) | undefined {
   const county = COUNTIES.find(c => c.slug === slug);
   if (!county) return undefined;
   const dynamic = getCountyMarket(slug);
@@ -24,13 +24,11 @@ export function getMergedCounty(slug: string): (County & { pricePerSqFt?: number
     medianHomePrice: dynamic.medianHomePrice,
     pricePerSqFt: dynamic.pricePerSqFt ?? undefined,
     avgDaysOnMarket: dynamic.avgDaysOnMarket ?? undefined,
-    inventoryLevel: dynamic.inventoryLevel,
-    marketTrend: dynamic.marketTrend,
     yearOverYearChange: dynamic.yearOverYearChange ?? undefined,
   };
 }
 
-export function getMergedCity(slug: string): (City & { pricePerSqFt?: number; avgDaysOnMarket?: number; marketType?: string }) | undefined {
+export function getMergedCity(slug: string): (City & { pricePerSqFt?: number; avgDaysOnMarket?: number }) | undefined {
   const city = CITIES.find(c => c.slug === slug);
   if (!city) return undefined;
   const dynamic = getCityMarket(slug);
@@ -40,7 +38,6 @@ export function getMergedCity(slug: string): (City & { pricePerSqFt?: number; av
     medianHomePrice: dynamic.medianHomePrice,
     pricePerSqFt: dynamic.pricePerSqFt ?? undefined,
     avgDaysOnMarket: dynamic.avgDaysOnMarket ?? undefined,
-    marketType: dynamic.marketType,
   };
 }
 

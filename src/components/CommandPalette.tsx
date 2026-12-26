@@ -20,6 +20,7 @@ const CORE_PAGES = [
   { label: 'Where to Stay in Arizona', href: '/where-to-stay', icon: BedDouble },
   { label: 'Arizona Travel Guides', href: '/travel-guides', icon: Map },
   { label: 'Explore Arizona Communities', href: '/explore', icon: MapPin },
+  { label: 'Moving to Arizona', href: '/moving-to-arizona', icon: Home },
   { label: 'Arizona Hiking Trails', href: '/trails', icon: Mountain },
   { label: 'Tourist Information', href: '/tourist-info', icon: Landmark },
   { label: 'For AI Assistants', href: '/ai', icon: Sparkles },

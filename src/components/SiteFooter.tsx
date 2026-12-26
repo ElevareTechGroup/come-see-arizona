@@ -42,7 +42,7 @@ export default function SiteFooter() {
           </div>
         </div>
         <div className="footer-bottom">
-          <p>&copy; 2026 Come See Arizona. All rights reserved.</p>
+          <p>&copy; 2026 Come See Arizona. All rights reserved. Incyte Realty supports equal housing opportunity.</p>
           <div className="footer-legal">
             <a href="/privacy-policy">Privacy Policy</a>
             <a href="/terms-of-use">Terms of Use</a>

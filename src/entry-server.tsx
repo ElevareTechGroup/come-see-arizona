@@ -28,6 +28,8 @@ import AIHubPage from './pages/AIHubPage';
 import ItinerariesLandingPage from './pages/ItinerariesLandingPage';
 import HousingMarketPage from './pages/HousingMarketPage';
 import CityHousingMarketPage from './pages/CityHousingMarketPage';
+import MovingGuidePage from './pages/MovingGuidePage';
+import MovingChapterPage from './pages/MovingChapterPage';
 import ContactPage from './pages/ContactPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsOfUsePage from './pages/TermsOfUsePage';
@@ -72,6 +74,8 @@ function ServerApp({ location }: { location: string }) {
         <Route path="/photo-credits" element={<PhotoCreditsPage />} />
         <Route path="/housing-market" element={<HousingMarketPage />} />
         <Route path="/housing-market/:citySlug" element={<CityHousingMarketPage />} />
+        <Route path="/moving-to-arizona" element={<MovingGuidePage />} />
+        <Route path="/moving-to-arizona/:chapter" element={<MovingChapterPage />} />
         <Route path="/explore" element={<ExplorePage />} />
         <Route path="/explore/county/:countySlug" element={<CountyPage />} />
         <Route path="/explore/city/:citySlug" element={<CityPage />} />

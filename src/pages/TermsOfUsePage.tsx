@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import SEOHead from '../components/seo/SEOHead';
 import { siteConfig } from '../data/siteConfig';
 
-const EFFECTIVE_DATE = 'July 11, 2026';
+const EFFECTIVE_DATE = 'December 26, 2026';
 
 function LegalSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -117,6 +117,17 @@ export default function TermsOfUsePage() {
               not constitute an offer, a solicitation, or real estate, legal, or financial advice. For advice specific
               to your situation, consult a licensed professional. Real estate services referenced on the Site are
               provided by {siteConfig.brokerageName}.
+            </P>
+          </LegalSection>
+
+          <LegalSection title="Fair Housing">
+            <P>
+              {siteConfig.brokerageName} supports the Fair Housing Act and Arizona's fair housing law. We do not steer
+              readers toward or away from any community, and we do not describe the people who live in one. Some
+              communities named on the Site limit residents by age under the federal exemption for housing for older
+              persons, and we mention that only as a fact about the community. Anyone who believes they have been
+              treated unfairly in housing can file a complaint with the{' '}
+              <a href="https://www.hud.gov/fairhousing" style={{ color: '#00666E', fontWeight: 600 }}>U.S. Department of Housing and Urban Development</a>.
             </P>
           </LegalSection>
 

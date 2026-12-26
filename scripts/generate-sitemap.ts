@@ -65,6 +65,12 @@ function generateSitemap(): void {
     entries.push({ url: page, lastmod: STATIC_DATE, priority: 0.3, changefreq: 'yearly' });
   }
 
+  // Moving guide and its chapters
+  entries.push({ url: '/moving-to-arizona', lastmod: TODAY, priority: 0.9, changefreq: 'monthly' });
+  for (const slug of loadTsArraySlugs('src/data/movingGuide.ts', /^ {2}slug:\s*'([^']+)'/gm)) {
+    entries.push({ url: `/moving-to-arizona/${slug}`, lastmod: TODAY, priority: 0.8, changefreq: 'monthly' });
+  }
+
   // County pages
   const countySlugs = loadTsArraySlugs('src/data/counties.ts', /slug:\s*'([^']+)'/g);
   for (const slug of countySlugs) {
