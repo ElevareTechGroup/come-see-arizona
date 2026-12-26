@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-25",
+  "lastUpdated": "2026-12-26",
   "events": [
     {
       "id": "evt-20261223-1",
@@ -1851,6 +1851,40 @@
       "sourceUrl": "https://www.experiencescottsdale.com/event/arizona-concours-delegance-2027/374383/",
       "source": "manual",
       "imageKeyword": "classic car concours lawn show",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "evt-20261226-1",
+      "title": "Mardi Gras Festival",
+      "startDate": "2027-02-06",
+      "endDate": null,
+      "time": "12:00 PM - 8:00 PM",
+      "venueName": "Dr. A.J. Chandler Park",
+      "venueCity": "Chandler",
+      "venueAddress": "178 E Commonwealth Ave, Chandler, AZ 85225",
+      "category": "Festival",
+      "description": "Angry Crab Shack hosts this family friendly Mardi Gras themed festival in downtown Chandler, with live music, free carnival rides, local food vendors and five eating competitions covering watermelon, wings, spicy sausage, pie and crawfish. The event also includes a food drive and a pet adoption event.",
+      "sourceUrl": "https://mardigrasaz.com",
+      "source": "manual",
+      "imageKeyword": "mardi gras festival beads carnival",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "evt-20261226-2",
+      "title": "Chandler Jazz Festival",
+      "startDate": "2027-04-01",
+      "endDate": "2027-04-04",
+      "time": "5:30 PM - 7:00 PM (Day 1)",
+      "venueName": "Dr. A.J. Chandler Park",
+      "venueCity": "Chandler",
+      "venueAddress": "3 S Arizona Ave, Chandler, AZ 85225",
+      "category": "Music",
+      "description": "The City of Chandler presents four days of free live jazz performances in downtown Chandler, running from an opening evening set through a full Saturday and Sunday lineup. The festival has featured touring jazz and blues acts alongside local musicians.",
+      "sourceUrl": "https://www.chandleraz.gov/index.php/events/chandler-jazz-festival-day-1",
+      "source": "manual",
+      "imageKeyword": "outdoor jazz festival live music",
       "lat": null,
       "lng": null
     }
