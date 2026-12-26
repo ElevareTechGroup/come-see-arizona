@@ -14,8 +14,9 @@ export default function PhotoCreditsPage() {
       />
       <h1>Photo credits</h1>
       <p>
-        Every photograph on this site is a real picture of the place it names. They come from
-        Wikimedia Commons, where photographers and public agencies share their work. We resized them,
+        Every photograph on this site is a real picture of the place it names. Nearly all
+        come from Wikimedia Commons, where photographers and public agencies share their work, and one
+        comes from Flickr. We resized them,
         and some are cropped to fit the page. Thank you to everyone listed here.
       </p>
       <ul>

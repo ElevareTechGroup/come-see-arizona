@@ -1669,15 +1669,25 @@ p { text-wrap: pretty; }
 .itinerary-index p { color: var(--color-text-secondary); margin-top: 4px; line-height: 1.45; }
 
 /* Home: living here. Laid out like a highway guide sign. */
-.home-living { background: #0F5B45; color: #fff; padding: 80px 0; }
-.home-living .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
-.home-living p { font-size: 19px; margin: 18px 0 28px; max-width: 46ch; }
-.home-living table { border: 3px solid #fff; border-radius: 14px; border-collapse: separate; border-spacing: 0; width: 100%; padding: 18px 28px; }
-.home-living caption { caption-side: bottom; text-align: left; font-size: 15px; padding-top: 12px; }
-.home-living th, .home-living td { padding: 7px 0 3px; font-size: clamp(22px, 2.3vw, 31px); font-weight: 700; line-height: 1.25; }
-.home-living th { text-align: left; }
-.home-living th a:hover { text-decoration: underline; text-underline-offset: 6px; }
-.home-living td { text-align: right; font-variant-numeric: tabular-nums; }
+.home-living { background: #fff; }
+.home-living-scene { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); min-height: min(680px, 42vw); background: #10263B; color: #fff; }
+.home-living-photo { position: relative; min-height: 380px; }
+.home-living-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 85% 50%; }
+.home-living-text { align-self: center; padding: 64px 56px 64px max(32px, calc((100vw - var(--page)) / 2 + 32px)); }
+.home-living-text h2 { font-size: clamp(42px, 4.9vw, 84px); line-height: 1; letter-spacing: -0.035em; max-width: 9ch; }
+.home-living-text > p { font-size: var(--copy); line-height: 1.5; margin: 24px 0 30px; max-width: 42ch; }
+.home-prices { padding-top: 56px; padding-bottom: 72px; }
+.home-prices-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 32px; align-items: baseline; }
+.home-prices-head h3 { font-size: clamp(25px, 2vw, 34px); font-weight: 700; }
+.home-prices-head p { font-size: 17px; color: var(--color-text-secondary); }
+.home-prices ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; list-style: none; margin: 30px 0 0; padding: 0; }
+.home-prices li a { display: block; height: 100%; padding-top: 16px; border-top: 4px solid #0F5B45; color: var(--color-text); }
+.home-prices li a:hover { border-top-color: var(--color-accent); }
+.home-prices li a:hover .home-price-town { text-decoration: underline; text-underline-offset: 4px; }
+.home-price-town, .home-price-figure, .home-price-change { display: block; }
+.home-price-town { font-size: 19px; font-weight: 700; }
+.home-price-figure { font-size: clamp(25px, 2.15vw, 40px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; margin: 4px 0; font-variant-numeric: tabular-nums; }
+.home-price-change { text-wrap: balance; font-size: 16px; line-height: 1.35; color: var(--color-text-secondary); }
 
 /* Interior pages */
 .explore-hero { height: auto; min-height: 480px; max-height: none; display: flex; align-items: flex-end; justify-content: flex-start; text-align: left; overflow: hidden; }
@@ -1743,13 +1753,13 @@ a.explore-info-card:hover h3 { color: var(--color-primary); text-decoration: und
   .home-hero { min-height: 78vh; }
   .home-hero-text { padding-bottom: 84px; }
   .photo-credit { left: 0; max-width: none; }
-  .home-intro, .elev-detail, .trip-architect, .home-events, .home-stories, .itinerary-index, .home-living .wrap { grid-template-columns: minmax(0, 1fr); }
+  .home-intro, .elev-detail, .trip-architect, .home-events, .home-stories, .itinerary-index { grid-template-columns: minmax(0, 1fr); }
   .home-elevation, .home-events, .home-itineraries { padding-top: 64px; padding-bottom: 64px; }
   .home-stories { padding-bottom: 64px; }
-  .home-planner, .home-places, .home-living { padding: 60px 0; }
+  .home-planner, .home-places { padding: 60px 0; }
   .elev-scroll { margin: 0 -20px; padding: 0 20px; }
   .elev-chart { height: 420px; min-width: 1040px; }
-  .elev-detail, .home-stories, .home-living .wrap { gap: 28px; }
+  .elev-detail, .home-stories { gap: 28px; }
   .ta-steps, .ta-panel { grid-column: 1; grid-row: auto; }
   .ta-steps { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 20px 0; }
   .ta-panel { padding: 26px 20px; min-height: 0; }
@@ -1771,7 +1781,6 @@ a.explore-info-card:hover h3 { color: var(--color-primary); text-decoration: und
   .itinerary-index a { grid-template-columns: 120px 1fr; gap: 16px; }
   .itinerary-index img { height: 100px; }
   .itinerary-index h3 { font-size: 21px; }
-  .home-living table { padding: 14px 16px; }
   .credits-page li { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2536,4 +2545,18 @@ td a, th a { display: inline-block; padding: 5px 0 2px; }
   .main-nav, footer, .explore-hero, .page-menu, .move-setup, .move-actions, .closing-split { display: none !important; }
   .city-band:not(#plan):has(~ .city-band), .city-band:not(#plan) { padding: 12px 0; }
   .move-steps li { padding: 10px 0; }
+}
+
+@media (max-width: 1100px) {
+  .home-prices ul { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 32px; }
+  .home-prices-head { grid-template-columns: minmax(0, 1fr); gap: 8px; justify-items: start; }
+}
+@media (max-width: 700px) {
+  .home-prices { padding-top: 40px; padding-bottom: 56px; }
+  .home-prices ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+}
+@media (max-width: 900px) {
+  .home-living-scene { grid-template-columns: minmax(0, 1fr); }
+  .home-living-photo { order: -1; min-height: 0; aspect-ratio: 3 / 2; }
+  .home-living-text { padding: 36px 20px 48px; }
 }

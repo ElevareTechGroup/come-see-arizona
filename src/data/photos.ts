@@ -1,6 +1,6 @@
 /**
  * Every photograph on the site. Each one is a real, openly licensed picture of
- * the place named in `place`, from Wikimedia Commons. Resized WebP copies are in
+ * the place named in `place`, from Wikimedia Commons unless `page` says otherwise. Resized WebP copies are in
  * public/photos, named by key and width, with a JPEG copy for link previews.
  *
  * Rules: never add a generated image, and never use a photo of somewhere else
@@ -15,6 +15,8 @@ export interface PhotoRecord {
   place: string;
   credit: string;
   license: string;
+  /** Where the photo was published, when that is not Wikimedia Commons. */
+  page?: string;
 }
 
 const records = {
@@ -153,6 +155,7 @@ const records = {
   watson: {path: "4/47/Watson_Lake_2.JPG", w: 2592, h: 1944, max: 1280, place: "Watson Lake, Prescott", credit: "Benjamin Cody", license: "CC BY-SA 3.0"},
   arcosanti: {path: "a/a8/Arcosanti_Cliff_View.png", w: 5184, h: 2886, max: 1280, place: "Arcosanti", credit: "Carwil", license: "CC BY-SA 4.0"},
   saltriver: {path: "1/17/Bridge_over_Salt_River_(6827992800).jpg", w: 5298, h: 4053, max: 960, place: "Bridge over the Salt River", credit: "Alan Stark", license: "CC BY-SA 2.0"},
+  deserthills: {path: "flickr/2341071260", w: 1024, h: 680, max: 1024, place: "A home in Desert Hills, north of Phoenix", credit: "Ben Freedman", license: "CC BY 2.0", page: "https://www.flickr.com/photos/24763767@N03/2341071260/"},
   saguarolake: {path: "8/8c/Saguaro_Lake_Arizona-Desert_Rage_III_Adventure_Race.jpg", w: 2592, h: 1944, max: 960, place: "Saguaro Lake", credit: "Taken by Rick Eastman", license: "Free use"},
 } satisfies Record<string, PhotoRecord>;
 
@@ -184,7 +187,7 @@ export function photoSrcSet(photo: PhotoRecord): string | undefined {
 }
 
 export function photoPage(photo: PhotoRecord): string {
-  return `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photo.path.split('/').pop() ?? '')}`;
+  return photo.page ?? `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photo.path.split('/').pop() ?? '')}`;
 }
 
 export function licenseUrl(license: string): string | undefined {

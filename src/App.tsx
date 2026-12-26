@@ -67,6 +67,12 @@ function formatDates(ev: EventItem): string {
   return ev.endDate && ev.endDate !== ev.startDate ? `${fmt(ev.startDate)} to ${fmt(ev.endDate)}` : fmt(ev.startDate);
 }
 
+/** "-1.3%" becomes "1.3% lower than a year ago" */
+function yearChange(change?: string | null): string | null {
+  const match = /^([+-])(\d+(?:\.\d+)?%)$/.exec(change ?? '');
+  return match ? `${match[2]} ${match[1] === '-' ? 'lower' : 'higher'} than a year ago` : null;
+}
+
 function App() {
   // Hydration uses the build date so server and browser markup match, then
   // React switches to today's date and drops anything that has finished.
@@ -76,8 +82,8 @@ function App() {
   const prices = PRICE_CITIES.flatMap(name => {
     const slug = name.toLowerCase();
     const market = getCityMarket(slug);
-    return market?.medianHomePrice ? [{ slug, name, price: market.medianHomePrice, asOf: market.asOf }] : [];
-  });
+    return market?.medianHomePrice ? [{ slug, name, price: market.medianHomePrice, change: yearChange(market.yearOverYearChange), asOf: market.asOf }] : [];
+  }).sort((a, b) => b.price - a.price);
 
   return (
     <div className="home">
@@ -188,31 +194,42 @@ function App() {
       </section>
 
       <section className="home-living">
-        <div className="wrap">
-          <div>
-            <h2>Thinking of staying?</h2>
+        <div className="home-living-scene">
+          <div className="home-living-text">
+            <h2>And then you go home to this</h2>
             <p>
-              Plenty of visitors end up looking at houses. We cover 42 cities and 128 neighborhoods, with
-              schools, commutes and what homes sell for.
+              A courtyard gate, a fountain and your own saguaro by the front wall. Plenty of people come to
+              Arizona for a week and catch themselves looking at homes on the drive back to the airport.
             </p>
             <div className="home-living-links">
-              <a className="btn-sun" href="/explore">Compare communities</a>
-              <a className="btn-plain" href="/housing-market">Read the housing report</a>
+              <a className="btn-sun" href="/moving-to-arizona">Read the moving guide</a>
+              <a className="btn-plain" href="/explore">Compare communities</a>
             </div>
           </div>
-          <table>
-            <caption>
-              Approximate median home price{prices[0]?.asOf ? `, ${formatReportMonth(prices[0].asOf)}` : ''}
-            </caption>
-            <tbody>
-              {prices.map(row => (
-                <tr key={row.slug}>
-                  <th scope="row"><a href={`/housing-market/${row.slug}`}>{row.name}</a></th>
-                  <td>{formatPriceFull(row.price)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="home-living-photo">
+            <Photo src={photoSrc('deserthills')} credit sizes="(max-width: 900px) 100vw, 54vw" />
+          </div>
+        </div>
+        <div className="home-prices wrap">
+          <div className="home-prices-head">
+            <h3>What homes sell for</h3>
+            <p>
+              Approximate median sale price for all types of home
+              {prices[0]?.asOf ? ` over the three months to ${formatReportMonth(prices[0].asOf)}` : ''}, from Redfin.
+            </p>
+            <a className="text-link" href="/housing-market">Read the housing report</a>
+          </div>
+          <ul>
+            {prices.map(row => (
+              <li key={row.slug}>
+                <a href={`/housing-market/${row.slug}`}>
+                  <span className="home-price-town">{row.name}</span>
+                  <span className="home-price-figure">{formatPriceFull(row.price)}</span>
+                  {row.change && <span className="home-price-change">{row.change}</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </div>
