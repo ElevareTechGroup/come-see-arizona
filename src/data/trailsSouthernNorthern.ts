@@ -1,348 +1,460 @@
 import type { Trail } from './trails';
 
 export const TRAILS_SOUTHERN_NORTHERN: Trail[] = [
-  // =============================================
-  // TUCSON AND SOUTHERN ARIZONA TRAILS
-  // =============================================
   {
     slug: 'seven-falls-sabino',
-    name: 'Seven Falls at Sabino Canyon',
-    region: 'Tucson',
-    distance: '8.2 miles round trip',
-    elevationGain: '700 ft',
-    difficulty: 'Moderate',
-    estimatedTime: '4-5 hours',
+    name: "Seven Falls by the Bear Canyon Trail",
+    region: "Tucson",
+    distance: "About 8.5 miles round trip",
+    elevationGain: "About 950 ft",
+    difficulty: "Moderate",
+    estimatedTime: "4 to 5 hours",
     dogFriendly: false,
-    feeRequired: true,
-    feeAmount: '$5 per vehicle',
-    trailheadAddress:
-      'Sabino Canyon Recreation Area, 5700 N Sabino Canyon Rd, Tucson, AZ 85750',
-    lat: 32.3196,
-    lng: -110.812,
-    bestSeason: 'November through April (best water flow February-March)',
-    nearbyTrailSlugs: ['romero-pools', 'finger-rock', 'tumamoc-hill'],
-    description:
-      "Seven Falls is the crown jewel of Tucson hiking and a destination that rewards your effort with one of the most photogenic spots in all of Southern Arizona. Starting at the Sabino Canyon Recreation Area, you will follow the Bear Canyon Trail through classic Sonoran Desert terrain before descending into a lush riparian corridor that feels worlds apart from the surrounding arid landscape. The trail begins on a well-maintained path that crosses open desert dotted with saguaros, prickly pear, and barrel cactus. After roughly two miles, you will reach the Bear Canyon creek bed, where the route transitions to a more rugged, rock-hopping experience. This creek crossing section is where most first-timers slow down, and rightfully so. The rocks can be slippery, especially after recent rain, so sturdy footwear with good grip is essential. Trekking poles help tremendously here. As you work your way upstream, the canyon walls begin to narrow and the vegetation shifts to cottonwoods and Arizona sycamores. The sound of flowing water grows louder with each step, building anticipation. When you finally round the last bend, all seven tiers of cascading waterfalls come into view, tumbling over smooth granite into inviting pools below. During peak water flow in February and March, the falls are genuinely spectacular. Even in drier months, the tiered rock formations and reflecting pools make the trek worthwhile. Swimming is popular here during warmer months, but be aware that the pools are shallow and the rocks around them can be dangerously slick. Flash flood danger is real in this canyon, so never attempt this hike if thunderstorms are in the forecast. Check weather conditions carefully before heading out. The trailhead parking lot fills up fast on weekends, especially during the cooler months when Tucson hiking is at its peak. Arriving before 8 AM on Saturdays is strongly recommended. There is no shade for large portions of the trail, so bring more water than you think you need. A minimum of three liters per person is wise. The $5 vehicle fee is payable at the recreation area entrance, and restrooms are available at the trailhead. This is not a loop trail, so you will retrace your steps on the return, but the shifting afternoon light on the canyon walls makes the walk back feel like an entirely different hike.",
+    fee: "$8 per vehicle",
+    trailheadAddress: "5700 N Sabino Canyon Rd, Tucson, AZ 85750",
+    bestSeason: "November through April",
+    lead: "A canyon hike outside Tucson that crosses a creek again and again on its way to a staircase of waterfalls and pools.",
+    body: [
+      "The falls drop through a curve in Bear Canyon, one below another, into basins of pale banded rock. After winter rain or when snow is melting on Mount Lemmon they are loud enough to hear from the trail. By May there may be only a trickle and some still, green pools.",
+      "Getting there is half the pleasure. The trail crosses the creek seven times, and if the water is high your feet will be wet all day. An electric shuttle from the visitor center can shorten the walk by about three miles, though it does not always run, so ask when you arrive."
+    ],
+    tips: [
+      "Do not cross if the water is fast or above your knees. Floods here have killed people.",
+      "The rock beside the pools is very slippery."
+    ],
+    nearbyTrailSlugs: [
+      "romero-pools",
+      "finger-rock",
+      "tumamoc-hill",
+      "wasson-peak"
+    ]
   },
   {
     slug: 'romero-pools',
-    name: 'Romero Pools Trail',
-    region: 'Tucson',
-    distance: '5.6 miles round trip',
-    elevationGain: '1,000 ft',
-    difficulty: 'Moderate',
-    estimatedTime: '3-4 hours',
-    dogFriendly: true,
-    feeRequired: true,
-    feeAmount: '$7 per vehicle (Catalina State Park)',
-    trailheadAddress:
-      'Catalina State Park, 11570 N Oracle Rd, Tucson, AZ 85737',
-    lat: 32.438,
-    lng: -110.918,
-    bestSeason: 'October through April',
-    nearbyTrailSlugs: ['seven-falls-sabino', 'finger-rock', 'tumamoc-hill'],
-    description:
-      "Romero Pools is one of Tucson's most beloved moderate hikes and a fantastic introduction to the wild beauty of the Santa Catalina Mountains. Located within Catalina State Park on the northwest side of the range, this trail delivers desert scenery, seasonal water features, and sweeping mountain views without the punishing elevation gains found on nearby summit routes. The trail begins at a clearly signed junction inside the park and follows a wide, gently climbing path through classic bajada terrain. Mesquite, palo verde, and cholla cactus line the first mile, and you will likely spot Gambel's quail darting between bushes in the early morning hours. The footing is mostly packed dirt with scattered rocks, making it manageable for hikers of varying experience levels. After roughly 1.5 miles, the trail enters Romero Canyon and the character of the hike changes completely. The path becomes steeper and rockier as you ascend through a drainage lined with boulders. You will encounter several sections of moderate scrambling where using your hands for balance is helpful but not strictly necessary. Follow the cairns carefully through the rocky wash, as the trail can be easy to lose in this stretch. The pools themselves sit in a series of granite basins carved by centuries of seasonal water flow. After good winter rains, the pools fill up beautifully and the surrounding rock slabs become a perfect spot to rest, have a snack, and soak in the views of Pusch Ridge towering above you. In drier years the pools may be reduced to small puddles, but the sculpted rock formations remain impressive regardless of water levels. Dogs are welcome on leash, which is a big draw for pet owners in the Tucson hiking community. However, the rocky terrain in the upper canyon can be tough on sensitive paws, so consider bringing booties for your dog if temperatures are warm. Water is scarce to nonexistent on the trail, so bring plenty for yourself and your pet. The $7 state park entrance fee also grants access to picnic areas, restrooms, and other trails within Catalina State Park. Arrive early on winter weekends, as the parking area near the trailhead fills quickly by mid-morning. The return trip is all downhill, giving you a chance to enjoy panoramic views of the Tucson basin stretching south toward the distant mountains of the Coronado National Forest.",
+    name: "Romero Canyon Trail to Romero Pools",
+    region: "Tucson",
+    distance: "5.6 miles round trip",
+    elevationGain: "900 ft",
+    difficulty: "Moderate",
+    estimatedTime: "3 to 4 hours",
+    dogFriendly: false,
+    dogNote: "Dogs may go only as far as Montrose Pools, near the start. Beyond that is a protected area for bighorn sheep.",
+    fee: "$10 for one person in a vehicle, $20 for two to four",
+    trailheadAddress: "Catalina State Park, 11570 N Oracle Rd, Tucson, AZ 85737",
+    bestSeason: "October through April",
+    lead: "A climb over a dry ridge in the Santa Catalinas that drops without warning to a chain of pools in the rock.",
+    body: [
+      "It begins with a wide, flat mile across the park and a wade or a hop over a wash. Then the trail tightens and climbs a rocky shoulder with no shade, looking back over Oro Valley. Just as you begin to doubt that there could be water anywhere, it goes over the top and you can hear it.",
+      "The pools collect among smooth boulders in the canyon below. They are at their best from January to March and may be nearly dry by early summer. Find a flat rock, take your boots off, and allow plenty of time for the climb back out."
+    ],
+    tips: [
+      "Start before nine if you plan to go in April or October.",
+      "There is no shade between the wash and the canyon. Two liters of water each is a sensible minimum."
+    ],
+    alert: "Crews are building a new wash crossing on the park entrance road, with work expected to last until May 2027. Call 520-628-5798 to ask about access.",
+    nearbyTrailSlugs: [
+      "seven-falls-sabino",
+      "finger-rock",
+      "tumamoc-hill",
+      "wasson-peak"
+    ]
   },
   {
     slug: 'finger-rock',
-    name: 'Finger Rock Trail',
-    region: 'Tucson',
-    distance: '9.6 miles round trip',
-    elevationGain: '4,500 ft',
-    difficulty: 'Very Hard',
-    estimatedTime: '6-9 hours',
+    name: "Finger Rock Trail to Mount Kimball",
+    region: "Tucson",
+    distance: "About 10 miles round trip",
+    elevationGain: "More than 4,000 ft",
+    difficulty: "Very Hard",
+    estimatedTime: "7 to 9 hours",
     dogFriendly: false,
-    feeRequired: false,
-    feeAmount: null,
-    trailheadAddress:
-      'Finger Rock Trailhead, Alvernon Way, Tucson, AZ 85718',
-    lat: 32.348,
-    lng: -110.918,
-    bestSeason: 'October through March',
-    nearbyTrailSlugs: ['seven-falls-sabino', 'romero-pools', 'tumamoc-hill'],
-    description:
-      "Finger Rock is one of the most demanding and rewarding trails in the Santa Catalina Mountains, and it has earned a serious reputation among Tucson hikers for good reason. This relentless climb gains 4,500 feet of elevation over fewer than five miles, taking you from saguaro-studded desert at the trailhead to pine and fir forest near the summit ridge. It is not an exaggeration to say this trail will test your fitness, your route-finding skills, and your mental toughness. The trail starts from a residential neighborhood at the end of Alvernon Way on Tucson's north side. The first mile follows a well-defined path through typical lower Sonoran vegetation. Enjoy this stretch because the trail gets significantly steeper and more rugged from here on out. As you gain elevation, the saguaros give way to oak woodland and then to dense chaparral. The namesake Finger Rock formation, a towering pinnacle of granite visible from across the city, looms above you for much of the climb and serves as a useful landmark to gauge your progress. The middle section of the trail involves sustained steep climbing on loose, rocky terrain. Sections of the path have eroded over the years, and you will encounter stretches where the trail braids into multiple use paths. Pay close attention to cairns and stay on the main route to avoid dead-end scrambles into brushy drainages. Above the Linda Vista saddle, the trail enters a dramatically different ecosystem with Ponderosa pine, Douglas fir, and white fir creating welcome shade. The temperature drop from the desert floor to this elevation can be 20 to 30 degrees, so pack a lightweight layer even on warm days. The trail connects to the Mount Kimball summit area and the broader Pusch Ridge Wilderness trail network. Most hikers turn around at the saddle or the Mount Kimball junction, as the full traverse requires significant additional effort and navigation skills. Bring at least four liters of water per person, as there is no reliable water source anywhere on this trail. Start before sunrise during the warmer months to avoid dangerous heat exposure on the exposed lower sections. Trekking poles are strongly recommended for the steep descent, which is hard on the knees and ankles. This trail sees far fewer hikers than Seven Falls or Romero Pools, so you will enjoy a much quieter, more solitary experience. It is a favorite among experienced Tucson hikers looking for a real workout and the satisfaction of a serious mountain ascent without leaving city limits.",
+    dogNote: "Dogs are banned all year in this part of the Pusch Ridge Wilderness.",
+    fee: "Free",
+    trailheadAddress: "Finger Rock Trailhead, N Alvernon Way, Tucson, AZ 85718",
+    bestSeason: "October through April",
+    lead: "A tremendous climb from the edge of Tucson’s suburbs to a pine-covered summit, past the stone finger that points over the city.",
+    body: [
+      "The first mile is flat and flowery and gives no hint of what is coming. At Finger Rock Spring the trail turns upward and stays that way for four miles, from saguaros through grass and oak to the first tall pines. It is like walking from Mexico to Canada in a morning, with the bill presented to your legs.",
+      "Few people need to go all the way. Linda Vista Saddle, about three miles up, has one of the great views in southern Arizona and makes a strong half-day hike by itself. Mount Kimball, at 7,257 feet, is for those with time, fitness and at least four liters of water."
+    ],
+    tips: [
+      "From January 1 to April 30 you must stay within 400 feet of the trail, to protect bighorn sheep with lambs.",
+      "The small county lot fills on weekend mornings."
+    ],
+    nearbyTrailSlugs: [
+      "seven-falls-sabino",
+      "romero-pools",
+      "tumamoc-hill",
+      "wasson-peak"
+    ]
   },
   {
     slug: 'tumamoc-hill',
-    name: 'Tumamoc Hill',
-    region: 'Tucson',
-    distance: '3 miles round trip',
-    elevationGain: '700 ft',
-    difficulty: 'Moderate',
-    estimatedTime: '1-2 hours',
+    name: "Tumamoc Hill",
+    region: "Tucson",
+    distance: "3 miles round trip",
+    elevationGain: "About 700 ft",
+    difficulty: "Moderate",
+    estimatedTime: "1 to 1.5 hours",
     dogFriendly: false,
-    feeRequired: false,
-    feeAmount: null,
-    trailheadAddress: '1675 W Anklam Rd, Tucson, AZ 85745',
-    lat: 32.219,
-    lng: -111.004,
-    bestSeason: 'Year-round (early morning in summer)',
-    nearbyTrailSlugs: ['wasson-peak', 'valley-view-overlook', 'seven-falls-sabino'],
-    description:
-      "Tumamoc Hill is far more than just a hill. It is a cultural institution, a community gathering place, and arguably the most popular walking destination in all of Tucson. Every morning and evening, hundreds of locals make the 1.5-mile climb up the paved road to the summit of this ancient volcanic butte, which rises prominently on the west side of downtown. The route follows a gated service road that winds steadily uphill through a protected desert research preserve operated by the University of Arizona. The pavement is smooth and well-maintained, making this accessible to walkers of all fitness levels, though the grade is steep enough to get your heart pumping. You will gain 700 feet of elevation in a relatively short distance, and the incline is consistent nearly the entire way up. The Sonoran Desert vegetation along the route is some of the best-preserved in the Tucson basin. Saguaros, ocotillo, creosote, and prickly pear line both sides of the road, and the preserve is home to ongoing ecological research that has been conducted here for over a century. You will notice research plots marked with small signs and fencing, a reminder that this hill has significant scientific importance beyond its recreational value. At the top, the views are outstanding. On a clear day, you can see the entire Tucson metropolitan area spread out below, with the Santa Catalina Mountains to the north, the Rincon Mountains to the east, the Santa Rita Mountains to the south, and the Tucson Mountains to the west. Sunsets from the summit are legendary, and you will find the hilltop crowded with photographers and families during the golden hour. A few important notes for visitors. Dogs are not permitted on Tumamoc Hill, as the area is an active research preserve with sensitive ecological studies. Bicycles and skateboarding are also prohibited. There are no restrooms or water fountains on the route, so bring your own water. Parking is available along Anklam Road near the gate, but spaces fill quickly during peak hours. Many regulars park at nearby pulloffs and walk to the gate. In summer, temperatures on the exposed pavement can be extreme. Start your walk before 6 AM or after 6 PM to avoid the worst heat. The pavement radiates stored heat well into the evening, so even sunset walks can feel warm. Tumamoc Hill is free, accessible, and deeply loved by the Tucson community. Whether you are training for a bigger hike or simply want a quick workout with a world-class view, this is the place.",
+    fee: "Free",
+    trailheadAddress: "W Anklam Rd, across from St. Mary’s Hospital, Tucson, AZ 85745",
+    bestSeason: "All year, before sunrise or after sunset in summer",
+    lead: "A paved road closed to cars, climbing steeply to the best view of Tucson, and walked by what seems to be the entire city.",
+    body: [
+      "Go at six in the morning or seven at night and you will meet grandparents, nursing students, runners and people carrying babies, all going up the same hill. A greeting is customary. The road is smooth, the grade is honest, and the last section is steeper than anything before it.",
+      "Scientists have been studying the desert here since 1903, and some of the plots they marked out then are still being measured. The O’odham, whose ancestors built terraces on the summit long before the city existed, named the hill for the horned lizard. Stay on the pavement and you will be helping both."
+    ],
+    tips: [
+      "The hill is open to walkers from 4 a.m. to 10 p.m. Bring a light after dark.",
+      "Park along Anklam Road, and read the signs, since some spaces belong to the hospital."
+    ],
+    nearbyTrailSlugs: [
+      "wasson-peak",
+      "valley-view-overlook",
+      "seven-falls-sabino",
+      "romero-pools"
+    ]
   },
   {
     slug: 'wasson-peak',
-    name: 'Wasson Peak via King Canyon',
-    region: 'Tucson',
-    distance: '7.2 miles round trip',
-    elevationGain: '1,800 ft',
-    difficulty: 'Moderate to Hard',
-    estimatedTime: '4-5 hours',
+    name: "Wasson Peak by King Canyon",
+    region: "Tucson",
+    distance: "About 7 miles round trip",
+    elevationGain: "About 1,850 ft",
+    difficulty: "Moderate to Hard",
+    estimatedTime: "4 to 5 hours",
     dogFriendly: false,
-    feeRequired: true,
-    feeAmount: '$25 Saguaro National Park weekly pass or $15 vehicle day pass',
-    trailheadAddress:
-      'Saguaro National Park West, Kinney Rd, Tucson, AZ 85743',
-    lat: 32.252,
-    lng: -111.192,
-    bestSeason: 'October through April',
-    nearbyTrailSlugs: ['valley-view-overlook', 'tumamoc-hill', 'tanque-verde-ridge'],
-    description:
-      "Wasson Peak is the highest point in the Tucson Mountains and the premier summit hike in the western district of Saguaro National Park. The King Canyon route is the most direct way to the top and rewards hikers with an incredible journey through one of the densest saguaro forests on the planet. From the moment you leave the trailhead, you are surrounded by thousands of these iconic cacti, many of them towering 30 to 40 feet tall with dozens of arms. The trail begins on the King Canyon Trail, which follows an old mining road into a narrow rocky canyon. The first mile is relatively gentle and shaded by canyon walls in the morning hours. You will pass the remains of an old copper mine and several interesting rock formations before the trail begins to climb more steeply. At the junction with the Sweetwater Trail, bear left and continue uphill toward the ridgeline. The middle portion of the hike traverses open hillsides covered with a staggering density of saguaros, barrel cactus, and ocotillo. In spring, after a wet winter, this section explodes with wildflowers. Mexican gold poppies, lupine, and brittlebush carpet the slopes in brilliant yellows and purples, creating a display that rivals anything you will find in the state. Timing a visit for late March during a good wildflower year is a special experience. The final push to the 4,687-foot summit involves moderate scrambling on rocky terrain. The 360-degree panorama from the top is phenomenal. You can see downtown Tucson to the east, the Santa Catalinas to the north, Kitt Peak Observatory to the southwest, and Baboquivari Peak far to the south on the Tohono O'odham Nation. On exceptionally clear days, you can make out mountains in Mexico. Bring binoculars for the full experience. Wind can be strong at the summit, so carry a light jacket even on warm days. The descent back down King Canyon is straightforward, though the rocky sections demand attention on tired legs. Trekking poles help significantly on the downhill. Water is nonexistent on this trail, so carry at least three liters per person. The park entrance fee is $15 for a single vehicle or $25 for a weekly pass, and it also covers entry to the eastern Rincon Mountain District. Restrooms and a visitor center are located near the park entrance. Start early to secure parking and to enjoy cooler morning temperatures on the exposed ridgeline sections.",
+    fee: "$25 per vehicle, good for seven days",
+    trailheadAddress: "King Canyon Trailhead, N Kinney Rd, Tucson, AZ 85743",
+    bestSeason: "October through April",
+    lead: "The highest point in the Tucson Mountains is reached by a good trail through the western half of Saguaro National Park.",
+    body: [
+      "King Canyon is rich in saguaros and in history. The trail begins as an old mining road, and a detour along the wash passes rock carvings made by the Hohokam. Higher up, wire fences surround a couple of open shafts from the copper years. Keep well away from them, and keep children closer.",
+      "From a saddle the path climbs a ridge in tight switchbacks to the summit at 4,687 feet. Tucson is on one side and the empty Avra Valley on the other. For a longer day, come down by the Hugh Norris Trail and close the loop on the Gould Mine Trail."
+    ],
+    tips: [
+      "The trailhead is across the road from the Arizona-Sonora Desert Museum. See the museum in the morning and hike another day, because each deserves its own.",
+      "There is no water on the route."
+    ],
+    nearbyTrailSlugs: [
+      "valley-view-overlook",
+      "tumamoc-hill",
+      "tanque-verde-ridge",
+      "seven-falls-sabino"
+    ]
   },
   {
     slug: 'valley-view-overlook',
-    name: 'Valley View Overlook Trail',
-    region: 'Tucson',
-    distance: '0.8 miles round trip',
-    elevationGain: '50 ft',
-    difficulty: 'Easy',
-    estimatedTime: '20-30 minutes',
-    dogFriendly: true,
-    feeRequired: true,
-    feeAmount: '$25 weekly or $15 daily park pass',
-    trailheadAddress: 'Saguaro National Park West, Tucson, AZ 85743',
-    lat: 32.245,
-    lng: -111.185,
-    bestSeason: 'Year-round',
-    nearbyTrailSlugs: ['wasson-peak', 'tumamoc-hill', 'romero-pools'],
-    description:
-      "Valley View Overlook Trail is the perfect introduction to Saguaro National Park West and proof that you do not need to spend all day on the trail to experience something truly special in the Arizona desert. This short, mostly flat path delivers a payoff that far exceeds its modest distance, leading you through a dense saguaro forest to a stunning overlook of the Avra Valley and the surrounding mountain ranges. The trail starts from a small pulloff along the Bajada Loop Drive, the scenic one-way road that winds through the western section of the park. From the parking area, a well-defined dirt path heads gently uphill through a landscape dominated by mature saguaros, many of which are well over a century old. The trail surface is packed desert soil with a few loose rocks, manageable for most footwear, though closed-toe shoes are always recommended in the desert. Interpretive signs along the way provide insight into the ecology of the Sonoran Desert and the life cycle of the saguaro cactus. You will learn that these remarkable plants do not grow their first arm until they are roughly 75 years old, and the multi-armed giants surrounding you may be 150 to 200 years old. It puts the landscape into a humbling perspective. At the overlook, a low stone wall marks the viewpoint where the desert floor drops away and the Avra Valley stretches westward toward the Silverbell Mountains. The view is especially dramatic during the golden hour before sunset, when the light paints the saguaros in warm tones and long shadows stretch across the desert floor. Photographers love this spot, and for good reason. This trail is dog-friendly, which makes it one of the few options in the national park where you can bring your leashed pet. It is also wheelchair-accessible for most of its length, though the final stretch to the overlook has a slightly rougher surface. Families with young children will find this an ideal outing, as the distance is short and the terrain is forgiving. There are no restrooms or water at the trailhead, so plan accordingly. The park entrance fee applies, but if you are visiting multiple times, the weekly pass is the better value. Combine this walk with a drive along the full Bajada Loop to see even more of the park's remarkable cactus forest. This little trail packs an outsized punch and should not be overlooked in favor of longer, more strenuous options.",
+    name: "Valley View Overlook Trail",
+    region: "Tucson",
+    distance: "0.8 miles round trip",
+    elevationGain: "Less than 100 ft",
+    difficulty: "Easy",
+    estimatedTime: "30 minutes",
+    dogFriendly: false,
+    fee: "$25 per vehicle, good for seven days",
+    trailheadAddress: "Valley View Trailhead, Bajada Loop Dr, Tucson, AZ 85743",
+    bestSeason: "All year, early or late in summer",
+    lead: "A short stroll to a ridge above one of the densest stands of saguaros anywhere, and the best half hour in the western park.",
+    body: [
+      "The path leaves the Bajada Loop, a graded dirt road that most cars can drive, dips through two small washes and rises to a bench. Below you the cactus goes on for miles, thousands of them, each with its own shape, down to the floor of the Avra Valley.",
+      "Come in the hour before sunset. The low light catches the spines so that every saguaro has a bright outline, and when the sun is gone the coyotes generally have something to say about it. In late May you may still see white flowers on the tips of the arms."
+    ],
+    tips: [
+      "Bajada Loop Drive is unpaved. Go slowly and check at the visitor center after rain.",
+      "Signal Hill, a little farther along the loop, has dozens of petroglyphs and is also a short walk."
+    ],
+    nearbyTrailSlugs: [
+      "wasson-peak",
+      "tumamoc-hill",
+      "romero-pools",
+      "seven-falls-sabino"
+    ]
   },
   {
     slug: 'tanque-verde-ridge',
-    name: 'Tanque Verde Ridge Trail',
-    region: 'Tucson',
-    distance: '15.4 miles round trip',
-    elevationGain: '3,300 ft',
-    difficulty: 'Hard',
-    estimatedTime: '8-10 hours (or overnight)',
+    name: "Tanque Verde Ridge Trail",
+    region: "Tucson",
+    distance: "About 18 miles round trip to the peak",
+    elevationGain: "More than 4,000 ft",
+    difficulty: "Very Hard",
+    estimatedTime: "10 hours or more, or an overnight trip",
     dogFriendly: false,
-    feeRequired: true,
-    feeAmount: '$25 weekly or $15 daily park pass',
-    trailheadAddress:
-      'Saguaro National Park East, Javelina Picnic Area, Tucson, AZ 85748',
-    lat: 32.181,
-    lng: -110.709,
-    bestSeason: 'October through April',
-    nearbyTrailSlugs: ['seven-falls-sabino', 'wasson-peak', 'finger-rock'],
-    description:
-      "Tanque Verde Ridge Trail is one of the great long-distance day hikes in Southern Arizona and a route that showcases the remarkable ecological diversity of the Rincon Mountains. Starting from the Javelina Picnic Area in Saguaro National Park East, this trail climbs steadily along an exposed ridgeline, passing through five distinct life zones as you ascend from the saguaro-studded desert floor toward the pine-covered upper elevations. The initial miles follow a well-graded path through dense cactus forest. Saguaros, cholla, and prickly pear dominate the landscape, and the views of the Tucson basin behind you expand with every step. This lower section is almost entirely exposed, so early starts are essential during the warmer months. By the third mile, the vegetation shifts to grassland and scattered oak as you gain elevation along the ridgeline. This transitional zone is one of the most beautiful sections, with rolling hills of golden grass punctuated by gnarled Emory oaks. Keep an eye out for deer, javelina, and coatimundi, all of which are commonly spotted in this area. The trail continues climbing through increasingly dense woodland, eventually reaching stands of Ponderosa pine and alligator juniper. The Juniper Basin campground, located roughly six miles from the trailhead, is a popular overnight destination for backpackers and makes an excellent turnaround point for strong day hikers who want a slightly shorter outing. Beyond Juniper Basin, the trail continues to climb toward the higher reaches of the Rincon Mountains and eventually connects with the broader wilderness trail network. The full out-and-back to Juniper Basin and the ridgeline beyond is a serious undertaking that requires careful planning. There is no reliable water source along the entire route, so you must carry everything you need. For the full 15.4-mile round trip, plan on a minimum of four to five liters per person. A water filter is useful if you are backpacking, as Juniper Basin sometimes has a seasonal water source, but never count on it. The descent back along the ridge in the afternoon offers stunning views as the light shifts and the Tucson skyline begins to glow. The rocky terrain on the upper ridge demands good footwear with ankle support. Trekking poles are invaluable on the long downhill return. Backcountry permits are required for overnight camping and can be obtained at the park visitor center. This is a trail that shows you why Saguaro National Park deserves its status as one of the great protected landscapes in the American Southwest.",
+    fee: "$25 per vehicle, good for seven days",
+    trailheadAddress: "Javelina Picnic Area, Saguaro National Park East, Tucson, AZ 85748",
+    bestSeason: "October through April",
+    lead: "A long ridge that starts among saguaros and finishes in the forest. Walk a mile or two of it for the view, or give it two days.",
+    body: [
+      "The trail gains the crest within the first mile and then follows it east into the Rincon Mountains, with Tucson on the left and empty hills on the right. As a short outing it is excellent. Go up for an hour, find a boulder with a view, and come back down for lunch.",
+      "The complete climb to Tanque Verde Peak, at 7,049 feet, is about nine miles each way and is one of the most demanding days in the area. Many people break it at Juniper Basin, a campground around seven miles in, which needs a permit reserved in advance."
+    ],
+    tips: [
+      "Water at Juniper Basin comes and goes with the season. Ask a ranger, and assume there is none.",
+      "Dogs are not allowed on park trails."
+    ],
+    nearbyTrailSlugs: [
+      "seven-falls-sabino",
+      "wasson-peak",
+      "finger-rock",
+      "romero-pools"
+    ]
   },
-
-  // =============================================
-  // FLAGSTAFF AND NORTHERN ARIZONA TRAILS
-  // =============================================
   {
     slug: 'humphreys-peak',
-    name: 'Humphreys Peak Trail',
-    region: 'Flagstaff',
-    distance: '10.5 miles round trip',
-    elevationGain: '3,333 ft',
-    difficulty: 'Very Hard',
-    estimatedTime: '7-10 hours',
+    name: "Humphreys Peak Trail",
+    region: "Flagstaff",
+    distance: "About 10 miles round trip",
+    elevationGain: "About 3,400 ft",
+    difficulty: "Very Hard",
+    estimatedTime: "7 to 9 hours",
     dogFriendly: true,
-    feeRequired: false,
-    feeAmount: null,
-    trailheadAddress:
-      'Snowbowl Rd, Flagstaff, AZ 86001 (Arizona Snowbowl parking area)',
-    lat: 35.3278,
-    lng: -111.678,
-    bestSeason: 'July through October (snow-free)',
-    nearbyTrailSlugs: ['kachina-trail', 'walnut-canyon', 'lava-river-cave'],
-    description:
-      "Humphreys Peak is the highest point in Arizona at 12,633 feet, and standing on its summit is a bucket-list experience for hikers across the Southwest. The trail begins at the Arizona Snowbowl ski area at approximately 9,300 feet and climbs relentlessly through dense spruce-fir forest before emerging above treeline into a stark, windswept alpine landscape unlike anything else in the state. The first three miles wind through a beautiful subalpine forest of Engelmann spruce, corkbark fir, and bristlecone pine. The trail surface is well-maintained with moderate grades, and the forest canopy provides welcome shade. Wildflowers bloom along the understory in July and August, adding splashes of color to the green corridor. Around mile three, the trees begin to thin and you enter the alpine tundra zone, one of only a handful of such ecosystems in Arizona. This fragile environment supports rare plant species found nowhere else in the state, so staying on the marked trail is critical. The final two miles above treeline are the most challenging section. The trail crosses exposed scree fields and loose volcanic rock, and the thin air at this altitude makes every step feel twice as hard. Altitude sickness is a genuine concern for hikers coming from lower elevations. Headaches, nausea, and dizziness are common symptoms. If you feel seriously unwell, descend immediately. The summit itself is a broad, rocky plateau with jaw-dropping views in every direction. On clear days, you can see the Grand Canyon to the north, the Painted Desert to the east, and the San Francisco Peaks volcanic field spreading out below you. The sense of accomplishment is immense. Weather is the primary safety concern on Humphreys Peak. Afternoon thunderstorms are extremely common from July through mid-September, and being above treeline during a lightning storm is genuinely life-threatening. Start your hike at first light, aim to reach the summit by late morning, and be back below treeline before noon. Do not take this warning lightly. The mountain generates its own weather systems and storms can build with startling speed. Bring layers for all conditions, as temperatures at the summit can be 30 to 40 degrees cooler than in Flagstaff. Wind chill at the top can be brutal even in summer. Dogs are allowed on leash, but the rough volcanic rock above treeline is extremely hard on paws. Carry at least three liters of water per person. There is no fee to hike, but the Snowbowl parking lot can fill on popular summer weekends.",
+    dogNote: "Leashed dogs are allowed, though the sharp volcanic rock near the top is hard on their feet.",
+    fee: "Free",
+    trailheadAddress: "Arizona Snowbowl, 9300 N Snowbowl Rd, Flagstaff, AZ 86001",
+    bestSeason: "Late June through early October",
+    lead: "The walk to the highest point in Arizona, 12,633 feet above the sea, starts in a ski area meadow and finishes in thin air.",
+    body: [
+      "For the first three and a half miles you climb through spruce, fir and aspen, on a path full of roots. Then the trees shrink and stop. At the saddle, around 11,800 feet, you step into the wind and see the final ridge ahead, a mile of loose volcanic rock with three false summits to test your temper.",
+      "On a clear day you can pick out the Grand Canyon to the north. The mountain is sacred to more than a dozen tribes, among them the Hopi and the Navajo, and a rare plant found nowhere else grows in the tundra near the top. Both are good reasons to keep to the trail."
+    ],
+    tips: [
+      "From July through mid-September, storms form most afternoons. Be off the ridge by noon.",
+      "If you have come straight from Phoenix, spend a night in Flagstaff first. Altitude sickness spoils more of these hikes than tired legs do."
+    ],
+    nearbyTrailSlugs: [
+      "kachina-trail",
+      "walnut-canyon",
+      "cathedral-rock",
+      "devils-bridge"
+    ]
   },
   {
     slug: 'kachina-trail',
-    name: 'Kachina Trail',
-    region: 'Flagstaff',
-    distance: '10 miles round trip',
-    elevationGain: '700 ft',
-    difficulty: 'Moderate',
-    estimatedTime: '4-6 hours',
+    name: "Kachina Trail",
+    region: "Flagstaff",
+    distance: "About 10 miles round trip",
+    elevationGain: "About 1,400 ft",
+    difficulty: "Moderate",
+    estimatedTime: "5 to 6 hours",
     dogFriendly: true,
-    feeRequired: false,
-    feeAmount: null,
-    trailheadAddress: 'Snowbowl Rd, Flagstaff, AZ 86001',
-    lat: 35.318,
-    lng: -111.672,
-    bestSeason: 'June through October (peak fall color mid-October)',
-    nearbyTrailSlugs: ['humphreys-peak', 'walnut-canyon', 'lava-river-cave'],
-    description:
-      "Kachina Trail is one of the finest forest walks in Arizona and the undisputed champion of fall color hikes in the Flagstaff area. This five-mile one-way trail (ten miles round trip if you retrace your steps) traverses the lower slopes of the San Francisco Peaks at an elevation of roughly 9,500 feet, winding through dense stands of aspen, spruce, and fir without the punishing elevation gain of the nearby Humphreys Peak route. The trail begins at a signed parking area along Snowbowl Road, about a mile below the ski area. From the trailhead, you immediately enter a mixed conifer forest that feels more like the Pacific Northwest than the desert Southwest most people associate with Arizona. The path rolls gently along the mountainside, gaining and losing small amounts of elevation as it contours through drainages and across forested ridges. The footing is mostly packed dirt and pine needles, with occasional root-covered sections that require attention. In mid-October, this trail transforms into one of the most spectacular fall color displays in the state. Massive groves of quaking aspen turn brilliant gold and orange, creating a canopy of color overhead that is genuinely breathtaking. The peak color window is narrow, usually lasting just one to two weeks, and varies from year to year depending on rainfall and temperature. Checking local reports before your visit is worthwhile. Even outside of fall, the Kachina Trail is a beautiful hike. Summer brings lush green forest, wildflowers, and pleasantly cool temperatures that offer welcome relief from the desert heat below. The trail is especially popular with Flagstaff locals looking for a moderate workout in beautiful surroundings. Wildlife sightings are common along this route. Mule deer, Abert's squirrels with their distinctive tufted ears, wild turkey, and a variety of songbirds are regular companions. Black bears are present in the area, so make noise as you hike and store food properly. The trail can be done as a through-hike with a car shuttle, starting at the lower Snowbowl Road trailhead and finishing at the Friedlein Prairie trailhead. This point-to-point option cuts the total walking distance to five miles and is the most popular way to experience the route. If you are doing the full out-and-back, bring lunch and plan to linger at one of the scenic aspen groves along the way. Water is available at seasonal springs near the trail but should always be filtered. The trailhead has no facilities, so stop in Flagstaff for restrooms and supplies before driving up the mountain.",
+    fee: "Free",
+    trailheadAddress: "Arizona Snowbowl, N Snowbowl Rd, Flagstaff, AZ 86001",
+    bestSeason: "June through October",
+    lead: "A long, shady traverse of the San Francisco Peaks through some of the largest aspen groves in Arizona.",
+    body: [
+      "Instead of heading for the top, this trail runs along the southern side of the mountain at around 9,000 feet, in and out of aspen, fir and meadows full of ferns. In July it is the coolest walk within three hours of Phoenix. In the first half of October the leaves turn, and half of Flagstaff is here.",
+      "It is five miles to the far end. There is no need to go that far, because the best groves begin within the first two. Remember that the way out is mostly downhill, so the return takes longer."
+    ],
+    tips: [
+      "On fall weekends the road to Snowbowl backs up. Go midweek, or be parked by eight.",
+      "There is usually snow on the trail from about November into May."
+    ],
+    nearbyTrailSlugs: [
+      "humphreys-peak",
+      "walnut-canyon",
+      "cathedral-rock",
+      "devils-bridge"
+    ]
   },
   {
     slug: 'walnut-canyon',
-    name: 'Walnut Canyon Island Trail',
-    region: 'Flagstaff',
-    distance: '0.9 miles',
-    elevationGain: '185 ft (240 steps)',
-    difficulty: 'Easy to Moderate',
-    estimatedTime: '1 hour',
+    name: "Island Trail, Walnut Canyon",
+    region: "Flagstaff",
+    distance: "1 mile round trip",
+    elevationGain: "185 ft, by 240 steps",
+    difficulty: "Moderate",
+    estimatedTime: "1 hour",
     dogFriendly: false,
-    feeRequired: true,
-    feeAmount: '$15 per person (National Monument fee)',
-    trailheadAddress:
-      'Walnut Canyon National Monument, 3 Walnut Canyon Rd, Flagstaff, AZ 86004',
-    lat: 35.1713,
-    lng: -111.5103,
-    bestSeason: 'Year-round',
-    nearbyTrailSlugs: ['kachina-trail', 'humphreys-peak', 'lava-river-cave'],
-    description:
-      "Walnut Canyon Island Trail is a short but profoundly impactful walk that takes you directly past ancient cliff dwellings built by the Sinagua people over 800 years ago. Located just ten miles east of downtown Flagstaff, this national monument offers one of the most accessible and intimate encounters with prehistoric architecture in all of Arizona. The trail descends 185 feet via a series of 240 paved steps to a narrow limestone peninsula, or island, that juts out into the steep-walled canyon. The loop trail circuits this promontory, passing beneath overhanging cliff faces where roughly 25 small dwelling rooms are tucked into natural alcoves in the canyon wall. Unlike many archaeological sites where you view ruins from a distance, here you walk directly past doorways and can peer into the rooms themselves. The walls, built from shaped limestone blocks and sealed with clay mortar, remain remarkably well-preserved thanks to the protective overhangs. You can still see soot stains on ceilings from cooking fires and the smooth wear marks where hands touched stone daily for generations. The Sinagua people lived in this canyon from roughly 1100 to 1250 AD, drawn by the reliable water source of Walnut Creek below and the diverse food resources available at different elevations within the canyon. The north-facing slopes support Douglas fir and white fir, while the south-facing walls are covered with pinyon pine, juniper, and desert plants. This remarkable ecological diversity within a single canyon meant that residents could harvest a wide variety of wild plants within a short walk from their homes. The 240 steps are the main physical challenge. They are paved and have handrails, but the climb back up can be strenuous, especially at the monument's 6,700-foot elevation. Take your time on the ascent and bring water. People with knee or heart conditions should assess their ability to handle the stairs before descending. The visitor center at the top houses an excellent museum with artifacts found in the canyon, including stone tools, pottery, and woven textiles. A park ranger is often stationed along the trail to answer questions and provide historical context. The Rim Trail, a separate 0.7-mile paved path along the canyon edge, offers an alternative for those who cannot manage the stairs and still provides views into the canyon and distant cliff dwellings. Dogs are not allowed on any trails within the monument. The $15 per person entrance fee helps fund preservation of this remarkable site. This is a must-visit destination in Northern Arizona that deserves more attention than it typically receives.",
+    fee: "About $25 per vehicle, cards only",
+    trailheadAddress: "Walnut Canyon National Monument, 3 Walnut Canyon Rd, Flagstaff, AZ 86004",
+    bestSeason: "April through November",
+    lead: "Two hundred and forty steps go down into a canyon where Sinagua families built their houses under the ledges some 800 years ago.",
+    body: [
+      "The path makes a circle around a rock island in a bend of the canyon and passes 25 rooms. You walk where the residents walked, close enough to see soot on the ceilings. Across the gap are many more dwellings, and it dawns on you that this was a neighborhood, with people calling to one another over the drop.",
+      "Notice how the plants change as you go around. The side that faces the sun has yucca and cactus, and the shady side has fir trees. The people who lived here made use of both. The way out is the same 240 steps at nearly 7,000 feet, so take it slowly."
+    ],
+    tips: [
+      "The Rim Trail is short, mostly level and also has good views. Leashed pets are allowed on that one.",
+      "The monument opens at 9 a.m. and closes at 5 p.m. The gate to the Island Trail shuts an hour earlier."
+    ],
+    alert: "The Island Trail closes when there is snow or ice on the steps, and in high fire danger. Call 928-526-3367 on the morning of your visit.",
+    nearbyTrailSlugs: [
+      "kachina-trail",
+      "humphreys-peak",
+      "cathedral-rock",
+      "devils-bridge"
+    ]
   },
   {
     slug: 'lava-river-cave',
-    name: 'Lava River Cave',
-    region: 'Flagstaff',
-    distance: '1 mile round trip inside cave',
-    elevationGain: 'Minimal',
-    difficulty: 'Easy',
-    estimatedTime: '30-60 minutes',
-    dogFriendly: true,
-    feeRequired: false,
-    feeAmount: null,
-    trailheadAddress:
-      'FR 171B off FR 171, about 9 miles north of Flagstaff (unpaved forest roads)',
-    lat: 35.3433,
-    lng: -111.8326,
-    bestSeason: 'May through October (roads may be impassable in winter)',
-    nearbyTrailSlugs: ['humphreys-peak', 'kachina-trail', 'walnut-canyon'],
-    description:
-      "Lava River Cave is one of Northern Arizona's best-kept secrets and an adventure that feels completely different from any other outdoor experience in the state. This mile-long lava tube was formed roughly 700,000 years ago when a river of molten basalt flowed across the landscape north of what is now Flagstaff. The outer layers of the flow cooled and hardened while the molten interior continued to drain away, leaving behind a massive underground tunnel that you can walk through today. Getting to the cave requires a short drive on unpaved forest roads. From Highway 180 north of Flagstaff, you turn onto FR 245, then FR 171, and finally FR 171B. The roads are generally passable for passenger vehicles in dry conditions, but a higher clearance vehicle is helpful. Signage has improved in recent years, though bringing a GPS or downloading the route in advance is still recommended. The cave entrance is a rocky scramble down a collapsed section of the lava tube ceiling. The opening is obvious and well-worn from visitor traffic. Once you descend into the cave, the temperature drops dramatically. Even in the heat of summer, the interior hovers around 35 to 40 degrees Fahrenheit year-round. Bring a warm jacket, long pants, and sturdy closed-toe shoes. The cave floor is uneven volcanic rock with occasional ice patches in the cooler months. Multiple light sources per person are essential. Headlamps are ideal, supplemented by a handheld flashlight as backup. Do not enter this cave without reliable lighting. The tunnel is pitch black beyond the entrance, and navigating the rocky floor without light is dangerous. The cave extends roughly half a mile into the earth, with the ceiling height varying from over 30 feet in the main chamber to sections where you need to crouch. The walls are covered in fascinating volcanic textures, including flow ridges, lava drips, and occasional small lava stalactites. The silence deep inside the tube is remarkable and a bit eerie. At the far end, the ceiling lowers to a crawl space that marks the practical end of the explorable passage. Most visitors turn around here and retrace their steps to the entrance. Dogs are technically allowed but the rocky, dark, cold conditions are not ideal for most pets. There are no facilities at the cave, so use restrooms in Flagstaff before heading out. This experience is entirely free and completely unguided, making it a wonderful self-directed adventure for families, groups of friends, or solo explorers looking for something truly unique.",
+    name: "Lava River Cave",
+    region: "Flagstaff",
+    distance: "About 1.5 miles round trip, underground",
+    elevationGain: "Little, after a rocky climb down",
+    difficulty: "Moderate",
+    estimatedTime: "1 to 2 hours",
+    dogFriendly: false,
+    fee: "Free",
+    trailheadAddress: "Lava River Cave, Forest Road 171B, Flagstaff, AZ 86001",
+    bestSeason: "May through October",
+    lead: "A tunnel left by a river of molten rock, nearly a mile long, completely dark and close to freezing even in July.",
+    body: [
+      "About 700,000 years ago lava poured from a vent near here. The surface cooled into a crust, the rest drained away, and what remained was a tube tall enough in places for a two-story house. You can see ripples in the floor where the flow slowed, and marks along the wall that show how high it ran.",
+      "You get in by climbing down a pile of boulders, often icy near the entrance. After that the going is uneven but not hard, apart from one stretch where the ceiling drops to about three feet. At the far end, turn off every light for a minute. You will not have seen dark like it."
+    ],
+    tips: [
+      "It is between 35 and 45 degrees inside. Take a jacket, a helmet if you have one, and at least two lights for each person.",
+      "The forest roads close in winter. Never build a fire, leave trash or mark the walls."
+    ],
+    nearbyTrailSlugs: [
+      "humphreys-peak",
+      "walnut-canyon",
+      "cathedral-rock",
+      "devils-bridge"
+    ]
   },
   {
     slug: 'fossil-springs',
-    name: 'Fossil Springs Trail',
-    region: 'Flagstaff',
-    distance: '8 miles round trip',
-    elevationGain: '1,600 ft',
-    difficulty: 'Hard',
-    estimatedTime: '5-7 hours',
+    name: "Fossil Springs by the Bob Bear Trail",
+    region: "Flagstaff",
+    distance: "About 8 miles round trip",
+    elevationGain: "1,500 ft, all on the way out",
+    difficulty: "Hard",
+    estimatedTime: "5 to 7 hours",
     dogFriendly: true,
-    feeRequired: true,
-    feeAmount: 'Permit required April through October ($6)',
-    trailheadAddress:
-      'Fossil Springs Trailhead, FR 708, Strawberry, AZ 85544',
-    lat: 34.41,
-    lng: -111.569,
-    bestSeason: 'April through October (permit required)',
-    nearbyTrailSlugs: ['humphreys-peak', 'kachina-trail', 'walnut-canyon'],
-    description:
-      "Fossil Springs is one of Arizona's most remarkable natural swimming holes and a destination that combines a challenging hike with an extraordinary aquatic reward. The springs produce roughly 20,000 gallons of crystal-clear, 72-degree water per minute from the base of the Mogollon Rim, creating a series of vivid turquoise pools, travertine dams, and cascading waterfalls that look like they belong in the tropics rather than the high desert of Central Arizona. The trail descends from the Fossil Springs Trailhead off FR 708 near the community of Strawberry. The drive to the trailhead on unpaved forest roads takes about 30 minutes from the paved highway and requires a vehicle with reasonable clearance. The trail drops roughly 1,600 feet over four miles, switchbacking through pine and juniper forest before entering a dramatic canyon carved by Fossil Creek. The descent is the easy part. Keep in mind that every foot you drop on the way in, you must climb on the way out. The return trip is a sustained uphill grind that catches many hikers off guard, especially in warm weather. When you reach the springs, the sight is unforgettable. The water emerges from the ground at a constant temperature and is supersaturated with dissolved carbon dioxide and calcium carbonate. As the CO2 releases into the air, the calcium carbonate precipitates out, building up the distinctive travertine terraces and dams that create the chain of pools. The mineral content also gives the water its stunning blue-green color, which photographs beautifully but is even more impressive in person. Swimming in the pools is one of the great outdoor experiences available in Arizona. The water is refreshing without being shockingly cold, and the natural travertine formations create pools of varying depths. Water shoes are recommended for navigating the slippery travertine and rocky creek bottom. A permit system has been in place since 2016 to manage the heavy visitor traffic that was damaging this sensitive ecosystem. From April through October, you must reserve a $6 day-use permit online through Recreation.gov before your visit. Permits are released 30 days in advance and popular dates sell out quickly, especially on summer weekends. Plan ahead and book early. Bring plenty of water for the hike, a swimsuit and towel, sun protection, and enough food for a full day. The combination of the demanding return climb and the temptation to linger at the springs means many groups spend longer here than planned. Dogs are allowed on leash, and the creek provides a great place for water-loving pets to cool off.",
+    fee: "Permit required April 1 through October 1",
+    trailheadAddress: "Bob Bear Trailhead, Forest Road 708, Strawberry, AZ 85544",
+    bestSeason: "October, April and May",
+    lead: "A hot, steep canyon trail near Strawberry leads to springs that pour out thousands of gallons a minute of clear blue-green water.",
+    body: [
+      "The hike is upside down. You go down for four miles, cooled by the thought of the water, and then climb 1,500 feet in the afternoon sun to get back to the car. People underestimate this every summer, and the county’s rescue teams know the trail well.",
+      "The reward is an oasis. Minerals in the water coat everything they touch, building pale ledges and basins, and the creek below was restored to its full flow in 2005 after a century of being piped to a power plant. It is now one of only two federally protected wild and scenic rivers in Arizona."
+    ],
+    tips: [
+      "The permit for this trailhead is reserved in advance at recreation.gov. It is separate from the one for the canyon.",
+      "Carry at least a gallon of water per person in warm weather, and save half of it for the climb."
+    ],
+    alert: "Permit season runs from April 1 to October 1. A landslide has closed Fossil Creek Road on the Camp Verde side, and the road below the Strawberry trailhead is closed to cars for years to come. Call 928-226-4611.",
+    nearbyTrailSlugs: [
+      "humphreys-peak",
+      "walnut-canyon",
+      "cathedral-rock",
+      "devils-bridge"
+    ]
   },
-
-  // =============================================
-  // GRAND CANYON TRAILS
-  // =============================================
   {
     slug: 'south-kaibab-ooh-aah',
-    name: 'South Kaibab Trail to Ooh Aah Point',
-    region: 'Grand Canyon',
-    distance: '1.8 miles round trip',
-    elevationGain: '740 ft',
-    difficulty: 'Moderate',
-    estimatedTime: '1-2 hours',
+    name: "South Kaibab Trail to Ooh Aah Point",
+    region: "Grand Canyon",
+    distance: "1.8 miles round trip",
+    elevationGain: "790 ft, on the way back",
+    difficulty: "Moderate",
+    estimatedTime: "1.5 to 2 hours",
     dogFriendly: false,
-    feeRequired: true,
-    feeAmount: '$35 per vehicle park entrance fee',
-    trailheadAddress:
-      'South Kaibab Trailhead (shuttle access only from Canyon View), Grand Canyon Village, AZ 86023',
-    lat: 36.0529,
-    lng: -112.0842,
-    bestSeason: 'March through November',
-    nearbyTrailSlugs: [
-      'bright-angel-indian-garden',
-      'rim-trail',
-      'north-kaibab-coconino',
+    fee: "$35 per vehicle, good for seven days",
+    trailheadAddress: "South Kaibab Trailhead, Yaki Point Rd, Grand Canyon Village, AZ 86023",
+    bestSeason: "March through May, and September through November",
+    lead: "The shortest walk that takes you properly inside the Grand Canyon, down a ridge trail to a bend with nothing in front of it but air.",
+    body: [
+      "Most visitors look at the canyon. This lets you be in it. The trail goes over the rim in a set of tight, walled switchbacks known as the Chimney, then runs along the face of a cliff until it turns a corner at Ooh Aah Point. The name is painted on a small sign, and it is an accurate transcript.",
+      "Sunrise is the time to be there, and the early shuttle will get you to the trailhead for it. Allow twice as long to climb back as you took to go down. In winter the upper switchbacks are often solid ice, and the shops in the village sell traction devices for your boots."
     ],
-    description:
-      "The South Kaibab Trail to Ooh Aah Point is hands down the best short hike in Grand Canyon National Park and possibly the most rewarding sub-two-mile walk in all of Arizona. This trail drops below the rim along a knife-edge ridge with panoramic canyon views that you simply cannot get from any viewpoint along the Rim Trail. It delivers the feeling of truly being inside the Grand Canyon without committing to an all-day below-the-rim expedition. The trailhead is accessible only by the park shuttle system. You cannot drive to the South Kaibab Trailhead, so plan to catch the Orange Route shuttle from the Canyon View Information Center or Bright Angel Lodge area. The shuttles run frequently during peak season, but allow extra time in the morning during busy periods. Once on the trail, you descend immediately via a series of well-constructed switchbacks cut into the limestone and sandstone layers of the canyon wall. The trail surface is a mix of packed dirt and rock, and the footing is generally good, though it can be slippery when wet or icy. Mule trains use this trail, so you may need to step aside and let them pass. Always yield to mules by standing quietly on the uphill side of the trail. Ooh Aah Point is a broad, flat rock outcropping perched on a dramatic ridgeline with unobstructed views in nearly every direction. The panorama includes the Colorado River far below (visible as a thin green ribbon), the North Rim in the distance, and layer upon layer of colorful rock formations stretching to the horizon. The viewpoint earned its name from the involuntary reaction virtually everyone has upon rounding the final corner and seeing the scene for the first time. This is one of the most popular below-the-rim destinations in the park, so expect company, especially mid-morning through early afternoon. For a quieter experience, catch the first shuttle of the day and arrive at the trailhead by sunrise. The morning light on the canyon walls is spectacular and the cooler temperatures make the climb back up much more pleasant. A critical safety note applies here and throughout the Grand Canyon. Going down is optional, but coming back up is mandatory. The 740-foot elevation gain on the return may not sound like much, but at 7,000 feet of elevation, in direct sun, with no shade and no water on the trail, it is significantly more demanding than it appears. Bring at least one liter of water per person, wear a hat and sunscreen, and pace yourself on the ascent. In summer, avoid hiking below the rim during the middle of the day. No dogs, bicycles, or drones are permitted on this trail.",
+    tips: [
+      "You cannot park at this trailhead. Take the shuttle from the visitor center.",
+      "There is no water on the trail, and the supply at the trailhead has been unreliable. Fill up before you board the bus."
+    ],
+    nearbyTrailSlugs: [
+      "bright-angel-indian-garden",
+      "rim-trail",
+      "north-kaibab-coconino",
+      "humphreys-peak"
+    ]
   },
   {
     slug: 'bright-angel-indian-garden',
-    name: 'Bright Angel Trail to Indian Garden',
-    region: 'Grand Canyon',
-    distance: '9.2 miles round trip',
-    elevationGain: '3,060 ft',
-    difficulty: 'Hard',
-    estimatedTime: '6-9 hours',
+    name: "Bright Angel Trail to Havasupai Gardens",
+    region: "Grand Canyon",
+    distance: "9 miles round trip",
+    elevationGain: "About 3,040 ft, on the way back",
+    difficulty: "Very Hard",
+    estimatedTime: "6 to 9 hours",
     dogFriendly: false,
-    feeRequired: true,
-    feeAmount: '$35 per vehicle park entrance fee',
-    trailheadAddress:
-      'Bright Angel Trailhead, Grand Canyon Village, AZ 86023',
-    lat: 36.0577,
-    lng: -112.1434,
-    bestSeason: 'March through May, September through November',
-    nearbyTrailSlugs: [
-      'south-kaibab-ooh-aah',
-      'rim-trail',
-      'north-kaibab-coconino',
+    fee: "$35 per vehicle, good for seven days",
+    trailheadAddress: "Bright Angel Trailhead, Grand Canyon Village, AZ 86023",
+    bestSeason: "March through May, and late September through November",
+    lead: "The canyon’s most famous trail follows an old Havasupai route down to a grove of cottonwoods about halfway to the river.",
+    body: [
+      "Havasupai families farmed this green spot beside a spring until the Park Service forced the last of them out in 1928. It was called Indian Garden for most of a century after that. The present name was adopted in 2022, at the request of the tribe, and signs along the trail now tell the story.",
+      "The walk down is beautiful and deceptively simple. The walk up is 3,000 feet of switchbacks with the hottest part of the day on your back. Rangers suggest that you turn around at the resthouse a mile and a half down, or the one at three miles, unless you are fit, well supplied and started at first light. They have good reasons."
     ],
-    description:
-      "Bright Angel Trail to Indian Garden is the classic Grand Canyon below-the-rim day hike and one of the most iconic trail experiences in the entire National Park System. This route follows an ancient Native American path that descends through 1.5 billion years of exposed geological history, passing through layer after layer of colorful rock formations before reaching a shaded oasis on the Tonto Platform, 3,060 feet below the rim. The trail begins just west of Bright Angel Lodge in Grand Canyon Village and is one of only two maintained corridor trails on the South Rim. Unlike the South Kaibab, the Bright Angel offers seasonal water stations and resthouses along the way, making it the safer and more forgiving route for longer below-the-rim excursions. The first rest house appears at 1.5 miles, and the second at 3 miles. Both provide shade, emergency phones, and seasonal drinking water. The trail drops through the Kaibab Limestone, Toroweap Formation, Coconino Sandstone, and Hermit Shale in succession. Each rock layer tells a different chapter of Earth's story, from ancient seas to vast sand dune deserts to tropical swamps. Interpretive signs at the rest houses explain the geology in accessible terms. For anyone with an interest in earth science, this trail is a walking classroom. Indian Garden itself is a stunning desert oasis where Garden Creek supports a grove of massive Fremont cottonwoods. The shade and year-round water here have made this a vital resting point for canyon travelers for thousands of years. Picnic tables, restrooms, and a water spigot are available. The campground requires a backcountry permit for overnight stays. From Indian Garden, a 1.5-mile spur trail leads to Plateau Point, which offers a dramatic view straight down to the Colorado River. Adding this out-and-back extends your total distance to over 12 miles with additional elevation change and should only be attempted by fit, well-prepared hikers. The single most important thing to understand about this hike is the difficulty of the return climb. Gaining 3,060 feet over 4.6 miles in the thin, dry air of the inner canyon is exhausting even for strong hikers. Allow at least twice as long for the ascent as the descent. Bring a minimum of four liters of water per person, salty snacks to replace electrolytes, and high-calorie food. Hyponatremia, caused by drinking too much water without adequate salt intake, is a real danger here. Start at dawn during warmer months and avoid this hike entirely if temperatures at the rim exceed 80 degrees, as inner canyon temperatures will be 15 to 20 degrees hotter.",
+    tips: [
+      "In December 2026 water was on at the trailhead and at Havasupai Gardens, and off at both resthouses. Carry everything you need.",
+      "Do not try to reach the river and return in one day. Phantom Ranch at the bottom is closed until at least January 31, 2027."
+    ],
+    nearbyTrailSlugs: [
+      "south-kaibab-ooh-aah",
+      "rim-trail",
+      "north-kaibab-coconino",
+      "humphreys-peak"
+    ]
   },
   {
     slug: 'rim-trail',
-    name: 'Grand Canyon Rim Trail',
-    region: 'Grand Canyon',
-    distance: 'Up to 13 miles one way',
-    elevationGain: 'Minimal',
-    difficulty: 'Easy',
-    estimatedTime: 'Varies (shuttle stops along the way)',
+    name: "Grand Canyon Rim Trail",
+    region: "Grand Canyon",
+    distance: "Up to 13 miles one way",
+    elevationGain: "About 200 ft of variation",
+    difficulty: "Easy",
+    estimatedTime: "From 30 minutes to a full day",
     dogFriendly: true,
-    feeRequired: true,
-    feeAmount: '$35 per vehicle park entrance fee',
-    trailheadAddress:
-      'Multiple access points along South Rim, Grand Canyon Village, AZ 86023',
-    lat: 36.057,
-    lng: -112.123,
-    bestSeason: 'Year-round',
-    nearbyTrailSlugs: [
-      'south-kaibab-ooh-aah',
-      'bright-angel-indian-garden',
-      'north-kaibab-coconino',
+    dogNote: "Leashed dogs are welcome on the rim, but not on the shuttle buses or below the rim.",
+    fee: "$35 per vehicle, good for seven days",
+    trailheadAddress: "Mather Point, Grand Canyon Village, AZ 86023",
+    bestSeason: "All year",
+    lead: "A mostly level path along the South Rim that you can join almost anywhere and leave by shuttle bus when you have had enough.",
+    body: [
+      "The trail runs from the South Kaibab trailhead to Hermits Rest, and much of the eastern half is paved. Walk ten minutes in either direction from Mather Point and the crowd thins out remarkably. Between Yavapai Point and the village, polished samples of rock are set beside the path, one for each million years or so, from the youngest layer to the oldest.",
+      "West of the village the surface turns to dirt, the railings stop and the people become fewer still. Take the shuttle out to Hermits Rest, buy a cup of coffee, and walk back toward the village for as long as it pleases you."
     ],
-    description:
-      "The Grand Canyon Rim Trail is the most accessible way to experience the South Rim and offers some of the most famous views on the planet without requiring any serious hiking ability. Stretching up to 13 miles from the South Kaibab Trailhead on the east to Hermit's Rest on the west, this mostly paved path follows the canyon's edge through Grand Canyon Village and along the scenic Hermit Road, connecting dozens of named viewpoints along the way. You do not need to walk the entire trail to have a fantastic experience. The beauty of the Rim Trail is its flexibility. Frequent shuttle stops along the route allow you to walk as much or as little as you like, hopping on and off the bus to customize your outing. Many visitors choose to walk the section between Mather Point and Bright Angel Lodge, a roughly 2.5-mile stretch that passes the Yavapai Geology Museum and several spectacular overlooks. This segment is paved, mostly level, and suitable for strollers and wheelchairs. For a longer and less crowded walk, the western section along Hermit Road from Powell Point to Hermit's Rest spans about seven miles and passes through a quieter, more contemplative stretch of rim. Hermit Road is closed to private vehicles for most of the year, so the only traffic you will encounter is the occasional shuttle bus. Named viewpoints along this section include Hopi Point, known for its wide-angle sunset views, Mohave Point with its views of the Colorado River rapids, and The Abyss, where the canyon wall drops over 3,000 feet straight down in a sheer vertical face that is genuinely dizzying. Each viewpoint offers a distinctly different perspective on the canyon's architecture, proving that no two views of the Grand Canyon are truly alike. The Rim Trail is the only trail in the park that allows leashed dogs, making it the go-to option for visitors traveling with pets. It is also one of the few places in the park where bicycles are allowed on the paved portions. Water and restrooms are available at multiple points along the route, and food service is accessible at Bright Angel Lodge, Hermit's Rest, and other locations in Grand Canyon Village. Year-round accessibility makes this trail a reliable option in every season. Winter brings smaller crowds, occasional dustings of snow on the rim, and extraordinarily clear views. Spring and fall offer the most comfortable temperatures. Summer is the busiest season, with the largest crowds concentrated between 10 AM and 4 PM. Early morning and late afternoon walks are the most pleasant and photogenic times to be on the Rim Trail.",
+    tips: [
+      "The paved section between the visitor center and the village is suitable for wheelchairs and strollers, though there are some grades.",
+      "From December through February you may drive Hermit Road yourself. For the rest of the year you take the shuttle."
+    ],
+    nearbyTrailSlugs: [
+      "south-kaibab-ooh-aah",
+      "bright-angel-indian-garden",
+      "north-kaibab-coconino",
+      "humphreys-peak"
+    ]
   },
   {
     slug: 'north-kaibab-coconino',
-    name: 'North Kaibab Trail to Coconino Overlook',
-    region: 'Grand Canyon',
-    distance: '1.5 miles round trip',
-    elevationGain: '800 ft',
-    difficulty: 'Moderate',
-    estimatedTime: '1-2 hours',
+    name: "North Kaibab Trail to Coconino Overlook",
+    region: "Grand Canyon",
+    distance: "1.4 miles round trip",
+    elevationGain: "790 ft, on the way back",
+    difficulty: "Moderate",
+    estimatedTime: "1 to 2 hours",
     dogFriendly: false,
-    feeRequired: true,
-    feeAmount: '$35 per vehicle park entrance fee',
-    trailheadAddress:
-      'North Kaibab Trailhead, North Rim, Grand Canyon, AZ 86052',
-    lat: 36.2104,
-    lng: -112.0556,
-    bestSeason: 'May through October (North Rim closed in winter)',
-    nearbyTrailSlugs: [
-      'south-kaibab-ooh-aah',
-      'bright-angel-indian-garden',
-      'rim-trail',
+    fee: "$35 per vehicle, good for seven days",
+    trailheadAddress: "North Kaibab Trailhead, State Route 67, North Rim, AZ 86052",
+    bestSeason: "Mid-May through mid-October",
+    lead: "A short descent through forest from the North Rim to a sandstone ledge above Roaring Springs Canyon.",
+    body: [
+      "The trail drops through maple, aspen and fir from a rim that is a thousand feet higher than the southern one, and noticeably cooler. After about three quarters of a mile it comes out of the trees on a bare shelf of rock, and the canyon opens below. This is Coconino Overlook, and it is the right place for most people to turn around.",
+      "The country above was changed by the Dragon Bravo Fire of 2025, which burned a great deal of forest and destroyed Grand Canyon Lodge. Burned slopes shed water quickly, and the side canyon below has flooded since. Expect a different landscape from the one in older photographs. Mules use the trail in summer, and they have the right of way."
     ],
-    description:
-      "The North Kaibab Trail to Coconino Overlook is the best short below-the-rim hike available from the Grand Canyon's North Rim and an experience that offers a completely different perspective from anything you will find on the more visited South Rim. The North Rim sits at over 8,200 feet in elevation, roughly 1,000 feet higher than its southern counterpart, and the surrounding landscape of spruce, fir, and aspen forest gives this side of the canyon a distinctly alpine character that surprises many first-time visitors. The trail begins at the North Kaibab Trailhead, located a short drive from the Grand Canyon Lodge. From the parking area, you descend immediately into a narrow side canyon via a series of well-constructed switchbacks blasted into the Kaibab Limestone. The trail engineering here is impressive, with stone retaining walls and carefully graded turns that speak to the significant effort required to build and maintain routes in this terrain. The initial descent passes through a transition zone where the rim-top forest gives way to the exposed rock and scrubby vegetation of the upper canyon walls. The shift happens quickly and dramatically. Within the first half mile, you leave the cool shade of the forest behind and enter the warmer, drier world inside the canyon. The Coconino Overlook is a natural viewpoint perched on a ledge of Coconino Sandstone, a thick layer of cream-colored rock deposited as sand dunes roughly 275 million years ago. From this vantage point, you look down into the yawning depth of Roaring Springs Canyon and across to the massive rock formations of the inner canyon. The sense of scale is staggering. The North Rim receives only about 10 percent of the Grand Canyon's total visitation, which means the trails here are dramatically less crowded than their South Rim equivalents. On a weekday morning, you may have the Coconino Overlook entirely to yourself, a nearly impossible experience on the South Kaibab or Bright Angel trails. The return climb gains 800 feet over three-quarters of a mile, which is steep but manageable for most reasonably fit hikers. The altitude is the main complicating factor. At over 8,000 feet, you will feel the thin air on the way back up. Take your time and rest as needed. The North Rim is open from mid-May through mid-October, with exact dates varying by snowfall. Facilities including the lodge, campground, and general store operate only during this season. There is no winter access to the North Rim by road, though a handful of experienced backcountry skiers and snowshoers make the 44-mile overland trip each year. Plan your visit accordingly and book North Rim accommodations well in advance, as the lodge and campground frequently sell out months ahead of time.",
+    tips: [
+      "The road to the North Rim closes for the winter, usually from the beginning of December until the middle of May.",
+      "On the South Rim, the walk to Ooh Aah Point is a similar length and can be done all year."
+    ],
+    alert: "The whole North Kaibab Trail has been closed since a flash flood on August 29, 2026, and the Park Service has given no reopening date.",
+    nearbyTrailSlugs: [
+      "south-kaibab-ooh-aah",
+      "bright-angel-indian-garden",
+      "rim-trail",
+      "humphreys-peak"
+    ]
   },
 ];

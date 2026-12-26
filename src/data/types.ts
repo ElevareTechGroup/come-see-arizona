@@ -16,13 +16,12 @@ export interface City {
   countySlug: string;
   population: number;
   medianHomePrice: number;
-  medianHouseholdIncome: number;
+  medianAge: number;
   description: string;
-  neighborhoodSlugs: string[];
   zipCodes: string[];
   schoolDistrictSlugs: string[];
-  highlights: string[];
-  thingsToDo: string[];
+  /** districts on the Census boundary map that have no page here */
+  otherDistricts: string[];
   lat: number;
   lng: number;
 }
@@ -33,27 +32,28 @@ export interface Neighborhood {
   citySlug: string;
   countySlug: string;
   zipCodes: string[];
+  /** districts at the center of the neighborhood on the Census map; empty when it was not looked up */
+  districts: string[];
+  /** what and where it is, in a sentence or two; also shown in lists */
   description: string;
-  medianHomePrice: number;
+  /** the rest of the story, one string per paragraph */
+  more: string[];
   homeTypes: string[];
-  vibe: string;
-  nearbySchools: string[];
-  walkScore: number;
-  highlights: string[];
 }
 
 export interface ZipCode {
   zip: string;
   citySlug: string;
   countySlug: string;
-  neighborhoodSlugs: string[];
-  population: number;
-  medianHomePrice: number;
-  medianRent: number;
-  medianAge: number;
-  description: string;
+  /** 2020 Census counts, land area and center point; null when the Census publishes none for the ZIP code */
+  population: number | null;
+  homes: number | null;
+  squareMiles: number | null;
+  lat: number | null;
+  lng: number | null;
   schoolDistrictSlugs: string[];
-  highlights: string[];
+  /** districts on the Census boundary map that have no page here */
+  otherDistricts: string[];
 }
 
 export interface SchoolDistrict {
@@ -61,11 +61,9 @@ export interface SchoolDistrict {
   name: string;
   citySlugs: string[];
   countySlug: string;
-  rating: string;
   totalSchools: number;
   studentCount: number;
   description: string;
   zipCodes: string[];
-  notableSchools: string[];
-  highlights: string[];
+  largestSchools: { name: string; students: number }[];
 }

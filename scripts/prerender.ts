@@ -72,7 +72,6 @@ async function prerender() {
     '/travel-guides',
     '/explore',
     '/trails',
-    '/articles/arizona-best-hiking-trails',
     '/tourist-info',
     '/travel-trade',
     '/meetings',
@@ -83,6 +82,7 @@ async function prerender() {
     '/privacy-policy',
     '/terms-of-use',
     '/accessibility',
+    '/photo-credits',
   ];
 
   // Things-to-do sub-pages
@@ -141,9 +141,8 @@ async function prerender() {
     }
   }
 
-  // ArticlePage data-driven routes (ARTICLES object keys in src/pages/ArticlePage.tsx)
-  // arizona-best-hiking-trails is served by HikingGuidePage and already in the base list.
-  const articleSlugs = extractSlugs('src/pages/ArticlePage.tsx', /'([a-z0-9]+(?:-[a-z0-9]+)+)':\s*\{/g);
+  // ArticlePage data-driven routes (ARTICLES object keys in src/data/articles.ts)
+  const articleSlugs = extractSlugs('src/data/articles.ts', /'([a-z0-9]+(?:-[a-z0-9]+)+)':\s*\{/g);
   for (const slug of articleSlugs) {
     const route = `/articles/${slug}`;
     if (!routes.includes(route)) routes.push(route);

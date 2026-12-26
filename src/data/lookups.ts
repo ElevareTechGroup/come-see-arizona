@@ -1,6 +1,18 @@
-import { COUNTIES, CITIES, NEIGHBORHOODS, ZIP_CODES, SCHOOL_DISTRICTS } from './seedingTable';
+import {
+  COUNTIES as SEED_COUNTIES,
+  CITIES as SEED_CITIES,
+  NEIGHBORHOODS as SEED_NEIGHBORHOODS,
+  ZIP_CODES,
+  SCHOOL_DISTRICTS,
+} from './seedingTable';
+import { getMergedCity, getMergedCounty, getMergedNeighborhood } from './dynamicLoader';
 import type { County, City, Neighborhood, ZipCode, SchoolDistrict } from './types';
-import { getMergedCounty, getMergedCity, getMergedNeighborhood } from './dynamicLoader';
+
+// Seed records with the sourced prices from marketPrices.json applied, so every
+// page quotes the same figure for the same place.
+export const COUNTIES: County[] = SEED_COUNTIES.map(c => getMergedCounty(c.slug) ?? c);
+export const CITIES: City[] = SEED_CITIES.map(c => getMergedCity(c.slug) ?? c);
+export const NEIGHBORHOODS: Neighborhood[] = SEED_NEIGHBORHOODS.map(n => getMergedNeighborhood(n.slug) ?? n);
 
 // Index maps for O(1) lookups
 const countyMap = new Map<string, County>(COUNTIES.map(c => [c.slug, c]));
@@ -54,9 +66,7 @@ export function getDistrictsByCity(citySlug: string): SchoolDistrict[] {
 }
 
 export function getNeighborhoodsByZip(zip: string): Neighborhood[] {
-  const zipData = zipMap.get(zip);
-  if (!zipData) return [];
-  return zipData.neighborhoodSlugs.map(s => neighborhoodMap.get(s)).filter(Boolean) as Neighborhood[];
+  return NEIGHBORHOODS.filter(n => n.zipCodes.includes(zip));
 }
 
 export function getDistrictsByZip(zip: string): SchoolDistrict[] {
@@ -86,13 +96,13 @@ export function searchAll(query: string): Array<{ type: string; slug: string; na
 
   for (const c of COUNTIES) {
     if (c.name.toLowerCase().includes(q)) {
-      results.push({ type: 'county', slug: c.slug, name: c.name, subtitle: `County · Pop. ${c.population.toLocaleString()}` });
+      results.push({ type: 'county', slug: c.slug, name: c.name, subtitle: `County, pop. ${c.population.toLocaleString()}` });
     }
   }
   for (const c of CITIES) {
     if (c.name.toLowerCase().includes(q)) {
       const county = countyMap.get(c.countySlug);
-      results.push({ type: 'city', slug: c.slug, name: c.name, subtitle: `City in ${county?.name || c.countySlug} · Pop. ${c.population.toLocaleString()}` });
+      results.push({ type: 'city', slug: c.slug, name: c.name, subtitle: `City in ${county?.name || c.countySlug}, pop. ${c.population.toLocaleString()}` });
     }
   }
   for (const n of NEIGHBORHOODS) {
@@ -104,12 +114,12 @@ export function searchAll(query: string): Array<{ type: string; slug: string; na
   for (const z of ZIP_CODES) {
     if (z.zip.includes(q)) {
       const city = cityMap.get(z.citySlug);
-      results.push({ type: 'zip', slug: z.zip, name: z.zip, subtitle: `Zip Code in ${city?.name || z.citySlug}` });
+      results.push({ type: 'zip', slug: z.zip, name: z.zip, subtitle: `ZIP code in ${city?.name || z.citySlug}` });
     }
   }
   for (const d of SCHOOL_DISTRICTS) {
     if (d.name.toLowerCase().includes(q)) {
-      results.push({ type: 'school-district', slug: d.slug, name: d.name, subtitle: `School District · ${d.rating} rated` });
+      results.push({ type: 'school-district', slug: d.slug, name: d.name, subtitle: `School district, ${d.studentCount.toLocaleString()} students` });
     }
   }
 

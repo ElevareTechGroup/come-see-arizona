@@ -11,7 +11,6 @@ import EventsPage from './pages/EventsPage';
 import WhereToStayPage from './pages/WhereToStayPage';
 import TravelGuidesPage from './pages/TravelGuidesPage';
 import ArticlePage from './pages/ArticlePage';
-import HikingGuidePage from './pages/HikingGuidePage';
 import TrailPage from './pages/TrailPage';
 import TrailsLandingPage from './pages/TrailsLandingPage';
 import ItineraryPage from './pages/ItineraryPage';
@@ -33,6 +32,7 @@ import ContactPage from './pages/ContactPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsOfUsePage from './pages/TermsOfUsePage';
 import AccessibilityPage from './pages/AccessibilityPage';
+import PhotoCreditsPage from './pages/PhotoCreditsPage';
 import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
 
@@ -55,7 +55,6 @@ function ServerApp({ location }: { location: string }) {
         <Route path="/eat-and-drink" element={<EatAndDrinkPage />} />
         <Route path="/where-to-stay" element={<WhereToStayPage />} />
         <Route path="/travel-guides" element={<TravelGuidesPage />} />
-        <Route path="/articles/arizona-best-hiking-trails" element={<HikingGuidePage />} />
         <Route path="/articles/:slug" element={<ArticlePage />} />
         <Route path="/trails" element={<TrailsLandingPage />} />
         <Route path="/trails/:slug" element={<TrailPage />} />
@@ -70,6 +69,7 @@ function ServerApp({ location }: { location: string }) {
         <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="/terms-of-use" element={<TermsOfUsePage />} />
         <Route path="/accessibility" element={<AccessibilityPage />} />
+        <Route path="/photo-credits" element={<PhotoCreditsPage />} />
         <Route path="/housing-market" element={<HousingMarketPage />} />
         <Route path="/housing-market/:citySlug" element={<CityHousingMarketPage />} />
         <Route path="/explore" element={<ExplorePage />} />

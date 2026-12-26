@@ -23,12 +23,6 @@ interface SitemapEntry {
   changefreq: string;
 }
 
-function loadJsonData(filePath: string): unknown {
-  const fullPath = path.resolve(__dirname, '..', filePath);
-  if (!fs.existsSync(fullPath)) return null;
-  return JSON.parse(fs.readFileSync(fullPath, 'utf-8'));
-}
-
 function loadTsArraySlugs(filePath: string, slugPattern: RegExp): string[] {
   const fullPath = path.resolve(__dirname, '..', filePath);
   if (!fs.existsSync(fullPath)) return [];
@@ -67,7 +61,7 @@ function generateSitemap(): void {
   }
 
   // Utility and legal pages
-  for (const page of ['/contact', '/privacy-policy', '/terms-of-use', '/accessibility']) {
+  for (const page of ['/contact', '/privacy-policy', '/terms-of-use', '/accessibility', '/photo-credits']) {
     entries.push({ url: page, lastmod: STATIC_DATE, priority: 0.3, changefreq: 'yearly' });
   }
 
@@ -141,8 +135,8 @@ function generateSitemap(): void {
     }
   }
 
-  // ArticlePage data-driven routes (ARTICLES object keys in src/pages/ArticlePage.tsx)
-  const articleSlugs = loadTsArraySlugs('src/pages/ArticlePage.tsx', /'([a-z0-9]+(?:-[a-z0-9]+)+)':\s*\{/g);
+  // ArticlePage data-driven routes (ARTICLES object keys in src/data/articles.ts)
+  const articleSlugs = loadTsArraySlugs('src/data/articles.ts', /'([a-z0-9]+(?:-[a-z0-9]+)+)':\s*\{/g);
   for (const slug of articleSlugs) {
     if (!entries.some(e => e.url === `/articles/${slug}`)) {
       entries.push({ url: `/articles/${slug}`, lastmod: TODAY, priority: 0.6, changefreq: 'monthly' });

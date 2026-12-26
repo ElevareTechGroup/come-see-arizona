@@ -7,7 +7,7 @@ const EFFECTIVE_DATE = 'July 11, 2026';
 function LegalSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section style={{ marginBottom: 40 }}>
-      <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 22, fontWeight: 700, color: '#211B24', marginBottom: 12 }}>
+      <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 22, fontWeight: 700, color: '#10263B', marginBottom: 12 }}>
         {title}
       </h2>
       {children}
@@ -17,7 +17,7 @@ function LegalSection({ title, children }: { title: string; children: React.Reac
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ fontFamily: 'var(--font-body)', fontSize: 16, lineHeight: 1.8, color: '#4A4239', marginBottom: 12 }}>
+    <p style={{ fontFamily: 'var(--font-body)', fontSize: 16, lineHeight: 1.8, color: '#2B3F51', marginBottom: 12 }}>
       {children}
     </p>
   );
@@ -50,9 +50,9 @@ export default function AccessibilityPage() {
         ]}
       />
 
-      <div style={{ background: '#211B24', padding: '72px 24px 56px' }}>
-        <div style={{ maxWidth: 800, margin: '0 auto' }}>
-          <div style={{ fontFamily: 'var(--font-body)', fontSize: 14, color: 'rgba(255,255,255,0.7)', marginBottom: 16 }}>
+      <div style={{ background: '#10263B', padding: '72px 24px 56px' }}>
+        <div className="page-read">
+          <div style={{ fontFamily: 'var(--font-body)', fontSize: 16, color: 'rgba(255,255,255,0.7)', marginBottom: 16 }}>
             <Link to="/" style={{ color: 'rgba(255,255,255,0.7)' }}>Home</Link> &nbsp;&gt;&nbsp; Accessibility
           </div>
           <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 40, fontWeight: 700, color: '#fff', marginBottom: 12 }}>
@@ -65,7 +65,7 @@ export default function AccessibilityPage() {
       </div>
 
       <div style={{ background: '#fff', padding: '56px 24px 72px' }}>
-        <div style={{ maxWidth: 800, margin: '0 auto' }}>
+        <div className="page-read">
           <P>
             Come See Arizona wants every traveler to be able to plan an Arizona trip using this site, regardless of
             ability or the technology they use. We aim to conform to the Web Content Accessibility Guidelines
@@ -99,7 +99,7 @@ export default function AccessibilityPage() {
             <P>
               Beyond this website, we publish information for travelers with mobility needs, including accessible
               trails, attractions, and transit options, in our{' '}
-              <Link to="/tourist-info" style={{ color: '#C1502E', fontWeight: 600 }}>visitor information guide</Link>.
+              <Link to="/tourist-info" style={{ color: '#00666E', fontWeight: 600 }}>visitor information guide</Link>.
               Highlights include the Grand Canyon's paved Rim Trail, the Desert Botanical Garden, and Valley Metro's
               accessible bus and light rail network. Trail pages note surface type and elevation gain to help you
               judge suitability.
@@ -110,7 +110,7 @@ export default function AccessibilityPage() {
             <P>
               If you encounter any part of this site that is difficult to use with assistive technology, we want to
               know. Email{' '}
-              <a href="mailto:info@comeseearizona.com?subject=Accessibility%20Feedback" style={{ color: '#C1502E', fontWeight: 600 }}>
+              <a href="mailto:info@comeseearizona.com?subject=Accessibility%20Feedback" style={{ color: '#00666E', fontWeight: 600 }}>
                 info@comeseearizona.com
               </a>{' '}
               with the page address and a description of the problem. We prioritize accessibility reports and aim to

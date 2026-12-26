@@ -279,7 +279,7 @@ async function main() {
   const today = new Date().toISOString().slice(0, 10);
   const out = {
     lastUpdated: today,
-    method: 'Perplexity Sonar web research with citation validation (scripts/market-refresh.ts). Zillow excluded by policy.',
+    method: 'Perplexity Sonar web research with citation validation (scripts/market-refresh.ts).',
     sourceNames: [] as string[],
     counties: {} as Record<string, unknown>,
     cities: {} as Record<string, unknown>,

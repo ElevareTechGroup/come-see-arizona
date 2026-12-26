@@ -1,145 +1,69 @@
 import { Link } from 'react-router-dom';
-import { Mail, MessageSquare, Home, Briefcase } from 'lucide-react';
 import SEOHead from '../components/seo/SEOHead';
-import { siteConfig } from '../data/siteConfig';
+import { PlaceHero, Band } from '../components/PlaceParts';
 import AnswerBlock from '../components/AnswerBlock';
+import { photoSrc } from '../data/photos';
+import { siteConfig } from '../data/siteConfig';
 
-const CONTACT_OPTIONS = [
-  {
-    icon: Mail,
-    title: 'General Inquiries',
-    detail: 'info@comeseearizona.com',
-    href: 'mailto:info@comeseearizona.com',
-    description: 'Questions about Arizona travel, corrections to our guides, or anything else about the site. We read every message and typically respond within two business days.',
-  },
-  {
-    icon: MessageSquare,
-    title: 'Content Corrections',
-    detail: 'info@comeseearizona.com',
-    href: 'mailto:info@comeseearizona.com?subject=Content%20Correction',
-    description: 'Spotted outdated hours, a closed trail, or a restaurant that has moved? Tell us the page and what changed and we will verify and update it.',
-  },
-  {
-    icon: Briefcase,
-    title: 'Partnerships and Media',
-    detail: 'info@comeseearizona.com',
-    href: 'mailto:info@comeseearizona.com?subject=Partnership%20Inquiry',
-    description: 'Tourism boards, attractions, and media outlets: reach out about listings, collaborations, or use of our content with attribution.',
-  },
-  {
-    icon: Home,
-    title: 'Arizona Real Estate',
-    detail: siteConfig.brokerageName,
-    href: '/explore',
-    internal: true,
-    description: `Thinking about making Arizona home? ${siteConfig.leaderName}, ${siteConfig.leaderJobTitle} of ${siteConfig.brokerageName}, helps relocating buyers find the right Valley community. Start with our community guides.`,
-  },
-];
-
-const contactSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ContactPage',
-  name: 'Contact Come See Arizona',
-  description: 'Contact Come See Arizona for travel questions, content corrections, partnerships, and Arizona relocation guidance.',
-  url: `${siteConfig.siteUrl}/contact`,
-  publisher: {
-    '@type': 'Organization',
-    name: siteConfig.siteName,
-    url: siteConfig.siteUrl,
-    email: 'info@comeseearizona.com',
-  },
-};
+const EMAIL = 'info@comeseearizona.com';
+const CRUMBS = [{ name: 'Home', url: '/' }, { name: 'Contact', url: '/contact' }];
 
 export default function ContactPage() {
   return (
     <>
       <SEOHead
         title="Contact Us | Come See Arizona"
-        description="Contact Come See Arizona for travel questions, content corrections, partnership inquiries, and Arizona relocation guidance from Incyte Realty."
+        description="How to reach Come See Arizona with a correction, a travel question or a press request, and how to reach Incyte Realty about buying or selling a home."
         canonical="/contact"
-        schema={contactSchema}
-        breadcrumbs={[
-          { name: 'Home', url: '/' },
-          { name: 'Contact', url: '/contact' },
-        ]}
+        schema={{
+          '@context': 'https://schema.org',
+          '@type': 'ContactPage',
+          name: 'Contact Come See Arizona',
+          url: `${siteConfig.siteUrl}/contact`,
+          publisher: { '@type': 'Organization', name: siteConfig.siteName, url: siteConfig.siteUrl, email: EMAIL },
+        }}
+        breadcrumbs={CRUMBS}
       />
 
-      {/* ─── Header ─── */}
-      <div style={{ background: '#211B24', padding: '80px 24px 64px' }}>
-        <div style={{ maxWidth: 900, margin: '0 auto' }}>
-          <div style={{ fontFamily: 'var(--font-body)', fontSize: 14, color: 'rgba(255,255,255,0.7)', marginBottom: 16 }}>
-            <Link to="/" style={{ color: 'rgba(255,255,255,0.7)' }}>Home</Link> &nbsp;&gt;&nbsp; Contact
-          </div>
-          <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 40, fontWeight: 700, color: '#fff', marginBottom: 16 }}>
-            Contact Us
-          </h1>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: 18, lineHeight: 1.7, color: 'rgba(255,255,255,0.85)', maxWidth: 640 }}>
-            Questions, corrections, partnerships, or planning a move to Arizona: here is how to reach us.
-          </p>
+      <PlaceHero image={photoSrc('mcdowell', 1920)} alt="McDowell Sonoran Preserve, Scottsdale" crumbs={CRUMBS} title="Write to us" tagline="Corrections are especially welcome" />
+
+      <div className="explore-container guide-open contact-open">
+        <div>
+          <AnswerBlock answer="Trails close, restaurants move and hours change, and the people who notice first are usually the ones standing at the locked door. If something here is wrong, or if you have a question about a trip or a move that these pages do not answer, we would like to hear from you." />
+        </div>
+        <div className="trail-filter">
+          <p>Email</p>
+          <a className="contact-address" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <p className="contact-note">For a correction, please include the address of the page and what you found instead.</p>
         </div>
       </div>
 
-      <AnswerBlock answer="Contact Come See Arizona by email at info@comeseearizona.com for general questions, content corrections, and partnership inquiries. Responses typically arrive within two business days. For Arizona real estate and relocation questions, the site is operated in partnership with Incyte Realty, led by designated broker Frank Vazquez." />
-
-      {/* ─── Contact options ─── */}
-      <div style={{ background: '#F7F1E8', padding: '48px 24px 64px' }}>
-        <div style={{ maxWidth: 900, margin: '0 auto' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 380px), 1fr))', gap: 24 }}>
-            {CONTACT_OPTIONS.map((option) => {
-              const Icon = option.icon;
-              const inner = (
-                <>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 40, height: 40, borderRadius: 12, background: '#FAF3EB', color: '#C1502E' }}>
-                      <Icon size={20} aria-hidden="true" />
-                    </span>
-                    <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 18, fontWeight: 700, color: '#211B24', margin: 0 }}>
-                      {option.title}
-                    </h2>
-                  </div>
-                  <div style={{ fontFamily: 'var(--font-body)', fontSize: 15, fontWeight: 600, color: '#C1502E', marginBottom: 10 }}>
-                    {option.detail}
-                  </div>
-                  <p style={{ fontFamily: 'var(--font-body)', fontSize: 14, lineHeight: 1.7, color: '#5C5348', margin: 0 }}>
-                    {option.description}
-                  </p>
-                </>
-              );
-              const cardStyle: React.CSSProperties = {
-                background: '#fff',
-                borderRadius: 16,
-                boxShadow: '0 2px 12px rgba(0,0,0,0.07)',
-                padding: 28,
-                textDecoration: 'none',
-                display: 'block',
-              };
-              return option.internal ? (
-                <Link key={option.title} to={option.href} style={cardStyle}>{inner}</Link>
-              ) : (
-                <a key={option.title} href={option.href} style={cardStyle}>{inner}</a>
-              );
-            })}
+      <Band title="What are you writing about?" tint>
+        <div className="contact-topics">
+          <div>
+            <h3>A mistake on the site</h3>
+            <p>Tell us which page and what has changed, with a link or a photograph if you have one. We will check it and correct the page.</p>
+            <a href={`mailto:${EMAIL}?subject=Correction`}>Send a correction</a>
+          </div>
+          <div>
+            <h3>Buying or selling a home</h3>
+            <p>This site is published by {siteConfig.brokerageName}. {siteConfig.leaderName}, its designated broker and owner, has personally sold 2,688 homes across the Valley. For a question about a house, a neighborhood or a commute, go straight to the brokerage.</p>
+            <a href="https://www.incyterealty.com/contact" target="_blank" rel="noopener noreferrer">Contact Incyte Realty</a>
+          </div>
+          <div>
+            <h3>Press, photographs and events</h3>
+            <p>Write to us about using something from the site, about a photograph that is yours, or about an event that belongs on the calendar. We do not charge for listings, and nobody can pay to be recommended.</p>
+            <a href={`mailto:${EMAIL}?subject=Press%20or%20event`}>Write about press or an event</a>
           </div>
         </div>
-      </div>
+      </Band>
 
-      {/* ─── Before you write ─── */}
-      <div style={{ background: '#fff', padding: '64px 24px' }}>
-        <div style={{ maxWidth: 900, margin: '0 auto' }}>
-          <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 28, fontWeight: 700, color: '#211B24', marginBottom: 16 }}>
-            Answers You Might Find Faster
-          </h2>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: 16, lineHeight: 1.8, color: '#4A4239', marginBottom: 12 }}>
-            Common visitor questions about weather, safety, time zones, and getting around are answered on our{' '}
-            <Link to="/tourist-info" style={{ color: '#C1502E', fontWeight: 600 }}>visitor information page</Link>.
-            For trip planning, start with our <Link to="/itineraries" style={{ color: '#C1502E', fontWeight: 600 }}>three-day itineraries</Link>,{' '}
-            <Link to="/things-to-do" style={{ color: '#C1502E', fontWeight: 600 }}>things to do</Link>, and{' '}
-            <Link to="/trails" style={{ color: '#C1502E', fontWeight: 600 }}>trail guides</Link>.
-            Neighborhood, school, and home price questions are covered in our{' '}
-            <Link to="/explore" style={{ color: '#C1502E', fontWeight: 600 }}>community guides</Link>.
-          </p>
+      <Band title="It may be answered already">
+        <div className="city-prose">
+          <p>Weather, driving, park fees and getting around are on the <Link to="/tourist-info">visitor information</Link> page. Current closures are marked in the <Link to="/trails">list of trails</Link>, and what is on this week is in the <Link to="/events">events calendar</Link>.</p>
+          <p>For a trip with the days already worked out, see the <Link to="/itineraries">itineraries</Link>. For home prices, schools and neighborhoods, start with the <Link to="/explore">communities</Link> page.</p>
         </div>
-      </div>
+      </Band>
     </>
   );
 }

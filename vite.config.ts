@@ -6,6 +6,8 @@ import { inspectAttr } from 'kimi-plugin-inspect-react'
 // https://vite.dev/config/
 export default defineConfig({
   base: '/',
+  // Lets the prerendered page and the browser agree on "today" at first render.
+  define: { __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)) },
   // inspectAttr injects code-path attributes for the dev inspector. It must
   // never run for production builds OR the prerender pass (which loads the app
   // through a dev-mode Vite server): if the client bundle and the prerendered

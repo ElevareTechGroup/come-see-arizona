@@ -26,17 +26,17 @@ const CORE_PAGES = [
 ];
 
 const ARTICLES = [
-  { slug: 'celebrate-arizonas-rich-heritage', title: "Celebrate Arizona's Rich Heritage" },
-  { slug: 'ancient-civilizations-southwest', title: 'Ancient Civilizations of the Southwest' },
-  { slug: 'scottsdale-art-district-guide', title: "Scottsdale's Art District Guide" },
-  { slug: 'route-66-through-arizona', title: 'Route 66 Through Arizona' },
-  { slug: 'phoenix-best-rooftop-bars', title: "Phoenix's Best Rooftop Bars" },
-  { slug: 'arizona-best-hiking-trails', title: "Arizona's Best Hiking Trails" },
-  { slug: 'best-desert-resorts-spas', title: 'Best Desert Resorts & Spas' },
-  { slug: 'sedona-red-rocks', title: 'Sedona Red Rocks Guide' },
-  { slug: 'flagstaff-mountain-town', title: 'Flagstaff Mountain Town Guide' },
-  { slug: 'bisbee-artistic-colony', title: 'Bisbee: An Artistic Colony' },
-  { slug: 'prescott-old-west', title: 'Prescott Old West Charm' },
+  { slug: 'celebrate-arizonas-rich-heritage', title: "Native Arizona, and How to Visit With Respect" },
+  { slug: 'ancient-civilizations-southwest', title: "Ruins and Cliff Dwellings of Ancient Arizona" },
+  { slug: 'scottsdale-art-district-guide', title: "An Evening in Scottsdale’s Gallery District" },
+  { slug: 'route-66-through-arizona', title: "Route 66 Across Arizona, From Holbrook to Oatman" },
+  { slug: 'phoenix-best-rooftop-bars', title: "Rooftop Bars Around Phoenix" },
+  { slug: 'arizona-best-hiking-trails', title: "A Sensible Guide to Hiking in Arizona" },
+  { slug: 'best-desert-resorts-spas', title: "Desert Resorts and Spas Worth Choosing" },
+  { slug: 'sedona-red-rocks', title: "Sedona Without the Traffic" },
+  { slug: 'flagstaff-mountain-town', title: "Flagstaff, a Railroad Town Under Dark Skies" },
+  { slug: 'bisbee-artistic-colony', title: "Bisbee, the Copper Town That Artists Kept" },
+  { slug: 'prescott-old-west', title: "Prescott and the Saloon That Saved Its Bar" },
 ];
 
 function formatEventDate(dateStr: string): string {
@@ -121,7 +121,7 @@ export default function CommandPalette({
             <Command.Item key={ev.id} value={`event ${ev.title} ${ev.venueCity}`} onSelect={() => go('/events')} className="csa-cmdk-item">
               <CalendarDays size={16} aria-hidden="true" />
               <span>{ev.title}</span>
-              <span className="csa-cmdk-meta">{formatEventDate(ev.startDate)} · {ev.venueCity}</span>
+              <span className="csa-cmdk-meta">{formatEventDate(ev.startDate)}, {ev.venueCity}</span>
             </Command.Item>
           ))}
         </Command.Group>
@@ -131,7 +131,7 @@ export default function CommandPalette({
             <Command.Item key={trail.slug} value={`trail ${trail.name} ${trail.region}`} onSelect={() => go(`/trails/${trail.slug}`)} className="csa-cmdk-item">
               <Mountain size={16} aria-hidden="true" />
               <span>{trail.name}</span>
-              <span className="csa-cmdk-meta">{trail.region} · {trail.difficulty}</span>
+              <span className="csa-cmdk-meta">{trail.region}, {trail.difficulty}</span>
             </Command.Item>
           ))}
         </Command.Group>

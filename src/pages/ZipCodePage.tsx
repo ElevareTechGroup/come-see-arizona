@@ -1,332 +1,122 @@
 import { useParams, Link } from 'react-router-dom';
 import SEOHead from '../components/seo/SEOHead';
-import {
-  getZipCode,
-  getCity,
-  getCounty,
-  getNeighborhoodsByZip,
-  getDistrictsByZip,
-  formatPrice,
-  formatNumber,
-} from '../data/lookups';
-import { getHeroImage } from './exploreImages';
-import { generateZipCodeGuide, generateZipCodeMarketAnalysis, generateZipCodeFaqs, getAboutFooter } from './contentGenerator';
-import AnswerBlock from '../components/AnswerBlock';
-import { getMarketAttribution } from '../data/dynamicLoader';
-import SeeHomesCta from '../components/SeeHomesCta';
+import { getZipCode, getCity, getCounty, getNeighborhoodsByZip, getDistrictsByZip, getZipCodesByCity, formatPrice, formatNumber } from '../data/lookups';
+import { getMarketAttribution, getCityMarket } from '../data/dynamicLoader';
 import { homesForZip } from '../data/homesSearch';
+import SeeHomesCta from '../components/SeeHomesCta';
+import ClosingBand from '../components/ClosingBand';
+import { PlaceHero, PlaceOpen, Band, NeighborhoodList, Districts, PlaceNotFound } from '../components/PlaceParts';
+import { getCityImage } from './exploreImages';
+import { marketSentences, residentsAndHomes, whereFrom } from './contentGenerator';
+import type { ZipCode } from '../data/types';
+
+function leadFor(zip: ZipCode, cityName: string, countyName: string): string {
+  if (zip.population === null || zip.homes === null || zip.squareMiles === null || zip.lat === null || zip.lng === null) {
+    return `ZIP code ${zip.zip} is a ${cityName} mailing address in ${countyName}. The Census Bureau publishes no population for it, which usually means the number belongs to post office boxes or to a single large institution.`;
+  }
+  return `ZIP code ${zip.zip} has a ${cityName} mailing address and is in ${countyName}, ${whereFrom(zip.lat, zip.lng)} in a straight line. It covers ${formatNumber(zip.squareMiles)} square miles, and the 2020 Census counted ${residentsAndHomes(zip.population, zip.homes)} there.`;
+}
 
 export default function ZipCodePage() {
   const { zipCode } = useParams<{ zipCode: string }>();
+  const zip = zipCode ? getZipCode(zipCode) : undefined;
+  const city = zip ? getCity(zip.citySlug) : undefined;
+  const county = zip ? getCounty(zip.countySlug) : undefined;
+  if (!zip || !city || !county) return <PlaceNotFound what="ZIP code" />;
 
-  const zipData = zipCode ? getZipCode(zipCode) : undefined;
-  const city = zipData ? getCity(zipData.citySlug) : undefined;
-  const county = zipData ? getCounty(zipData.countySlug) : undefined;
-  const neighborhoods = zipCode ? getNeighborhoodsByZip(zipCode) : [];
-  const districts = zipCode ? getDistrictsByZip(zipCode) : [];
+  const neighborhoods = getNeighborhoodsByZip(zip.zip);
+  const cityZips = getZipCodesByCity(city.slug).filter((z) => z.population !== null).sort((a, b) => (b.population ?? 0) - (a.population ?? 0));
+  // a big city has too many to list, so show the closest ones
+  const nearest = (z: ZipCode) => Math.hypot((z.lat ?? 0) - (zip.lat ?? 0), ((z.lng ?? 0) - (zip.lng ?? 0)) * 0.84);
+  const crowded = cityZips.length > 10 && zip.lat !== null;
+  const compared = crowded ? [...cityZips].sort((a, b) => nearest(a) - nearest(b)).slice(0, 9).sort((a, b) => (b.population ?? 0) - (a.population ?? 0)) : cityZips;
+  const market = getCityMarket(city.slug);
+  const lead = leadFor(zip, city.name, county.name);
 
-  if (!zipData || !city || !county) {
-    return (
-      <div className="explore-hero" style={{ minHeight: '100vh' }}>
-        <div className="explore-hero-overlay" />
-        <div className="explore-hero-content">
-          <h1>Zip Code Not Found</h1>
-          <p className="hero-subtitle">
-            Sorry, we couldn't find information for zip code {zipCode}. It may not be an Arizona zip code in our database.
-          </p>
-          <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', marginTop: '24px', flexWrap: 'wrap' }}>
-            <Link to="/" className="explore-pill active">Back to Home</Link>
-            <Link to="/explore" className="explore-pill">Explore Arizona</Link>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  const guideParagraphs = generateZipCodeGuide(zipData, city, county, neighborhoods, districts);
-  const marketParagraphs = generateZipCodeMarketAnalysis(zipData, city);
-  const expandedFaqs = generateZipCodeFaqs(zipData, city, neighborhoods, districts);
-  const aboutFooter = getAboutFooter(zipData.zip);
-
-  const seoDescription = `The ${zipData.zip} zip code in ${city.name}, AZ has a median home price of ${formatPrice(zipData.medianHomePrice)} and a population of ${formatNumber(zipData.population)}. Explore neighborhoods, schools, and more.`.slice(0, 155);
-
-  const postalAddressSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'PostalAddress',
-    postalCode: zipData.zip,
-    addressLocality: city.name,
-    addressRegion: 'AZ',
-    addressCountry: 'US',
-  };
-
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: expandedFaqs.map(faq => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    })),
-  };
-
-  const breadcrumbs = [
+  const crumbs = [
     { name: 'Home', url: '/' },
     { name: 'Explore', url: '/explore' },
     { name: county.name, url: `/explore/county/${county.slug}` },
     { name: city.name, url: `/explore/city/${city.slug}` },
-    { name: zipData.zip, url: `/explore/zip/${zipData.zip}` },
+    { name: zip.zip, url: `/explore/zip/${zip.zip}` },
   ];
 
-  const nearbyZips = city.zipCodes.filter(z => z !== zipData.zip && getZipCode(z));
-
-  const ratingClass = (rating: string) => {
-    const letter = rating.charAt(0).toUpperCase();
-    switch (letter) {
-      case 'A': return 'rating-a';
-      case 'B': return 'rating-b';
-      case 'C': return 'rating-c';
-      case 'D': return 'rating-d';
-      default: return 'rating-c';
-    }
-  };
-
   return (
-    <>
+    <div>
       <SEOHead
-        title={`${zipData.zip} Zip Code Guide - ${city.name}, AZ | Come See Arizona`}
-        description={seoDescription}
-        canonical={`/explore/zip/${zipData.zip}`}
-        schema={[postalAddressSchema, faqSchema]}
-        breadcrumbs={breadcrumbs}
+        title={`${zip.zip} ZIP Code in ${city.name}, Arizona: Neighborhoods and Schools | Come See Arizona`}
+        description={`Where ${zip.zip} is, how many people live there, the neighborhoods and school districts in it, and how it compares with the rest of ${city.name}, Arizona.`}
+        canonical={`/explore/zip/${zip.zip}`}
+        schema={{
+          '@context': 'https://schema.org',
+          '@type': 'Place',
+          name: `ZIP code ${zip.zip}`,
+          description: lead,
+          address: { '@type': 'PostalAddress', postalCode: zip.zip, addressLocality: city.name, addressRegion: 'AZ', addressCountry: 'US' },
+          ...(zip.lat !== null && { geo: { '@type': 'GeoCoordinates', latitude: zip.lat, longitude: zip.lng } }),
+        }}
+        breadcrumbs={crumbs}
       />
 
-      {/* A) Hero */}
-      <section className="explore-hero">
-        <div className="explore-hero-bg">
-          <img src={getHeroImage(county.slug)} alt={`${city.name}, Arizona landscape`} />
-        </div>
-        <div className="explore-hero-overlay" />
-        <div className="explore-hero-content">
-          <nav className="breadcrumb-hero" aria-label="Breadcrumb">
-            {breadcrumbs.map((crumb, i) => (
-              <span key={crumb.url}>
-                {i > 0 && ' > '}
-                {i < breadcrumbs.length - 1 ? (
-                  <Link to={crumb.url}>{crumb.name}</Link>
-                ) : (
-                  <span>{crumb.name}</span>
-                )}
-              </span>
-            ))}
-          </nav>
-          <h1>Living in {zipData.zip} - {city.name}, Arizona</h1>
-          <p className="hero-subtitle">
-            Your complete guide to the {zipData.zip} zip code area: homes, neighborhoods, schools, and community insights.
+      <PlaceHero image={getCityImage(city.slug)} alt={`${city.name}, Arizona`} crumbs={crumbs} title={`ZIP code ${zip.zip}`} tagline={`${city.name}, ${county.name}`} />
+
+      <PlaceOpen
+        lead={lead}
+        facts={[
+          ...(zip.population !== null ? [['Residents, 2020 Census', formatNumber(zip.population)] as [string, string]] : []),
+          ...(zip.homes !== null ? [['Homes, 2020 Census', formatNumber(zip.homes)] as [string, string]] : []),
+          [`Median home price in all of ${city.name}`, formatPrice(city.medianHomePrice)],
+        ]}
+      >
+        <div className="place-story">
+          <p>
+            ZIP codes were drawn to get the mail delivered, and they pay little attention to city limits. Part of {zip.zip} may be in a neighboring town or on county land, which affects taxes, utilities and who answers a call to the police. The county assessor’s site will tell you which it is for any address.
           </p>
         </div>
-      </section>
+      </PlaceOpen>
 
-      {/* Answer Block */}
-      <AnswerBlock answer={`ZIP code ${zipData.zip} is located in ${city.name}, ${county.name}, Arizona. The median home price in this area is approximately ${formatPrice(zipData.medianHomePrice)} with a median household age of ${zipData.medianAge}. ${zipData.description.split('.')[0]}.`} />
-
-      {/* B) Stats */}
-      <div className="explore-stats-row">
-        <div className="explore-stat-card">
-          <div className="stat-number">{formatNumber(zipData.population)}</div>
-          <div className="stat-label">Population</div>
-        </div>
-        <div className="explore-stat-card">
-          <div className="stat-number">{formatPrice(zipData.medianHomePrice)}</div>
-          <div className="stat-label">Median Home Price</div>
-        </div>
-        <div className="explore-stat-card">
-          <div className="stat-number">${formatNumber(zipData.medianRent)}/mo</div>
-          <div className="stat-label">Median Rent</div>
-        </div>
-        <div className="explore-stat-card">
-          <div className="stat-number">{zipData.medianAge}</div>
-          <div className="stat-label">Median Age</div>
-        </div>
-      </div>
-      <div style={{ textAlign: 'center', padding: '8px 24px', fontFamily: 'var(--font-body)', fontSize: 13, color: '#8D847A' }}>
-        {getMarketAttribution()}
-      </div>
-
-      {/* C) Guide */}
-      <section className="explore-section">
-        <div className="explore-container-narrow">
-          <h2 className="explore-section-title">The Complete Guide to {zipData.zip} - {city.name}, AZ</h2>
-          {guideParagraphs.map((p, i) => (
-            <p key={i} className="explore-description">{p}</p>
-          ))}
-        </div>
-      </section>
-
-      {/* C2) Real Estate Market */}
-      <section className="explore-section">
-        <div className="explore-container-narrow">
-          <h2 className="explore-section-title">Real Estate Market in {zipData.zip}</h2>
-          {marketParagraphs.map((p, i) => (
-            <p key={i} className="explore-description">{p}</p>
-          ))}
-          <SeeHomesCta
-            href={homesForZip(zipData.zip)}
-            areaLabel={`ZIP ${zipData.zip} (${city.name})`}
-          />
-        </div>
-      </section>
-
-      {/* D) Neighborhoods */}
       {neighborhoods.length > 0 && (
-        <section className="explore-section alt-bg">
-          <div className="explore-container-narrow">
-            <h2 className="explore-section-title">Neighborhoods in {zipData.zip}</h2>
-          </div>
-          <div className="explore-container">
-            <div className="explore-card-grid">
-              {neighborhoods.map(neighborhood => (
-                <Link
-                  key={neighborhood.slug}
-                  to={`/explore/neighborhood/${neighborhood.slug}`}
-                  className="explore-info-card"
-                >
-                  <h3>{neighborhood.name}</h3>
-                  <p style={{ fontSize: '14px', color: '#6B6259', lineHeight: '1.6', marginBottom: '12px' }}>
-                    {neighborhood.description.length > 120
-                      ? neighborhood.description.slice(0, 120) + '...'
-                      : neighborhood.description}
-                  </p>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '14px' }}>
-                    <span style={{ color: 'var(--color-primary)', fontWeight: 600 }}>
-                      {formatPrice(neighborhood.medianHomePrice)}
-                    </span>
-                    <span className="explore-pill" style={{ fontSize: '12px', padding: '4px 12px' }}>
-                      {neighborhood.vibe}
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Band title={`Neighborhoods in ${zip.zip}`} tint>
+          <NeighborhoodList items={neighborhoods} />
+        </Band>
       )}
 
-      {/* E) School Districts */}
-      {districts.length > 0 && (
-        <section className="explore-section">
-          <div className="explore-container-narrow">
-            <h2 className="explore-section-title">School Districts Serving {zipData.zip}</h2>
-          </div>
-          <div className="explore-container">
-            <div className="explore-card-grid">
-              {districts.map(district => (
-                <Link
-                  key={district.slug}
-                  to={`/explore/school-district/${district.slug}`}
-                  className="explore-info-card"
-                  style={{ display: 'flex', alignItems: 'center', gap: '16px' }}
-                >
-                  <div className={`rating-badge ${ratingClass(district.rating)}`}>
-                    {district.rating}
-                  </div>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <h3 style={{ marginBottom: '4px' }}>{district.name}</h3>
-                    <p style={{ fontSize: '13px', color: 'var(--color-text-secondary)' }}>
-                      {formatNumber(district.studentCount)} students &middot; {district.totalSchools} schools
-                    </p>
-                  </div>
-                </Link>
+      {cityZips.length > 1 && (
+        <Band title={crowded ? `${zip.zip} and the ZIP codes closest to it` : zip.population === null ? `ZIP codes in ${city.name}` : `${zip.zip} beside the rest of ${city.name}`}>
+          <table className="trail-table place-table">
+            <caption>ZIP codes with a {city.name} address, 2020 Census</caption>
+            <thead>
+              <tr><th scope="col">ZIP code</th><th scope="col">Residents</th><th scope="col">Homes</th><th scope="col">Square miles</th></tr>
+            </thead>
+            <tbody>
+              {compared.map((z) => (
+                <tr key={z.zip} className={z.zip === zip.zip ? 'place-table-here' : undefined}>
+                  <th scope="row">{z.zip === zip.zip ? z.zip : <Link to={`/explore/zip/${z.zip}`}>{z.zip}</Link>}</th>
+                  <td data-label="Residents">{formatNumber(z.population ?? 0)}</td>
+                  <td data-label="Homes">{formatNumber(z.homes ?? 0)}</td>
+                  <td data-label="Square miles">{formatNumber(z.squareMiles ?? 0)}</td>
+                </tr>
               ))}
-            </div>
-          </div>
-        </section>
+            </tbody>
+          </table>
+          <p className="story-sources">Counts and land area are from the Census Bureau, for its 2020 map of ZIP code areas.{crowded && <> <Link to="/explore#zips">All {city.name} ZIP codes</Link></>}</p>
+        </Band>
       )}
 
-      {/* F) Highlights */}
-      {zipData.highlights.length > 0 && (
-        <section className="explore-section alt-bg">
-          <div className="explore-container-narrow">
-            <h2 className="explore-section-title">What Makes {zipData.zip} a Great Place to Live</h2>
-            <ul className="explore-highlights">
-              {zipData.highlights.map((highlight, i) => (
-                <li key={i}>
-                  <span className="highlight-icon">&#10003;</span>
-                  <span>{highlight}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
+      <Band title="Homes for sale" tint>
+        <div className="city-prose">
+          <p>{market && marketSentences('all of ' + city.name, market)} We do not publish a median for {zip.zip} alone, because we have no figure for it that we can source.</p>
+          <p>The <Link to={`/housing-market/${city.slug}`}>{city.name} housing report</Link> compares the city with its neighbors, and the <Link to={`/explore/city/${city.slug}`}>{city.name} guide</Link> covers what there is to do, how the city is laid out and what to look into before you buy.</p>
+        </div>
+        <SeeHomesCta href={homesForZip(zip.zip)} areaLabel={`ZIP code ${zip.zip}`} />
+        <p className="story-sources">{getMarketAttribution()}</p>
+      </Band>
 
-      {/* G) Explore Links */}
-      <section className="explore-section">
-        <div className="explore-container-narrow">
-          <h2 className="explore-section-title">Explore {city.name}</h2>
-        </div>
-        <div className="explore-container">
-          <div className="explore-card-grid">
-            <Link to={`/explore/city/${city.slug}`} className="explore-info-card">
-              <h3>{city.name} City Guide</h3>
-              <p style={{ fontSize: '13px', color: 'var(--color-text-secondary)', marginTop: '4px' }}>
-                Explore everything {city.name} has to offer
-              </p>
-            </Link>
-            <Link to={`/explore/county/${county.slug}`} className="explore-info-card">
-              <h3>{county.name} Overview</h3>
-              <p style={{ fontSize: '13px', color: 'var(--color-text-secondary)', marginTop: '4px' }}>
-                Discover the greater {county.name} area
-              </p>
-            </Link>
-            {nearbyZips.map(z => (
-              <Link key={z} to={`/explore/zip/${z}`} className="explore-info-card">
-                <h3>Zip Code {z}</h3>
-                <p style={{ fontSize: '13px', color: 'var(--color-text-secondary)', marginTop: '4px' }}>
-                  Nearby zip code in {city.name}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Band title="School districts">
+        <Districts districts={getDistrictsByZip(zip.zip)} others={zip.otherDistricts} place={zip.zip} />
+      </Band>
 
-      {/* H) FAQ */}
-      <section className="explore-section alt-bg">
-        <div className="explore-container-narrow">
-          <div className="explore-faq-section">
-            <h2 className="explore-faq-title">Frequently Asked Questions</h2>
-            {expandedFaqs.map((faq, i) => (
-              <details key={i} className="explore-faq">
-                <summary>
-                  {faq.question}
-                  <span className="faq-icon">+</span>
-                </summary>
-                <div className="faq-answer">{faq.answer}</div>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* I) About Footer */}
-      <section className="explore-section" style={{ background: '#FAF5F0' }}>
-        <div className="explore-container-narrow">
-          <div className="explore-faq-section">
-            <h2 className="explore-faq-title">About This Guide</h2>
-            <p className="explore-description">{aboutFooter.bio}</p>
-            <p className="explore-description">{aboutFooter.cta}</p>
-            <div style={{ maxWidth: 800, margin: '24px auto 0', textAlign: 'center' }}>
-              <a href="https://www.incyterealty.com" target="_blank" rel="noopener noreferrer"
-                 style={{ display: 'inline-block', background: 'var(--color-primary)', color: 'white', fontFamily: 'var(--font-body)', fontWeight: 600, fontSize: 15, padding: '14px 36px', borderRadius: 28 }}>
-                Contact Incyte Realty
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
+      <ClosingBand title={`Thinking about ${zip.zip}?`} ask={`Ask us what has sold in ${zip.zip} recently, and what the numbers on this page leave out.`} />
+    </div>
   );
 }

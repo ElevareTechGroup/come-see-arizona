@@ -1,21 +1,21 @@
+import Photo from '../components/Photo';
 import { useParams, Link } from 'react-router-dom';
 import SEOHead from '../components/seo/SEOHead';
 import { getCity, getCounty, getNeighborhoodsByCity, getZipCodesByCity, getDistrictsByCity, getNearbyCities, formatPrice, formatNumber } from '../data/lookups';
 import { getCityImage, getHeroImage } from './exploreImages';
-import { generateCityGuide, generateCityMarketAnalysis, generateCityFaqs, getAboutFooter } from './contentGenerator';
+import { generateCityMarketAnalysis, generateCityFaqs } from './contentGenerator';
 import AnswerBlock from '../components/AnswerBlock';
 import { getMarketAttribution, getCityMarket, getCountyMarket } from '../data/dynamicLoader';
-import { ComparisonChart, MedianBarsChart } from '../components/MarketCharts';
+import { ComparisonChart } from '../components/MarketCharts';
 import SeeHomesCta from '../components/SeeHomesCta';
+import CityStory from '../components/CityStory';
+import { CITY_STORIES } from '../data/cityStories';
+import { CITY_THINGS } from '../data/cityThings';
+import { CITY_GUIDES } from '../data/cityGuides';
+import GuideSection from '../components/GuideSection';
 import { homesForCity } from '../data/homesSearch';
 
-function getRatingClass(rating: string): string {
-  const letter = rating.charAt(0).toUpperCase();
-  if (letter === 'A') return 'rating-a';
-  if (letter === 'B') return 'rating-b';
-  if (letter === 'C') return 'rating-c';
-  return 'rating-d';
-}
+import { DISTRICT_SOURCE } from '../data/officialSources';
 
 export default function CityPage() {
   const { citySlug } = useParams<{ citySlug: string }>();
@@ -27,14 +27,16 @@ export default function CityPage() {
   const districts = citySlug ? getDistrictsByCity(citySlug) : [];
   const nearbyCities = citySlug ? getNearbyCities(citySlug, 6) : [];
 
+  const things = (citySlug && CITY_THINGS[citySlug]) || [];
+
   if (!city || !county) {
     return (
       <div className="explore-hero" style={{ minHeight: '100vh' }}>
         <div className="explore-hero-bg">
-          <img src={getHeroImage('explore')} alt="Arizona landscape" />
+          <Photo src={getHeroImage('explore')} alt="Arizona landscape" credit priority sizes="(max-width: 900px) 200vw, 100vw" />
         </div>
         <div className="explore-hero-overlay" />
-        <div className="explore-hero-content" style={{ textAlign: 'center' }}>
+        <div className="explore-hero-content" style={{ textAlign: 'left' }}>
           <h1>City Not Found</h1>
           <p className="hero-subtitle" style={{ marginBottom: '32px' }}>
             Sorry, we could not find information about this city. It may have been removed or the URL may be incorrect.
@@ -47,7 +49,7 @@ export default function CityPage() {
               color: 'white',
               fontWeight: 600,
               padding: '14px 32px',
-              borderRadius: '8px',
+              borderRadius: 3,
               transition: 'opacity 0.2s',
             }}
           >
@@ -58,19 +60,20 @@ export default function CityPage() {
     );
   }
 
-  const guideParagraphs = generateCityGuide(city, county, neighborhoods, districts);
+  const guide = CITY_GUIDES[city.slug];
+  const { name } = city;
   const marketParagraphs = generateCityMarketAnalysis(city, county);
-  const expandedFaqs = generateCityFaqs(city, county, neighborhoods, districts);
-  const aboutFooter = getAboutFooter(city.name);
+  const story = CITY_STORIES[city.slug];
+  const expandedFaqs = [...(story?.faqs ?? []), ...generateCityFaqs(city, districts)];
 
-  const seoDescription = `${city.name}, AZ has a median home price of ${formatPrice(city.medianHomePrice)} and a population of ${formatNumber(city.population)}. Explore neighborhoods, schools, and things to do.`.slice(0, 155);
+  const seoDescription = guide.lead.length > 155 ? guide.lead.slice(0, 155).replace(/\s+\S*$/, '') + '...' : guide.lead;
 
 
   const placeSchema = {
     '@context': 'https://schema.org',
     '@type': 'Place',
     name: `${city.name}, Arizona`,
-    description: city.description,
+    description: guide.lead,
     geo: {
       '@type': 'GeoCoordinates',
       latitude: city.lat,
@@ -98,7 +101,7 @@ export default function CityPage() {
   return (
     <div>
       <SEOHead
-        title={`${city.name}, Arizona - Neighborhoods, Home Prices, Schools & Guide | Come See Arizona`}
+        title={`${city.name}, Arizona: Neighborhoods, Home Prices and Things to Do | Come See Arizona`}
         description={seoDescription}
         canonical={`/explore/city/${city.slug}`}
         schema={[placeSchema, faqSchema]}
@@ -110,10 +113,9 @@ export default function CityPage() {
         ]}
       />
 
-      {/* A) Hero */}
-      <section className="explore-hero">
+      <section className="explore-hero hero-tall hero-bright">
         <div className="explore-hero-bg">
-          <img src={getCityImage(city.slug)} alt={`${city.name}, Arizona`} className="card-img" />
+          <Photo src={getCityImage(city.slug)} alt={`${city.name}, Arizona`} className="card-img" credit priority sizes="(max-width: 900px) 200vw, 100vw" />
         </div>
         <div className="explore-hero-overlay" />
         <div className="explore-hero-content">
@@ -121,116 +123,95 @@ export default function CityPage() {
             <Link to="/">Home</Link> &rsaquo; <Link to="/explore">Explore</Link> &rsaquo;{' '}
             <Link to={`/explore/county/${county.slug}`}>{county.name}</Link> &rsaquo; {city.name}
           </nav>
-          <h1>Guide to Living in {city.name}, Arizona</h1>
-          <p className="hero-subtitle">
-            Discover neighborhoods, home prices, schools, and things to do in {city.name}.
-          </p>
+          <h1>{name}, Arizona</h1>
+          <p className="hero-subtitle">{guide.tagline}</p>
         </div>
       </section>
 
-      {/* Answer Block */}
-      <AnswerBlock answer={`${city.name}, Arizona has a population of approximately ${formatNumber(city.population)} and sits in ${county.name}. The median home price is ${formatPrice(city.medianHomePrice)}, with ${neighborhoods.length} distinct neighborhoods and ${zipCodes.length} zip codes. ${city.description.split('.')[0]}.`} />
-
-      {/* B) Stats */}
-      <div className="explore-stats-row">
-        <div className="explore-stat-card">
-          <div className="stat-number" style={{ color: 'var(--color-text)' }}>{formatNumber(city.population)}</div>
-          <div className="stat-label">Population</div>
+      <div className="explore-container guide-open">
+        <div>
+          <AnswerBlock answer={guide.lead} />
+          <nav className="page-menu" aria-label="On this page">
+            {things.length > 0 && <a href="#things-to-do">Things to do</a>}
+            {story && <a href="#areas">Areas</a>}
+            {story && <a href="#before-you-buy">Before you buy</a>}
+            <a href="#about">History</a>
+            <a href="#market">Home prices</a>
+            {neighborhoods.length > 0 && <a href="#neighborhoods">Neighborhoods</a>}
+            <a href="#schools">Schools and ZIP codes</a>
+          </nav>
         </div>
-        <div className="explore-stat-card">
-          <div className="stat-number">{formatPrice(city.medianHomePrice)}</div>
-          <div className="stat-label">Median Home Price</div>
-        </div>
-        <div className="explore-stat-card">
-          <div className="stat-number" style={{ color: 'var(--color-text)' }}>{formatPrice(city.medianHouseholdIncome)}</div>
-          <div className="stat-label">Median Income</div>
-        </div>
-        <div className="explore-stat-card">
-          <div className="stat-number" style={{ color: 'var(--color-text)' }}>{neighborhoods.length}</div>
-          <div className="stat-label">Neighborhoods</div>
-        </div>
+        <dl className="city-facts">
+          <div>
+            <dt>Reported median home price</dt>
+            <dd>{formatPrice(city.medianHomePrice)}</dd>
+          </div>
+          <div>
+            <dt>Residents, 2020 Census</dt>
+            <dd>{formatNumber(city.population)}</dd>
+          </div>
+          <div>
+            <dt>Median age, 2020 Census</dt>
+            <dd>{city.medianAge}</dd>
+          </div>
+        </dl>
       </div>
-      <div style={{ textAlign: 'center', padding: '8px 24px', fontFamily: 'var(--font-body)', fontSize: 13, color: '#8D847A' }}>
-        {getMarketAttribution()}
-      </div>
 
-      {/* C) Definitive Guide */}
-      <section className="explore-section">
-        <div className="explore-container-narrow">
-          <h2 className="explore-section-title">The Definitive Guide to {city.name}, Arizona</h2>
-          {guideParagraphs.map((p, i) => (
-            <p key={i} className="explore-description">{p}</p>
-          ))}
+      {things.length > 0 && (
+        <>
+          <GuideSection
+            id="things-to-do"
+            heading={`What to do in and around ${name}`}
+            items={things}
+            story={{ features: { [guide.feature.name]: guide.feature }, cards: guide.cards }}
+            flip={false}
+          />
+          <div className="explore-container">
+            <p className="story-sources">Checked in December 2026. Hours, seasons and dates change, so confirm before you drive. Directions open in Google Maps.</p>
+          </div>
+        </>
+      )}
+
+      {story && <CityStory story={story} />}
+
+      <section className="city-band" id="about">
+        <div className="explore-container">
+          <h2>How {name} came to be</h2>
+          <div className="city-prose">
+            {guide.about.map((text) => <p key={text}>{text}</p>)}
+          </div>
         </div>
       </section>
 
-      {/* C2) Real Estate Market */}
-      <section className="explore-section alt-bg">
-        <div className="explore-container-narrow">
-          <h2 className="explore-section-title">Real Estate Market in {city.name}</h2>
-          {marketParagraphs.map((p, i) => (
-            <p key={i} className="explore-description">{p}</p>
-          ))}
-          <div className="market-charts-grid">
+      <section className="city-band city-band-tint" id="market">
+        <div className="explore-container">
+          <h2>Home prices in {name}</h2>
+          <div className="city-market">
+            <div>
+              {marketParagraphs.map((text) => <p key={text}>{text}</p>)}
+              <p><Link to={`/housing-market/${city.slug}`}>See the full {city.name} housing report</Link></p>
+            </div>
             <ComparisonChart
               title={`${city.name} vs. ${county.name}`}
-              note="Median home price. Verified figures where available; see the update date below."
+              note="Reported median home prices."
               entity={{ name: city.name, value: getCityMarket(city.slug)?.medianHomePrice ?? city.medianHomePrice }}
               benchmark={{ name: `${county.name} median`, value: getCountyMarket(county.slug)?.medianHomePrice ?? county.medianHomePrice }}
             />
-            {neighborhoods.length >= 3 && (
-              <MedianBarsChart
-                title={`Median home price by ${city.name} neighborhood`}
-                note="Top neighborhoods, highest to lowest."
-                items={neighborhoods.map(n => ({ name: n.name, value: n.medianHomePrice }))}
-              />
-            )}
           </div>
           <SeeHomesCta href={homesForCity(city.name)} areaLabel={`${city.name}, Arizona`} />
+          <p className="story-sources">{getMarketAttribution()}</p>
         </div>
       </section>
 
-      {/* D) Neighborhoods */}
       {neighborhoods.length > 0 && (
-        <section className="explore-section">
-          <div className="explore-container-narrow">
-            <h2 className="explore-section-title">Neighborhoods in {city.name}</h2>
-          </div>
+        <section className="city-band" id="neighborhoods">
           <div className="explore-container">
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '24px' }}>
-              {neighborhoods.map(neighborhood => (
-                <Link
-                  key={neighborhood.slug}
-                  to={`/explore/neighborhood/${neighborhood.slug}`}
-                  className="explore-info-card"
-                >
-                  <h3>{neighborhood.name}</h3>
-                  <p style={{ color: 'var(--color-primary)', fontWeight: 600, fontSize: '18px', margin: '8px 0' }}>
-                    {formatPrice(neighborhood.medianHomePrice)}
-                  </p>
-                  <p style={{ fontSize: '14px', color: 'var(--color-text-secondary)', fontStyle: 'italic', marginBottom: '12px' }}>
-                    {neighborhood.vibe}
-                  </p>
-                  <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--color-primary)' }}>
-                    Explore neighborhood &rarr;
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* E) Things to Do */}
-      {city.thingsToDo.length > 0 && (
-        <section className="explore-section alt-bg">
-          <div className="explore-container-narrow">
-            <h2 className="explore-section-title">Things to Do in {city.name}</h2>
-            <ul className="explore-highlights" style={{ maxWidth: '100%' }}>
-              {city.thingsToDo.map((item, i) => (
-                <li key={i}>
-                  <span className="highlight-icon">&#10003;</span>
-                  <span>{item}</span>
+            <h2>Neighborhoods in {name}</h2>
+            <ul className={'city-neighborhoods' + (neighborhoods.length < 3 ? ' city-neighborhoods-few' : '')}>
+              {neighborhoods.map((neighborhood) => (
+                <li key={neighborhood.slug}>
+                  <Link to={`/explore/neighborhood/${neighborhood.slug}`}>{neighborhood.name}</Link>
+                  <p>{neighborhood.description || `ZIP ${neighborhood.zipCodes.join(', ')}`}</p>
                 </li>
               ))}
             </ul>
@@ -238,74 +219,49 @@ export default function CityPage() {
         </section>
       )}
 
-      {/* F) Zip Codes */}
-      {zipCodes.length > 0 && (
-        <section className="explore-section">
-          <div className="explore-container-narrow">
-            <h2 className="explore-section-title">Zip Codes in {city.name}</h2>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-              {zipCodes.map(zip => (
-                <Link
-                  key={zip.zip}
-                  to={`/explore/zip/${zip.zip}`}
-                  className="explore-pill"
-                >
-                  {zip.zip} &middot; {formatPrice(zip.medianHomePrice)}
-                </Link>
-              ))}
+      <section className="city-band city-band-tint" id="schools">
+        <div className="explore-container">
+          <h2>Schools and ZIP codes</h2>
+          <div className="city-reference">
+            <div>
+              <h3>School districts</h3>
+              <ul className="city-districts">
+                {districts.map((district) => (
+                  <li key={district.slug}>
+                    <Link to={`/explore/school-district/${district.slug}`}>{district.name}</Link>
+                    <span>{formatNumber(district.studentCount)} students, {district.totalSchools} schools</span>
+                  </li>
+                ))}
+              </ul>
+              {city.otherDistricts.length > 0 && (
+                <p>{districts.length > 0 ? 'Smaller parts of the area are served by ' : 'The area is served by '}{city.otherDistricts.join(', ')}.</p>
+              )}
+              <p className="story-sources">{DISTRICT_SOURCE} Confirm the school for an address with the district.</p>
             </div>
+            {zipCodes.length > 0 && (
+              <div>
+                <h3>ZIP codes</h3>
+                <div className="city-zips">
+                  {zipCodes.map((zip) => <Link key={zip.zip} to={`/explore/zip/${zip.zip}`} className="explore-pill">{zip.zip}</Link>)}
+                </div>
+              </div>
+            )}
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
-      {/* G) School Districts */}
-      {districts.length > 0 && (
-        <section className="explore-section alt-bg">
-          <div className="explore-container-narrow">
-            <h2 className="explore-section-title">School Districts Serving {city.name}</h2>
-            <div className="explore-grid-2">
-              {districts.map(district => (
-                <Link
-                  key={district.slug}
-                  to={`/explore/school-district/${district.slug}`}
-                  className="explore-info-card"
-                  style={{ display: 'flex', alignItems: 'center', gap: '16px' }}
-                >
-                  <span className={`rating-badge ${getRatingClass(district.rating)}`}>
-                    {district.rating}
-                  </span>
-                  <div style={{ flex: 1 }}>
-                    <h3>{district.name}</h3>
-                    <p style={{ fontSize: '14px', color: 'var(--color-text-secondary)', marginTop: '4px' }}>
-                      {formatNumber(district.studentCount)} students &middot; {district.totalSchools} schools
-                    </p>
-                  </div>
-                  <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--color-primary)', flexShrink: 0 }}>
-                    View &rarr;
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* H) Nearby Cities */}
       {nearbyCities.length > 0 && (
-        <section className="explore-section">
-          <div className="explore-container-narrow">
-            <h2 className="explore-section-title">Nearby Cities</h2>
-          </div>
+        <section className="city-band">
           <div className="explore-container">
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '24px' }}>
+            <h2>Nearby</h2>
+            <div className="city-nearby">
               {nearbyCities.map(nearby => (
                 <Link
                   key={nearby.slug}
                   to={`/explore/city/${nearby.slug}`}
                   className="explore-image-card city-card"
-                  style={{ maxWidth: '380px', width: '100%', justifySelf: 'center' }}
                 >
-                  <img src={getCityImage(nearby.slug)} alt={nearby.name} className="card-img" style={{ aspectRatio: '16/10' }} />
+                  <Photo src={getCityImage(nearby.slug)} alt={nearby.name} className="card-img" />
                   <div className="card-gradient" />
                   <div className="card-body">
                     <h3>{nearby.name}</h3>
@@ -313,7 +269,6 @@ export default function CityPage() {
                       <span>Pop. {formatNumber(nearby.population)}</span>
                       <span>{formatPrice(nearby.medianHomePrice)}</span>
                     </div>
-                    <span className="card-link">Explore &rarr;</span>
                   </div>
                 </Link>
               ))}
@@ -322,13 +277,12 @@ export default function CityPage() {
         </section>
       )}
 
-      {/* I) FAQ */}
-      <section className="explore-section alt-bg">
-        <div className="explore-container-narrow">
-          <div className="explore-faq-section">
-            <h2 className="explore-faq-title">Frequently Asked Questions</h2>
-            {expandedFaqs.map((faq, i) => (
-              <details key={i} className="explore-faq">
+      <section className="city-band city-band-tint" id="questions">
+        <div className="explore-container">
+          <div className="city-questions">
+            <h2>Questions about {name}</h2>
+            {expandedFaqs.map((faq) => (
+              <details key={faq.question} className="explore-faq">
                 <summary>
                   {faq.question}
                   <span className="faq-icon">+</span>
@@ -340,32 +294,15 @@ export default function CityPage() {
         </div>
       </section>
 
-      {/* J) About Footer */}
-      <section className="explore-section" style={{ background: '#FAF5F0' }}>
-        <div className="explore-container-narrow">
-          <h2 className="explore-section-title">About This Guide</h2>
-          <p className="explore-description">{aboutFooter.bio}</p>
-          <p className="explore-description" style={{ marginTop: 16 }}>{aboutFooter.cta}</p>
-          <div style={{ textAlign: 'center', marginTop: 32 }}>
-            <Link
-              to="/contact"
-              style={{
-                display: 'inline-block',
-                background: 'var(--color-primary)',
-                color: 'white',
-                fontFamily: 'var(--font-body)',
-                fontWeight: 600,
-                fontSize: 15,
-                padding: '14px 36px',
-                borderRadius: 28,
-                transition: 'background 0.2s',
-              }}
-            >
-              Contact Incyte Realty
-            </Link>
-          </div>
+      <div className="story-closing closing-split">
+        <div className="explore-container">
+          <h2>{story?.closing.title ?? `Thinking about ${name}?`}</h2>
+          <p>
+            {story && story.closing.text + ' '}This guide is published by Incyte Realty, led by Designated Broker and Owner Frank Vazquez, who has personally sold 2,688 homes across the Valley.{!story && ` Ask us what has sold in ${name} recently, and what the numbers on this page leave out.`}
+          </p>
+          <Link to="/contact" className="closing-button">Ask Incyte Realty</Link>
         </div>
-      </section>
+      </div>
     </div>
   );
 }

@@ -7,7 +7,7 @@ const EFFECTIVE_DATE = 'July 11, 2026';
 function LegalSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section style={{ marginBottom: 40 }}>
-      <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 22, fontWeight: 700, color: '#211B24', marginBottom: 12 }}>
+      <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 22, fontWeight: 700, color: '#10263B', marginBottom: 12 }}>
         {title}
       </h2>
       {children}
@@ -17,7 +17,7 @@ function LegalSection({ title, children }: { title: string; children: React.Reac
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ fontFamily: 'var(--font-body)', fontSize: 16, lineHeight: 1.8, color: '#4A4239', marginBottom: 12 }}>
+    <p style={{ fontFamily: 'var(--font-body)', fontSize: 16, lineHeight: 1.8, color: '#2B3F51', marginBottom: 12 }}>
       {children}
     </p>
   );
@@ -50,9 +50,9 @@ export default function PrivacyPolicyPage() {
         ]}
       />
 
-      <div style={{ background: '#211B24', padding: '72px 24px 56px' }}>
-        <div style={{ maxWidth: 800, margin: '0 auto' }}>
-          <div style={{ fontFamily: 'var(--font-body)', fontSize: 14, color: 'rgba(255,255,255,0.7)', marginBottom: 16 }}>
+      <div style={{ background: '#10263B', padding: '72px 24px 56px' }}>
+        <div className="page-read">
+          <div style={{ fontFamily: 'var(--font-body)', fontSize: 16, color: 'rgba(255,255,255,0.7)', marginBottom: 16 }}>
             <Link to="/" style={{ color: 'rgba(255,255,255,0.7)' }}>Home</Link> &nbsp;&gt;&nbsp; Privacy Policy
           </div>
           <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 40, fontWeight: 700, color: '#fff', marginBottom: 12 }}>
@@ -65,7 +65,7 @@ export default function PrivacyPolicyPage() {
       </div>
 
       <div style={{ background: '#fff', padding: '56px 24px 72px' }}>
-        <div style={{ maxWidth: 800, margin: '0 auto' }}>
+        <div className="page-read">
           <P>
             Come See Arizona ("we," "us," or "our") operates comeseearizona.com. This policy explains what
             information we collect when you use the site, how we use it, and the choices you have. We keep data
@@ -100,7 +100,7 @@ export default function PrivacyPolicyPage() {
             <P>
               Newsletter email addresses are used only to send the Come See Arizona newsletter. Every issue includes
               an unsubscribe link, and you can also unsubscribe at any time by emailing{' '}
-              <a href="mailto:info@comeseearizona.com" style={{ color: '#C1502E', fontWeight: 600 }}>info@comeseearizona.com</a>.
+              <a href="mailto:info@comeseearizona.com" style={{ color: '#00666E', fontWeight: 600 }}>info@comeseearizona.com</a>.
               Technical log data is used to keep the site secure, fast, and reliable.
             </P>
           </LegalSection>
@@ -131,7 +131,7 @@ export default function PrivacyPolicyPage() {
             <P>
               You may request a copy of the personal information we hold about you, ask us to correct it, or ask us
               to delete it by emailing{' '}
-              <a href="mailto:info@comeseearizona.com" style={{ color: '#C1502E', fontWeight: 600 }}>info@comeseearizona.com</a>.
+              <a href="mailto:info@comeseearizona.com" style={{ color: '#00666E', fontWeight: 600 }}>info@comeseearizona.com</a>.
               We will respond to verified requests within 30 days. Depending on where you live, you may have
               additional rights under laws such as the California Consumer Privacy Act or the EU General Data
               Protection Regulation; we honor those rights for all visitors regardless of location.
@@ -156,8 +156,8 @@ export default function PrivacyPolicyPage() {
           <LegalSection title="Contact">
             <P>
               Questions about this policy can be sent to{' '}
-              <a href="mailto:info@comeseearizona.com" style={{ color: '#C1502E', fontWeight: 600 }}>info@comeseearizona.com</a>{' '}
-              or through our <Link to="/contact" style={{ color: '#C1502E', fontWeight: 600 }}>contact page</Link>.
+              <a href="mailto:info@comeseearizona.com" style={{ color: '#00666E', fontWeight: 600 }}>info@comeseearizona.com</a>{' '}
+              or through our <Link to="/contact" style={{ color: '#00666E', fontWeight: 600 }}>contact page</Link>.
             </P>
           </LegalSection>
         </div>

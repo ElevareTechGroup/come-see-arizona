@@ -1,14 +1,14 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Sparkles, Sun, Moon, Sunrise, ChevronRight, ChevronLeft,
+  Sun, Moon, Sunrise, ChevronRight, ChevronLeft,
   RefreshCw, Check, Copy, MapPin,
 } from 'lucide-react';
 
 /**
- * AI Trip Architect — generates a personalized day-by-day Arizona itinerary
- * entirely client-side from a curated activity matrix. Every link resolves to
- * a real page on this site.
+ * Trip planner: builds a day-by-day plan from the hand-written activity list
+ * below. It is a lookup, not AI, so never label it as AI. Every link resolves
+ * to a real page on this site.
  */
 
 type InterestKey = 'outdoors' | 'culture' | 'food' | 'family' | 'golf' | 'west' | 'scenic';
@@ -20,14 +20,14 @@ interface Activity {
   href: string;
 }
 
-const INTERESTS: Array<{ key: InterestKey; label: string; emoji: string }> = [
-  { key: 'outdoors', label: 'Hiking & Outdoors', emoji: '🥾' },
-  { key: 'culture', label: 'Arts & Culture', emoji: '🎨' },
-  { key: 'food', label: 'Food & Drink', emoji: '🌮' },
-  { key: 'family', label: 'Family Fun', emoji: '🎡' },
-  { key: 'golf', label: 'Golf & Luxury', emoji: '⛳' },
-  { key: 'west', label: 'Old West History', emoji: '🤠' },
-  { key: 'scenic', label: 'Scenic Wonders', emoji: '🏜️' },
+const INTERESTS: Array<{ key: InterestKey; label: string }> = [
+  { key: 'outdoors', label: 'Hiking & Outdoors' },
+  { key: 'culture', label: 'Arts & Culture' },
+  { key: 'food', label: 'Food & Drink' },
+  { key: 'family', label: 'Family Fun' },
+  { key: 'golf', label: 'Golf & Luxury' },
+  { key: 'west', label: 'Old West History' },
+  { key: 'scenic', label: 'Scenic Wonders' },
 ];
 
 const REGIONS: Array<{ key: RegionKey; label: string; blurb: string }> = [
@@ -62,22 +62,22 @@ const POOL: Record<RegionKey, Partial<Record<InterestKey, Activity[]>>> = {
       { title: 'Hole-in-the-Rock at Papago Park', note: 'An easy sunset scramble with skyline views', href: '/trails/papago-hole-in-rock' },
     ],
     culture: [
-      { title: 'Heard Museum', note: 'One of the nation\'s finest Native American art collections', href: '/articles/celebrate-arizonas-rich-heritage' },
-      { title: 'Scottsdale Arts District gallery walk', note: '100+ galleries; Thursday night ArtWalk is legendary', href: '/articles/scottsdale-art-district-guide' },
-      { title: 'Roosevelt Row murals, downtown Phoenix', note: 'First Friday art walks draw thousands', href: '/explore/neighborhood/roosevelt-row' },
+      { title: 'Heard Museum', note: 'Native art from the Southwest, old and new', href: '/articles/celebrate-arizonas-rich-heritage' },
+      { title: 'Scottsdale Arts District gallery walk', note: 'Galleries stay open late on Thursdays', href: '/articles/scottsdale-art-district-guide' },
+      { title: 'Roosevelt Row murals, downtown Phoenix', note: 'Painted walls and small galleries, best on foot', href: '/explore/neighborhood/roosevelt-row' },
     ],
     food: [
       { title: 'Rooftop cocktails downtown', note: 'Sunset views over the Valley skyline', href: '/articles/phoenix-best-rooftop-bars' },
-      { title: 'Eat & drink your way through the Valley', note: 'James Beard-winning chefs and Sonoran classics', href: '/eat-and-drink' },
-      { title: 'Old Town Scottsdale dining crawl', note: 'From chef-driven tasting menus to margarita patios', href: '/explore/neighborhood/old-town-scottsdale' },
+      { title: 'Eat & drink your way through the Valley', note: 'Mesquite grills, fry bread and Pizzeria Bianco', href: '/eat-and-drink' },
+      { title: 'Old Town Scottsdale dining crawl', note: 'Restaurants close enough to walk between', href: '/explore/neighborhood/old-town-scottsdale' },
     ],
     family: [
       { title: 'Phoenix Zoo & Papago Park', note: '3,000 animals plus easy desert trails next door', href: '/things-to-do/family-fun' },
-      { title: 'OdySea Aquarium & Butterfly Wonderland', note: 'The Southwest\'s largest aquarium, in Scottsdale', href: '/things-to-do/family-fun' },
+      { title: 'OdySea Aquarium & Butterfly Wonderland', note: 'Sharks and butterflies, side by side in Scottsdale', href: '/things-to-do/family-fun' },
     ],
     golf: [
       { title: 'Tee off at TPC Scottsdale', note: 'Play the Stadium Course the pros play at the WM Phoenix Open', href: '/things-to-do/golf' },
-      { title: 'Troon North or We-Ko-Pa', note: 'Pure desert target golf at its finest', href: '/things-to-do/golf' },
+      { title: 'Troon North or We-Ko-Pa', note: 'Boulders, saguaros and narrow fairways', href: '/things-to-do/golf' },
       { title: 'Spa afternoon at a desert resort', note: 'Sanctuary, The Phoenician, or the Boulders', href: '/articles/best-desert-resorts-spas' },
     ],
     west: [
@@ -86,15 +86,15 @@ const POOL: Record<RegionKey, Partial<Record<InterestKey, Activity[]>>> = {
     ],
     scenic: [
       { title: 'Desert Botanical Garden at golden hour', note: '50,000 desert plants against red buttes', href: '/things-to-do/outdoor-adventures' },
-      { title: 'South Mountain sunset lookout', note: 'One of the largest city parks on earth', href: '/trails/south-mountain-mormon' },
+      { title: 'South Mountain sunset lookout', note: 'The whole Valley from Dobbins Lookout', href: '/trails/south-mountain-mormon' },
     ],
   },
   sedona: {
     outdoors: [
       { title: 'Cathedral Rock scramble', note: 'Sedona\'s most photographed summit. Go at first light', href: '/trails/cathedral-rock' },
-      { title: "Devil's Bridge", note: 'The largest natural sandstone arch in the area', href: '/trails/devils-bridge' },
-      { title: 'West Fork of Oak Creek', note: 'A shaded canyon walk with 13 creek crossings', href: '/trails/west-fork-oak-creek' },
-      { title: 'Summit Humphreys Peak', note: 'Arizona\'s rooftop at 12,633 ft, above Flagstaff', href: '/trails/humphreys-peak' },
+      { title: "Devil's Bridge", note: 'A sandstone arch you can walk across', href: '/trails/devils-bridge' },
+      { title: 'Bell Rock and Courthouse Butte', note: 'A mostly level loop around two of the big red buttes', href: '/trails/bell-rock-courthouse' },
+      { title: 'Kachina Trail', note: 'Aspens and big firs on the shoulder of Humphreys Peak', href: '/trails/kachina-trail' },
     ],
     culture: [
       { title: 'Tlaquepaque Arts & Shopping Village', note: 'Sycamore-shaded galleries styled after a Mexican village', href: '/articles/sedona-red-rocks' },
@@ -103,41 +103,41 @@ const POOL: Record<RegionKey, Partial<Record<InterestKey, Activity[]>>> = {
     ],
     food: [
       { title: 'Creekside dining in Oak Creek Canyon', note: 'Patio tables over the water', href: '/eat-and-drink' },
-      { title: 'Flagstaff brewery trail', note: 'A mountain-town craft beer scene at 7,000 ft', href: '/articles/flagstaff-mountain-town' },
+      { title: 'Flagstaff brewery trail', note: 'Start at Mother Road, south of the tracks', href: '/articles/flagstaff-mountain-town' },
     ],
     family: [
-      { title: 'Slide Rock State Park', note: 'A natural sandstone waterslide in Oak Creek', href: '/things-to-do/family-fun' },
+      { title: 'Slide Rock State Park', note: 'Red rock and creek views. Ask about swimming, which floods have closed', href: '/things-to-do/family-fun' },
       { title: 'Lowell Observatory, Flagstaff', note: 'Where Pluto was discovered. Stargaze through historic telescopes', href: '/things-to-do/family-fun' },
-      { title: 'Lava River Cave', note: 'Walk a mile-long lava tube (bring two flashlights!)', href: '/trails/lava-river-cave' },
+      { title: 'Lava River Cave', note: 'A lava tube nearly a mile long. Bring two flashlights', href: '/trails/lava-river-cave' },
     ],
     golf: [
-      { title: 'Sedona golf with red rock backdrops', note: 'Among the most scenic fairways in America', href: '/things-to-do/golf' },
+      { title: 'Sedona golf with red rock backdrops', note: 'Red rock in view for most of the round', href: '/things-to-do/golf' },
     ],
     west: [
       { title: 'Jerome ghost town', note: 'A copper boomtown clinging to Cleopatra Hill', href: '/things-to-do/day-trips' },
     ],
     scenic: [
-      { title: 'Airport Mesa vortex at sunset', note: '360° red rock panorama', href: '/trails/airport-mesa' },
-      { title: 'Grand Canyon South Rim day trip', note: '90 minutes from Flagstaff to the edge of the world', href: '/trails/rim-trail' },
-      { title: 'Oak Creek Canyon scenic drive', note: 'One of America\'s top 5 most scenic roads', href: '/articles/sedona-red-rocks' },
+      { title: 'Airport Mesa vortex at sunset', note: 'The red rocks on every side at sundown', href: '/trails/airport-mesa' },
+      { title: 'Grand Canyon South Rim day trip', note: 'About 90 minutes from Flagstaff', href: '/trails/rim-trail' },
+      { title: 'The Chapel of the Holy Cross', note: 'A small chapel set between two red spires', href: '/articles/sedona-red-rocks' },
     ],
   },
   tucson: {
     outdoors: [
-      { title: 'Seven Falls in Sabino Canyon', note: 'A desert oasis with year-round pools', href: '/trails/seven-falls-sabino' },
-      { title: 'Tumamoc Hill sunrise walk', note: 'Tucson\'s beloved paved summit pilgrimage', href: '/trails/tumamoc-hill' },
-      { title: 'Wasson Peak, Saguaro National Park West', note: 'Summit views over a forest of giants', href: '/trails/wasson-peak' },
+      { title: 'Seven Falls in Sabino Canyon', note: 'Pools and waterfalls after rain or snowmelt', href: '/trails/seven-falls-sabino' },
+      { title: 'Tumamoc Hill sunrise walk', note: 'A paved, steep walk above the city', href: '/trails/tumamoc-hill' },
+      { title: 'Wasson Peak, Saguaro National Park West', note: 'The high point of the Tucson Mountains', href: '/trails/wasson-peak' },
     ],
     culture: [
-      { title: 'Mission San Xavier del Bac', note: 'The "White Dove of the Desert," finest Spanish colonial church in the U.S.', href: '/articles/ancient-civilizations-southwest' },
+      { title: 'Mission San Xavier del Bac', note: 'A painted mission church finished in 1797', href: '/articles/ancient-civilizations-southwest' },
       { title: 'Barrio Viejo adobe streets', note: 'Colorful 1800s adobes and El Tiradito shrine', href: '/explore/city/tucson' },
     ],
     food: [
-      { title: 'Eat in a UNESCO City of Gastronomy', note: '4,000 years of continuous food heritage, from Sonoran hot dogs to James Beard chefs', href: '/itineraries/arizona-dining' },
-      { title: '23 miles of Mexican food on 12th Avenue', note: 'The best tortillas north of the border', href: '/eat-and-drink' },
+      { title: 'Eat in a UNESCO City of Gastronomy', note: 'Carne seca, heritage wheat and Sonoran hot dogs', href: '/itineraries/arizona-dining' },
+      { title: 'Mexican food in South Tucson', note: 'Flour tortillas, mesquite and Mi Nidito', href: '/eat-and-drink' },
     ],
     family: [
-      { title: 'Arizona-Sonora Desert Museum', note: 'Part zoo, part botanical garden, all Sonoran Desert', href: '/things-to-do/family-fun' },
+      { title: 'Arizona-Sonora Desert Museum', note: 'Animals and plants of the region, mostly outdoors', href: '/things-to-do/family-fun' },
       { title: 'Pima Air & Space Museum', note: '400+ aircraft across 80 acres', href: '/things-to-do/family-fun' },
     ],
     golf: [
@@ -145,7 +145,7 @@ const POOL: Record<RegionKey, Partial<Record<InterestKey, Activity[]>>> = {
     ],
     west: [
       { title: 'Tombstone, The Town Too Tough to Die', note: 'Walk Allen Street and the O.K. Corral', href: '/itineraries/old-west-history' },
-      { title: 'Bisbee\'s Victorian hillsides', note: 'Arizona\'s quirkiest former mining town', href: '/articles/bisbee-artistic-colony' },
+      { title: 'Bisbee\'s Victorian hillsides', note: 'Staircases, galleries and an old copper mine', href: '/articles/bisbee-artistic-colony' },
     ],
     scenic: [
       { title: 'Mt. Lemmon Scenic Byway', note: 'Climb from saguaros to ski slopes in 27 miles', href: '/things-to-do/day-trips' },
@@ -154,19 +154,19 @@ const POOL: Record<RegionKey, Partial<Record<InterestKey, Activity[]>>> = {
   },
   roadtrip: {
     outdoors: [
-      { title: 'Grand Canyon: South Kaibab to Ooh Aah Point', note: 'The canyon\'s best short descent', href: '/trails/south-kaibab-ooh-aah' },
+      { title: 'Grand Canyon: South Kaibab to Ooh Aah Point', note: 'A mile down to a view in every direction', href: '/trails/south-kaibab-ooh-aah' },
       { title: 'Bright Angel Trail to Havasupai Gardens', note: 'The classic corridor descent. Start pre-dawn', href: '/trails/bright-angel-indian-garden' },
       { title: 'Fossil Springs wilderness', note: 'Turquoise water in the pines below the Mogollon Rim', href: '/trails/fossil-springs' },
     ],
     culture: [
-      { title: 'Navajo Nation & Hopi mesas', note: 'The oldest continuously inhabited settlements in North America', href: '/articles/celebrate-arizonas-rich-heritage' },
-      { title: 'Montezuma Castle & Tuzigoot', note: 'Thousand-year-old cliff dwellings in the Verde Valley', href: '/articles/ancient-civilizations-southwest' },
+      { title: 'Navajo Nation & Hopi mesas', note: 'Where to go, and how to be a good guest', href: '/articles/celebrate-arizonas-rich-heritage' },
+      { title: 'Montezuma Castle & Tuzigoot', note: 'Sinagua homes about 900 years old', href: '/articles/ancient-civilizations-southwest' },
     ],
     food: [
-      { title: 'Diner-hop historic Route 66', note: 'Neon, burgers, and Americana from Seligman to Winslow', href: '/articles/route-66-through-arizona' },
+      { title: 'Diner-hop historic Route 66', note: 'Snow Cap in Seligman, the Turquoise Room in Winslow', href: '/articles/route-66-through-arizona' },
     ],
     family: [
-      { title: 'Ride the Grand Canyon Railway from Williams', note: 'Vintage rail cars, Wild West shootout included', href: '/things-to-do/family-fun' },
+      { title: 'Ride the Grand Canyon Railway from Williams', note: 'A train through the pines to the South Rim', href: '/things-to-do/family-fun' },
       { title: 'Petrified Forest National Park', note: 'Walk among 225-million-year-old rainbow logs', href: '/articles/route-66-through-arizona' },
     ],
     golf: [
@@ -178,7 +178,7 @@ const POOL: Record<RegionKey, Partial<Record<InterestKey, Activity[]>>> = {
     ],
     scenic: [
       { title: 'Grand Canyon South Rim at sunrise', note: 'Mather Point before the crowds', href: '/trails/rim-trail' },
-      { title: 'Monument Valley scenic drive', note: 'The most iconic horizon in the American West', href: '/itineraries/natural-wonders' },
+      { title: 'Monument Valley scenic drive', note: 'A 17-mile dirt road among the buttes', href: '/itineraries/natural-wonders' },
       { title: 'Horseshoe Bend & Page', note: 'The Colorado River\'s famous 270° curve', href: '/itineraries/natural-wonders' },
     ],
   },
@@ -186,11 +186,11 @@ const POOL: Record<RegionKey, Partial<Record<InterestKey, Activity[]>>> = {
 
 const EVENINGS: Record<RegionKey, Activity[]> = {
   phoenix: [
-    { title: 'Dinner + rooftop nightcap downtown', note: 'The Valley\'s skyline scene', href: '/articles/phoenix-best-rooftop-bars' },
+    { title: 'Dinner + rooftop nightcap downtown', note: 'Floor 13, Eden and three more', href: '/articles/phoenix-best-rooftop-bars' },
     { title: 'Old Town Scottsdale after dark', note: 'Wine rooms, galleries, and live music', href: '/things-to-do/nightlife' },
     { title: 'Resort dinner under the stars', note: 'Desert patios and firepits', href: '/articles/best-desert-resorts-spas' },
     { title: 'Catch a game or a show', note: 'Suns, D-backs, or a concert. Check the calendar', href: '/events' },
-    { title: 'Roosevelt Row food trucks & galleries', note: 'Especially on First Fridays', href: '/explore/neighborhood/roosevelt-row' },
+    { title: 'Roosevelt Row restaurants & galleries', note: 'Murals, small kitchens and bars you can walk between', href: '/explore/neighborhood/roosevelt-row' },
   ],
   sedona: [
     { title: 'Stargazing in a Dark Sky City', note: 'Sedona and Flagstaff are both certified, and the Milky Way is the show', href: '/things-to-do/outdoor-adventures' },
@@ -198,9 +198,9 @@ const EVENINGS: Record<RegionKey, Activity[]> = {
     { title: 'Flagstaff brewpub evening', note: 'Mountain air and local pints', href: '/articles/flagstaff-mountain-town' },
   ],
   tucson: [
-    { title: 'Sonoran dinner in the Mercado District', note: 'UNESCO gastronomy at its source', href: '/itineraries/arizona-dining' },
+    { title: 'Sonoran dinner in the Mercado District', note: 'Dinner west of downtown, near Mission Garden', href: '/itineraries/arizona-dining' },
     { title: 'Fourth Avenue & Congress Street nightlife', note: 'Historic theaters and indie venues', href: '/things-to-do/nightlife' },
-    { title: 'Desert stargazing at Kitt Peak', note: 'Among the world\'s great observatory skies', href: '/things-to-do/outdoor-adventures' },
+    { title: 'Desert stargazing at Kitt Peak', note: 'Reserve a night program on the mountain', href: '/things-to-do/outdoor-adventures' },
   ],
   roadtrip: [
     { title: 'Sunset from the canyon rim', note: 'Hopi Point is the classic', href: '/trails/rim-trail' },
@@ -268,7 +268,6 @@ export default function TripArchitect() {
   const [interests, setInterests] = useState<InterestKey[]>([]);
   const [days, setDays] = useState(3);
   const [region, setRegion] = useState<RegionKey | null>(null);
-  const [generating, setGenerating] = useState(false);
   const [shuffle, setShuffle] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -283,24 +282,16 @@ export default function TripArchitect() {
   };
 
   const generate = () => {
-    setGenerating(true);
-    setRevealed(false);
     setStep(3);
-    // Brief synthesis pause so the reveal reads as a considered plan.
-    setTimeout(() => { setGenerating(false); setRevealed(true); }, 1100);
+    setRevealed(true);
   };
 
-  const regenerate = () => {
-    setShuffle(s => s + 1);
-    setGenerating(true);
-    setRevealed(false);
-    setTimeout(() => { setGenerating(false); setRevealed(true); }, 700);
-  };
+  const regenerate = () => setShuffle(s => s + 1);
 
   const copyPlan = async () => {
     const regionLabel = REGIONS.find(r => r.key === region)?.label ?? '';
     const lines = [
-      `My ${days}-day ${regionLabel} itinerary, built with the Come See Arizona Trip Architect`,
+      `My ${days}-day ${regionLabel} itinerary, built with the Come See Arizona trip planner`,
       '',
       ...plan.flatMap(d => [
         `Day ${d.day}:`,
@@ -324,16 +315,14 @@ export default function TripArchitect() {
 
   return (
     <div className="trip-architect" id="trip-architect">
-      <div className="ta-glow" aria-hidden="true" />
       <div className="ta-header">
-        <span className="ta-badge"><Sparkles size={14} aria-hidden="true" /> AI Trip Architect</span>
-        <h2>Design Your Perfect Arizona Trip</h2>
-        <p>Answer three questions and get a personalized, day-by-day itinerary built from local expertise, instantly.</p>
+        <h2>Plan your days</h2>
+        <p>Choose what you like, how long you have and where you will stay. You get a morning, afternoon and evening for each day, all from places we cover.</p>
       </div>
 
       {/* Step indicators */}
-      <div className="ta-steps" role="tablist" aria-label="Trip Architect steps">
-        {['Interests', 'Length', 'Home Base', 'Your Trip'].map((label, i) => (
+      <div className="ta-steps" aria-label="Planner steps">
+        {['Interests', 'Length', 'Where you stay', 'Your plan'].map((label, i) => (
           <div key={label} className={`ta-step ${step === i ? 'active' : ''} ${step > i ? 'done' : ''}`}>
             <span className="ta-step-num">{step > i ? <Check size={12} aria-hidden="true" /> : i + 1}</span>
             <span className="ta-step-label">{label}</span>
@@ -343,7 +332,7 @@ export default function TripArchitect() {
 
       {step === 0 && (
         <div className="ta-panel">
-          <h3>What draws you to Arizona?</h3>
+          <h3>What do you want to do?</h3>
           <p className="ta-hint">Pick as many as you like.</p>
           <div className="ta-chips">
             {INTERESTS.map(item => (
@@ -353,7 +342,7 @@ export default function TripArchitect() {
                 onClick={() => toggleInterest(item.key)}
                 aria-pressed={interests.includes(item.key)}
               >
-                <span aria-hidden="true">{item.emoji}</span> {item.label}
+                {item.label}
               </button>
             ))}
           </div>
@@ -407,7 +396,7 @@ export default function TripArchitect() {
           <div className="ta-actions">
             <button className="ta-back" onClick={() => setStep(1)}><ChevronLeft size={16} aria-hidden="true" /> Back</button>
             <button className="ta-next ta-generate" disabled={!region} onClick={generate}>
-              <Sparkles size={16} aria-hidden="true" /> Build My Itinerary
+              Build my plan
             </button>
           </div>
         </div>
@@ -415,17 +404,11 @@ export default function TripArchitect() {
 
       {step === 3 && (
         <div className="ta-panel">
-          {generating ? (
-            <div className="ta-thinking" role="status" aria-live="polite">
-              <div className="ta-orbit" aria-hidden="true"><span /><span /><span /></div>
-              <p>Mapping {days} days across {REGIONS.find(r => r.key === region)?.label}…</p>
-            </div>
-          ) : (
-            <div className={`ta-result ${revealed ? 'revealed' : ''}`}>
+                      <div className={`ta-result ${revealed ? 'revealed' : ''}`}>
               <div className="ta-result-head">
                 <h3>Your {days}-Day {REGIONS.find(r => r.key === region)?.label} Itinerary</h3>
                 <div className="ta-result-tools">
-                  <button onClick={regenerate} aria-label="Regenerate itinerary"><RefreshCw size={15} aria-hidden="true" /> Remix</button>
+                  <button onClick={regenerate} aria-label="Shuffle the plan"><RefreshCw size={15} aria-hidden="true" /> Shuffle</button>
                   <button onClick={copyPlan} aria-label="Copy itinerary to clipboard">
                     {copied ? <><Check size={15} aria-hidden="true" /> Copied</> : <><Copy size={15} aria-hidden="true" /> Copy</>}
                   </button>
@@ -466,7 +449,6 @@ export default function TripArchitect() {
                 </button>
               </div>
             </div>
-          )}
         </div>
       )}
     </div>

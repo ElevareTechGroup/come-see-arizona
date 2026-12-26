@@ -45,5 +45,12 @@
       "source": "/(.*)",
       "destination": "/index.html"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/explore/neighborhood/dove-mountain-tucson",
+      "destination": "/explore/neighborhood/dove-mountain",
+      "permanent": true
+    }
   ]
 }

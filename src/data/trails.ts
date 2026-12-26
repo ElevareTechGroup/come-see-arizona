@@ -7,1121 +7,906 @@ export interface Trail {
   difficulty: 'Easy' | 'Easy to Moderate' | 'Moderate' | 'Moderate to Hard' | 'Hard' | 'Very Hard';
   estimatedTime: string;
   dogFriendly: boolean;
-  feeRequired: boolean;
-  feeAmount: string | null;
+  dogNote?: string;
+  fee: string;
   trailheadAddress: string;
-  lat: number;
-  lng: number;
-  description: string;
   bestSeason: string;
-  highlights?: string[];
-  parkingNotes?: string;
+  lead: string;
+  body: string[];
+  tips: string[];
+  /** Shown only while the daily conditions file lists the trail as closed or restricted. */
+  alert?: string;
   nearbyTrailSlugs: string[];
 }
 
+// Checked in December 2026 against the land managers' own pages. Closures belong in `alert`, not in the text,
+// because the daily conditions file decides whether they are shown.
 export const TRAILS: Trail[] = [
   {
     slug: 'camelback-echo-canyon',
-    name: 'Camelback Mountain - Echo Canyon Trail',
-    region: 'Phoenix Metro',
-    distance: '2.5 miles round trip',
-    elevationGain: '1,264 ft',
-    difficulty: 'Hard',
-    estimatedTime: '2-3 hours',
+    name: "Echo Canyon Trail, Camelback Mountain",
+    region: "Phoenix Metro",
+    distance: "2.5 miles round trip",
+    elevationGain: "About 1,300 ft",
+    difficulty: "Hard",
+    estimatedTime: "2 to 3 hours",
     dogFriendly: false,
-    feeRequired: false,
-    feeAmount: null,
-    trailheadAddress: '4925 E McDonald Dr, Phoenix, AZ 85018',
-    lat: 33.5230,
-    lng: -111.9710,
-    bestSeason: 'October through April',
-    highlights: [
-      'Iconic Phoenix summit with 360-degree views',
-      'Rocky scrambling sections with handrails',
-      'Visible from nearly anywhere in the Valley',
-      'Sunrise and sunset hiking hotspot'
+    fee: "Free",
+    trailheadAddress: "4925 E McDonald Dr, Phoenix, AZ 85018",
+    bestSeason: "October through April",
+    lead: "Echo Canyon is the shorter and steeper of the two trails up Camelback Mountain, with handrails bolted to the rock where the path gives out.",
+    body: [
+      "The climb starts almost at the parking lot and hardly pauses. Within the first half mile you are pulling yourself up bare rock with a steel rail in one hand, and above that the route follows a gully of boulders where hands are as useful as feet. The city rates it extremely difficult, a phrase that many people read only after they have started.",
+      "The top is at 2,704 feet, and it looks over the whole Valley, from the planes at Sky Harbor to the Superstition Mountains in the east. Going down is slower than most people expect and harder on the knees. Leave enough daylight, since the park closes at sunset."
     ],
-    nearbyTrailSlugs: ['camelback-cholla', 'piestewa-peak', 'papago-hole-in-rock'],
-    description: `Echo Canyon is the crown jewel of Phoenix hiking and arguably the most recognized trail in all of Arizona. Starting from the parking lot off McDonald Drive, you immediately face what this trail is all about: a relentless, steep climb up the head of the "camel." The first quarter mile alone gains several hundred feet of elevation as you navigate a well-worn path through large red sandstone boulders and rocky steps carved into the mountain.
-
-The trail wastes no time testing your fitness. Within the first half mile, you encounter a series of metal handrails bolted into the rock face. These are not decorative. You will need them. The terrain transitions from packed dirt to full-on rock scrambling, and there are sections where you are essentially climbing with your hands. The rock here is Precambrian granite and schist, mixed with the distinctive reddish Camelback sandstone that gives the mountain its warm glow at golden hour.
-
-Around the halfway point, you reach a small saddle area where many hikers stop to catch their breath and take in the views of Paradise Valley below. The resorts and golf courses look miniature from here, and on clear days you can see all the way to Four Peaks in the Superstitions. From this saddle, the final push to the 2,704-foot summit is another steep scramble over exposed rock. There is very little shade on this entire route, so sun protection is critical.
-
-At the summit, you are rewarded with an unobstructed 360-degree panorama. Downtown Phoenix stretches to the south, the McDowell Mountains rise to the northeast, and South Mountain forms a long ridge to the southwest. On the clearest winter mornings, you can even spot the Mogollon Rim far to the north.
-
-Practical tips from someone who hikes this regularly: arrive before 5:30 AM on weekends from October through March or you will not get a parking spot. The lot fills completely and the city enforces no-parking zones on surrounding streets. Bring at least a liter of water even in winter. In summer, the city closes this trail when temperatures exceed 100 degrees, and for good reason. Rescues happen here more than any other trail in Phoenix. Wear shoes with solid grip, not running shoes. The rock gets slippery, especially on the descent. This is not a beginner trail despite its popularity, and every year unprepared hikers end up needing assistance from the Phoenix Fire Department.`
+    tips: [
+      "The lot is small and fills early on winter weekends. A weekday is far easier.",
+      "When an extreme heat warning is in effect, the city closes the trail from 8 a.m. to 5 p.m."
+    ],
+    nearbyTrailSlugs: [
+      "piestewa-peak",
+      "papago-hole-in-rock",
+      "toms-thumb",
+      "pinnacle-peak"
+    ]
   },
   {
     slug: 'camelback-cholla',
-    name: 'Camelback Mountain - Cholla Trail',
-    region: 'Phoenix Metro',
-    distance: '2.6 miles round trip',
-    elevationGain: '1,264 ft',
-    difficulty: 'Hard',
-    estimatedTime: '2-3 hours',
+    name: "Cholla Trail, Camelback Mountain",
+    region: "Phoenix Metro",
+    distance: "About 2.6 miles round trip",
+    elevationGain: "About 1,300 ft",
+    difficulty: "Hard",
+    estimatedTime: "2 to 3 hours",
     dogFriendly: false,
-    feeRequired: false,
-    feeAmount: null,
-    trailheadAddress: '6131 E Cholla Ln, Scottsdale, AZ 85253',
-    lat: 33.5207,
-    lng: -111.9580,
-    bestSeason: 'October through April',
-    highlights: [
-      'Slightly longer but more gradual start than Echo Canyon',
-      'Exposed ridgeline walk with stunning valley views',
-      'Technical rock scramble near the summit',
-      'Same incredible summit views as Echo Canyon'
+    fee: "Free",
+    trailheadAddress: "5150 N Invergordon Rd, Paradise Valley, AZ 85253",
+    bestSeason: "October through April",
+    lead: "Cholla climbs Camelback from the east. It begins gently and ends with a scramble along an exposed ridge, so the second half is much harder than the first suggests.",
+    body: [
+      "For most of a mile this is a pleasant desert path that winds up the tail end of the mountain with resort golf courses below. Then it reaches the ridge, narrows, and becomes a series of rock steps with a steep drop to either side. Painted marks show the way, and it pays to follow them exactly.",
+      "The summit is the same one that Echo Canyon reaches, at 2,704 feet. If you are not comfortable with heights, stop at the saddle where the ridge begins. The view from there is nearly as good, and you will have had a fine walk."
     ],
-    nearbyTrailSlugs: ['camelback-echo-canyon', 'piestewa-peak', 'toms-thumb'],
-    description: `Cholla Trail is the eastern approach to Camelback Mountain's summit, and while many locals consider it the "easier" route, that reputation is misleading. Yes, the first mile is more gradual than Echo Canyon's brutal opening, but the final push to the top involves some of the most exposed and technical scrambling you will find on any urban trail in the country.
-
-The trailhead sits in a residential area of Scottsdale, and parking is extremely limited. The city added a small lot that holds maybe 30 cars, and street parking is restricted. The trail begins on a wide, well-graded path that winds through typical Sonoran Desert landscape. Saguaros, barrel cactus, palo verde trees, and brittlebush line both sides of the trail. This opening stretch gives a false sense of ease as you gain elevation gradually along the hump of the camel.
-
-About a mile in, the trail narrows and you hit the ridgeline. This is where Cholla gets serious. The path becomes a narrow spine of rock with steep drop-offs on both sides. On windy days, this section can feel genuinely intimidating. You are walking along the backbone of the camel with nothing but air on either side and sweeping views of the Arcadia neighborhood, Scottsdale, and the McDowell Mountains.
-
-The final quarter mile to the summit is where Cholla earns its "Hard" rating. You face a near-vertical rock scramble that requires using your hands constantly. There are no handrails on this side like Echo Canyon has. The rock is smooth in places and can be slippery, especially if there is any moisture. You will see painted arrows and dots on the rock to guide you along the correct route. Follow them closely because taking a wrong line here can put you in a sketchy situation.
-
-The summit experience is identical to Echo Canyon since both trails meet at the top of Camelback's 2,704-foot peak. The views are spectacular in every direction, and on winter mornings the air is often clear enough to see mountain ranges fifty miles away.
-
-A few tips from a regular: the Cholla side gets afternoon shade slightly earlier than Echo Canyon, making it marginally better for late afternoon hikes in the cooler months. However, the ridgeline section is fully exposed and brutally hot in summer. Bring grippy shoes, at least a liter of water, and be honest about your fitness level. This trail has a deceptively gentle start that lures people in, only to present serious technical terrain that has resulted in numerous rescues. If you have never scrambled on rock before, consider starting with Piestewa Peak to build your confidence first.`
+    tips: [
+      "There is no water and no restroom at this trailhead.",
+      "Parking on nearby streets is mostly prohibited. Many people arrange to be dropped off."
+    ],
+    nearbyTrailSlugs: [
+      "piestewa-peak",
+      "toms-thumb",
+      "pinnacle-peak",
+      "south-mountain-mormon"
+    ]
   },
   {
     slug: 'piestewa-peak',
-    name: 'Piestewa Peak Summit Trail (Trail 300)',
-    region: 'Phoenix Metro',
-    distance: '2.1 miles round trip',
-    elevationGain: '1,190 ft',
-    difficulty: 'Hard',
-    estimatedTime: '1.5-2.5 hours',
+    name: "Piestewa Peak Summit Trail",
+    region: "Phoenix Metro",
+    distance: "2.4 miles round trip",
+    elevationGain: "About 1,200 ft",
+    difficulty: "Hard",
+    estimatedTime: "1.5 to 2.5 hours",
     dogFriendly: false,
-    feeRequired: false,
-    feeAmount: null,
-    trailheadAddress: '2701 E Squaw Peak Ln, Phoenix, AZ 85016',
-    lat: 33.5372,
-    lng: -112.0230,
-    bestSeason: 'October through April',
-    highlights: [
-      'Steep staircase-style rock steps to the summit',
-      'One of the best workout hikes in the Valley',
-      'Panoramic views of downtown Phoenix and beyond',
-      'Well-maintained trail with clear route markers'
+    fee: "Free",
+    trailheadAddress: "2701 E Piestewa Peak Dr, Phoenix, AZ 85016",
+    bestSeason: "October through April",
+    lead: "Piestewa Peak is a staircase of stone in the middle of Phoenix, climbed before work by people who treat it as a gymnasium.",
+    body: [
+      "The path is easy to follow and unrelenting. Rough steps, some cut and some natural, climb without a break to a saddle just below the top, and the last stretch is short, steep and airy. You will be passed by runners. It is no reflection on you.",
+      "The mountain was renamed for Lori Piestewa, a Hopi soldier from Tuba City who was killed in Iraq in 2003, the first Native American woman to die in combat while serving in the U.S. military. From the summit at 2,610 feet, Camelback stands to the southeast and downtown looks close enough to touch."
     ],
-    nearbyTrailSlugs: ['camelback-echo-canyon', 'lookout-mountain', 'double-butte-loop'],
-    description: `Piestewa Peak is the go-to summit hike for serious Phoenix fitness enthusiasts, and for good reason. At just over a mile each way with nearly 1,200 feet of elevation gain, this trail packs a tremendous vertical punch into a short distance. Many local runners and hikers use this as their daily training ground, and you will see people charging up and down at impressive speeds on any given morning.
-
-The trail begins from the large parking area inside the Phoenix Mountains Preserve. Even with its generous lot, parking fills up fast on weekends and holidays. From the trailhead, you follow a paved path briefly before hitting the dirt and beginning the ascent. The first section is relatively moderate as the trail switchbacks through desert scrub, passing chollas, creosote bushes, and the occasional hedgehog cactus in bloom during spring.
-
-About a third of the way up, the trail transforms into what feels like a giant outdoor staircase. Large rock steps, some natural and some placed by trail crews, create a stair-climbing experience that is relentless. Your quads will feel every single step. The trail is well-defined and there is little route-finding required, which is a nice contrast to the scrambling required on Camelback. However, do not mistake "well-defined" for "easy." The grade is steep and sustained, and the rock steps can be uneven and hard on the knees, especially coming down.
-
-Roughly two-thirds of the way up, you round a bend and get your first clear look at the summit block. From here the views open up significantly, with downtown Phoenix visible to the south and the sprawling north Valley stretching toward the horizon. The final push involves some hand-over-rock sections but nothing as technical as Camelback.
-
-The summit of Piestewa Peak sits at 2,610 feet and offers a wide, flat area where you can sit, rest, and soak in the views. On clear days the panorama extends from the Superstition Mountains in the east to the White Tank Mountains in the west. The Sierra Estrella range is visible to the southwest, and if conditions are right, you can see the snow-capped San Francisco Peaks near Flagstaff to the north.
-
-Local wisdom: arrive by 6 AM on weekends between October and April. Weekday mornings are more manageable but still busy. Bring trekking poles if your knees are a concern because the descent is where most people struggle. The rock steps are hard on joints, and a slip on the way down is the most common way hikers get hurt here. There is no shade on this trail, so sunscreen and a hat are non-negotiable. If you want a slightly less crowded alternative in the same park, try the Freedom Trail loop at the base, which offers gentler terrain with nice scenery.`
+    tips: [
+      "Dogs are not allowed on the summit trail, though they are on several others in the same preserve.",
+      "The descent is where people slip. Trekking poles help."
+    ],
+    nearbyTrailSlugs: [
+      "camelback-echo-canyon",
+      "double-butte-loop",
+      "toms-thumb",
+      "pinnacle-peak"
+    ]
   },
   {
     slug: 'toms-thumb',
-    name: "Tom's Thumb Trail",
-    region: 'Phoenix Metro',
-    distance: '4.2 miles round trip',
-    elevationGain: '1,020 ft',
-    difficulty: 'Moderate to Hard',
-    estimatedTime: '2-3 hours',
+    name: "Tom’s Thumb Trail",
+    region: "Phoenix Metro",
+    distance: "About 4.2 miles round trip",
+    elevationGain: "About 1,100 ft",
+    difficulty: "Moderate to Hard",
+    estimatedTime: "2.5 to 3.5 hours",
     dogFriendly: true,
-    feeRequired: false,
-    feeAmount: null,
-    trailheadAddress: '23015 N 128th St, Scottsdale, AZ 85255',
-    lat: 33.6667,
-    lng: -111.8020,
-    bestSeason: 'October through May',
-    highlights: [
-      'Massive granite spire visible from miles away',
-      'Beautiful McDowell Mountain granite formations',
-      'Diverse Sonoran Desert plant life',
-      'Dog-friendly trail in the McDowell Sonoran Preserve'
+    fee: "Free",
+    trailheadAddress: "23015 N 128th St, Scottsdale, AZ 85255",
+    bestSeason: "October through April",
+    lead: "A steep walk through granite boulders in the northern McDowell Mountains, ending below a 140-foot block of rock that can be seen from half of Scottsdale.",
+    body: [
+      "The climbing comes at the start, in a set of long switchbacks between boulders the size of trucks. Once you reach the ridge the trail relaxes, and the Thumb comes into view ahead of you. Rock climbers use it, so there is often somebody to watch while you eat lunch.",
+      "This is the wilder end of the McDowell Sonoran Preserve. The trailhead is several miles from the nearest shop, the desert is greener than it is around the city, and on a clear morning you can see Four Peaks and the Superstitions beyond it."
     ],
-    nearbyTrailSlugs: ['gateway-loop', 'browns-ranch', 'sunrise-peak'],
-    description: `Tom's Thumb is one of the most rewarding hikes in the McDowell Sonoran Preserve and delivers you to the base of a striking granite formation that juts skyward like a giant thumb from the ridgeline. The trail itself is a satisfying mix of desert scenery, rocky terrain, and genuinely interesting geology that keeps you engaged the entire way up.
-
-Starting from the Tom's Thumb trailhead at the end of 128th Street, you head north on a well-marked path through classic upper Sonoran Desert. The first mile is a gentle warm-up through a landscape of saguaros, jojoba, palo verde, and triangle-leaf bursage. In spring, this section comes alive with wildflowers, including Mexican gold poppies, lupine, and globe mallow that paint the hillsides orange and purple.
-
-As you gain elevation, the trail begins to steepen and the vegetation thins. You start encountering the granite boulders and rock outcroppings that define this section of the McDowell Mountains. The rock here is a beautiful coarse-grained granite, different from the volcanic rock found in many other Phoenix-area ranges. Some of these formations are popular with rock climbers, and you may spot people scaling the walls on weekends.
-
-The middle section of the trail involves a series of moderate switchbacks that gain elevation steadily. The footing becomes rockier and you will want sturdy hiking shoes rather than trail runners. The path narrows in places as it weaves between large boulders and through small saddles. Keep an eye out for rock wrens and black-throated sparrows darting among the boulders.
-
-The final approach to Tom's Thumb itself is the steepest part of the hike. You climb up a rocky wash area and then ascend through tighter terrain until the massive granite spire comes into full view. The thumb is a vertical slab of granite roughly 150 feet tall that has been shaped by millions of years of weathering. It is an impressive sight up close, and the area around its base offers panoramic views of Scottsdale, Fountain Hills, the Verde River valley, and Four Peaks in the distance.
-
-Dogs are allowed on leash throughout the McDowell Sonoran Preserve, which makes this a great option for hikers who want to bring their four-legged companions on a more challenging outing. Just make sure to bring extra water for your dog, as there is no water on the trail and the rocky terrain can be tough on paws.
-
-Parking at the trailhead is limited to about 40 spaces. On popular weekends, the lot fills by 8 AM. There are no restroom facilities at this trailhead. The trail is well-marked with brown carsonite posts, so navigation is straightforward. If you want to extend your hike, you can connect to the East End Trail or Windgate Pass for longer loop options.`
+    tips: [
+      "There is no drinking water at the trailhead.",
+      "Rock climbers use the Thumb. Do not stand directly below it when somebody is on the wall."
+    ],
+    alert: "The City of Scottsdale closed the trailhead on November 18, 2026, after rain loosened boulders above it. No reopening date has been given.",
+    nearbyTrailSlugs: [
+      "camelback-echo-canyon",
+      "piestewa-peak",
+      "pinnacle-peak",
+      "south-mountain-mormon"
+    ]
   },
   {
     slug: 'pinnacle-peak',
-    name: 'Pinnacle Peak Trail',
-    region: 'Phoenix Metro',
-    distance: '3.5 miles round trip',
-    elevationGain: '1,300 ft',
-    difficulty: 'Moderate',
-    estimatedTime: '2-3 hours',
+    name: "Pinnacle Peak Trail",
+    region: "Phoenix Metro",
+    distance: "4 miles round trip",
+    elevationGain: "1,300 ft in all",
+    difficulty: "Moderate",
+    estimatedTime: "2 to 2.5 hours",
     dogFriendly: false,
-    feeRequired: false,
-    feeAmount: null,
-    trailheadAddress: '26802 N 102nd Way, Scottsdale, AZ 85262',
-    lat: 33.7253,
-    lng: -111.8580,
-    bestSeason: 'Year-round (early morning in summer)',
-    highlights: [
-      'Well-maintained trail with gorgeous desert scenery',
-      'Excellent views of north Scottsdale and beyond',
-      'Interesting rock scramble section near the turnaround',
-      'Great birding spot during migration seasons'
+    fee: "Free",
+    trailheadAddress: "26802 N 102nd Way, Scottsdale, AZ 85262",
+    bestSeason: "October through April",
+    lead: "A well-built path that goes over the shoulder of a granite spire and down the far side, so you climb in both directions.",
+    body: [
+      "Pinnacle Peak has been a landmark for as long as there have been people here to look at it. The trail does not go to the top. It crosses the flank of the mountain among boulders and saguaros, passes a couple of overlooks, and drops to a gate on the western side, two miles from where you began.",
+      "That means the walk home starts uphill, which surprises some people. If you want half the effort, turn around at the second overlook. The surface is good throughout, and the city staffs a small visitor center at the entrance with water and restrooms."
     ],
-    nearbyTrailSlugs: ['toms-thumb', 'gateway-loop', 'sunrise-peak'],
-    description: `Pinnacle Peak is one of north Scottsdale's premier trails and offers a fantastic hiking experience that balances accessibility with scenic reward. The trail is managed by the City of Scottsdale and is exceptionally well-maintained, with a clearly defined path, informational signage, and a trailhead facility that includes restrooms and water fountains.
-
-From the parking lot, the trail heads east along the southern base of Pinnacle Peak before curving north and ascending more steeply. The opening stretch is a wide, crushed-granite path that meanders through a beautiful Sonoran Desert landscape. This area is home to some impressive old saguaros, many of them multi-armed specimens that have been growing here for well over a century. You will also find jojoba, cholla, ocotillo, and prickly pear lining the trail, creating a showcase of desert plant diversity.
-
-As you move past the first mile marker, the trail begins to climb in earnest. The path narrows and becomes rockier as you gain elevation along the south face of the peak. Views open up significantly here, with the sprawling north Scottsdale developments visible below and the McDowell Mountains forming a rugged backdrop to the east. On clear winter mornings, the Superstition Mountains and Four Peaks are clearly visible to the southeast.
-
-The trail tops out at a saddle area roughly 1.75 miles from the trailhead, where the official trail ends. Beyond this point, the terrain becomes much steeper and involves significant scrambling on loose rock. The city prohibits continuing past the turnaround point, and rangers do patrol. From the saddle, you get excellent views in every direction and can appreciate the impressive granite formation of Pinnacle Peak itself rising above you.
-
-One of the things that makes this trail special is the wildlife. Pinnacle Peak Park sits at the edge of developed Scottsdale and wild desert, creating a corridor for animals moving between habitats. Javelina sightings are common, especially in early morning. Coyotes are frequently spotted, and during spring and fall migration, birders flock here for sightings of warblers, tanagers, and raptors.
-
-Important notes: dogs, bikes, and horses are not permitted on this trail. The park has specific hours that change seasonally, generally opening at sunrise and closing at sunset. There is no fee to enter, and the parking lot is large enough to handle moderate crowds, though weekend mornings do get busy. If you are visiting in summer, start before 6 AM. The trail faces south and gets direct sun almost the entire way. Bring more water than you think you need and wear a wide-brimmed hat. This is an excellent choice for intermediate hikers who want something challenging but not as extreme as Camelback or Piestewa Peak.`
+    tips: [
+      "Dogs and bicycles are not allowed.",
+      "The parking lot is modest and very busy on winter mornings."
+    ],
+    nearbyTrailSlugs: [
+      "toms-thumb",
+      "camelback-echo-canyon",
+      "piestewa-peak",
+      "south-mountain-mormon"
+    ]
   },
   {
     slug: 'gateway-loop',
-    name: 'Gateway Loop Trail',
-    region: 'Phoenix Metro',
-    distance: '4.5 miles round trip',
-    elevationGain: '325 ft',
-    difficulty: 'Easy to Moderate',
-    estimatedTime: '1.5-2 hours',
+    name: "Gateway Loop",
+    region: "Phoenix Metro",
+    distance: "4.5 mile loop",
+    elevationGain: "About 650 ft",
+    difficulty: "Moderate",
+    estimatedTime: "2 to 2.5 hours",
     dogFriendly: true,
-    feeRequired: false,
-    feeAmount: null,
-    trailheadAddress: '18333 N Thompson Peak Pkwy, Scottsdale, AZ 85255',
-    lat: 33.6345,
-    lng: -111.8290,
-    bestSeason: 'Year-round (early morning in summer)',
-    highlights: [
-      'Scenic loop through pristine Sonoran Desert',
-      'Gateway saddle offers panoramic mountain views',
-      'Dog-friendly with water stations at the trailhead',
-      'Well-marked and perfect for all skill levels'
+    fee: "Free",
+    trailheadAddress: "18333 N Thompson Peak Pkwy, Scottsdale, AZ 85255",
+    bestSeason: "October through April",
+    lead: "The Gateway Loop is the best introduction to the McDowell Sonoran Preserve, with a steady climb to a saddle and an easy way down.",
+    body: [
+      "The trail leaves from the largest and best equipped trailhead in the preserve and crosses open desert toward the mountains. Go around counterclockwise if you like to climb while you are fresh. The high point is a saddle where the ground falls away to the west and you can see across the Valley to the White Tanks.",
+      "Everything the Sonoran Desert is known for grows along the way, and small signs near the start tell you what you are looking at. There is a flat, paved nature trail beside the building for anyone who would rather not do the loop."
     ],
-    nearbyTrailSlugs: ['toms-thumb', 'lost-dog-wash', 'browns-ranch'],
-    description: `The Gateway Loop is the signature introductory hike of the McDowell Sonoran Preserve and one of the most popular trails in all of Scottsdale. It delivers beautiful Sonoran Desert scenery with a manageable elevation profile that makes it accessible to a wide range of fitness levels while still providing enough interest to keep experienced hikers engaged.
-
-The Gateway Trailhead is the flagship access point for the preserve and features a well-designed facility with ample parking, restrooms, water fountains, and interpretive displays about the desert ecosystem. From here, the Gateway Loop heads north into the preserve, and you can hike it in either direction. Most people go counterclockwise, heading left at the first junction.
-
-The trail surface is a mix of packed desert soil and decomposed granite, with some rockier sections as you approach the Gateway Saddle. The first portion winds through a lush desert landscape that is particularly spectacular in spring when wildflowers are blooming. You will pass through stands of saguaros interspersed with palo verde, ironwood, and mesquite trees. Barrel cactus, hedgehog cactus, and staghorn cholla dot the landscape.
-
-The highlight of the loop is reaching the Gateway Saddle, a low pass between two rocky ridges that offers sweeping views of the McDowell Mountains to the north and the Valley below. On a clear morning, you can see all the way to the Superstition Mountains, South Mountain, and the Sierra Estrella range from this vantage point. Many hikers pause here for photos and a water break before continuing the loop.
-
-The return portion of the loop descends gradually on the east side before curving back south toward the trailhead. This section tends to be slightly quieter and offers different perspectives of the surrounding peaks. You may spot desert cottontails, roadrunners, and Gambel's quail along this stretch, especially in the early morning hours.
-
-The Gateway Loop is one of the best dog-friendly options in the Phoenix metro area. Dogs must be on a leash no longer than six feet, and most responsible owners bring a collapsible water bowl for their pets. The trail can get warm even in winter since it is mostly exposed, so plan accordingly for your canine companion.
-
-Parking at the Gateway Trailhead rarely fills to capacity, but weekend mornings between October and April are the busiest times. If the main lot is full, there is overflow parking available. The trail is well-marked with brown carsonite posts at every junction, making navigation simple. For those wanting a longer adventure, the Gateway Loop connects to numerous other trails in the preserve, including the path toward Tom's Thumb and the Windgate Pass area. This is an ideal trail for families, casual hikers, and anyone looking for a pleasant morning in the desert without the intensity of the Valley's summit trails.`
+    tips: [
+      "There are restrooms, shade and drinking water at the trailhead.",
+      "Mountain bikers and horses share the trail. Horses always have the right of way."
+    ],
+    nearbyTrailSlugs: [
+      "camelback-echo-canyon",
+      "piestewa-peak",
+      "pinnacle-peak",
+      "south-mountain-mormon"
+    ]
   },
   {
     slug: 'south-mountain-mormon',
-    name: 'South Mountain - Mormon Trail to Fat Man\'s Pass',
-    region: 'Phoenix Metro',
-    distance: '2.4 miles round trip',
-    elevationGain: '400 ft',
-    difficulty: 'Moderate',
-    estimatedTime: '1.5-2 hours',
+    name: "Mormon Trail to Fat Man’s Pass",
+    region: "Phoenix Metro",
+    distance: "About 3.7 miles round trip",
+    elevationGain: "About 930 ft",
+    difficulty: "Moderate",
+    estimatedTime: "2 to 2.5 hours",
     dogFriendly: true,
-    feeRequired: false,
-    feeAmount: null,
-    trailheadAddress: 'South Mountain Park, 24th St Trailhead, Phoenix, AZ 85042',
-    lat: 33.3458,
-    lng: -112.0230,
-    bestSeason: 'October through April',
-    highlights: [
-      'Fat Man\'s Pass rock squeeze is a fun challenge',
-      'Petroglyphs visible along the trail',
-      'Part of the largest municipal park in the US',
-      'Great views of the Phoenix skyline'
+    fee: "Free",
+    trailheadAddress: "8610 S 24th St, Phoenix, AZ 85042",
+    bestSeason: "October through April",
+    lead: "A climb up the north side of South Mountain to a basin of smooth granite, where the trail squeezes through a gap about a foot wide.",
+    body: [
+      "The first mile is a rocky climb with the whole city spread out behind you. At the top it joins the National Trail and everything changes. The path levels out, the noise disappears, and you walk into Hidden Valley, a bowl of polished boulders that children treat as a playground.",
+      "Fat Man’s Pass is a slot between two enormous rocks, worn smooth by decades of people sliding through sideways. There is a way around for anyone who would prefer it. A little farther on, a natural tunnel makes a good place to turn back."
     ],
-    nearbyTrailSlugs: ['papago-hole-in-rock', 'double-butte-loop', 'estrella-competitive'],
-    description: `South Mountain Park is the largest municipal park in the United States, spanning over 16,000 acres along the southern edge of Phoenix. The Mormon Trail to Fat Man's Pass is one of the most enjoyable and interesting routes in the park, combining a moderate workout with a fun geological feature that makes it a favorite for both locals and visitors.
-
-The trail begins at the 24th Street trailhead, which has a dirt parking area that can accommodate a decent number of vehicles. From here, you head south on the Mormon Trail, which starts with a gentle incline through rocky desert terrain. The landscape here is drier and more rugged than what you find in the northern Phoenix mountains. Creosote, brittlebush, and jumping cholla are the dominant plants, and the exposed dark volcanic rock gives the hillsides a stark, almost lunar quality.
-
-Within the first half mile, observant hikers will notice petroglyphs on some of the darker rock surfaces. These ancient rock carvings were created by the Hohokam people who inhabited this area over a thousand years ago. Please look but do not touch them, as oils from skin can damage these irreplaceable cultural artifacts.
-
-The trail climbs steadily through a series of rocky switchbacks that offer increasingly impressive views of the Phoenix skyline to the north. The contrast between the raw desert landscape and the modern city sprawling below is striking. On clear days, Camelback Mountain and Piestewa Peak are clearly visible across the Valley.
-
-The main attraction is Fat Man's Pass, a narrow cleft in the rock that you squeeze through to continue on the trail. The gap is roughly 18 inches wide at its tightest point, and taller or broader hikers will need to turn sideways and duck slightly. It is a fun challenge that gives the hike a memorable focal point. There is an alternate path around it for anyone who does not want to attempt the squeeze.
-
-Beyond Fat Man's Pass, you can continue along the ridgeline for additional views or turn around for the return trip. The descent back to the trailhead is straightforward but watch your footing on the loose volcanic rock, which can be slippery.
-
-Practical notes: this trail is dog-friendly, and you will see plenty of dogs on leashes here on weekends. Bring water for yourself and your pet. There is no shade to speak of, and the dark rock radiates heat intensely in warmer months. The 24th Street entrance has no fee, unlike the Summit Road entrance to the park. Parking can get competitive on weekend mornings in peak season, so arriving before 8 AM is wise. Mountain bikers also use some of the connecting trails in this area, so stay alert at junctions. This is an excellent moderate hike with personality and history that sets it apart from the typical desert trail.`
+    tips: [
+      "Wayfinding in Hidden Valley can be confusing. Take a photograph of the map at the junction.",
+      "When an extreme heat warning is in effect, the city closes the trail from 8 a.m. to 5 p.m."
+    ],
+    nearbyTrailSlugs: [
+      "papago-hole-in-rock",
+      "estrella-competitive",
+      "camelback-echo-canyon",
+      "piestewa-peak"
+    ]
   },
   {
     slug: 'papago-hole-in-rock',
-    name: 'Papago Park - Hole in the Rock',
-    region: 'Phoenix Metro',
-    distance: '0.3 miles round trip',
-    elevationGain: '50 ft',
-    difficulty: 'Easy',
-    estimatedTime: '15-30 minutes',
+    name: "Hole-in-the-Rock, Papago Park",
+    region: "Phoenix Metro",
+    distance: "0.3 miles round trip",
+    elevationGain: "Less than 100 ft",
+    difficulty: "Easy",
+    estimatedTime: "20 to 30 minutes",
     dogFriendly: true,
-    feeRequired: false,
-    feeAmount: null,
-    trailheadAddress: '625 N Galvin Pkwy, Phoenix, AZ 85008',
-    lat: 33.4548,
-    lng: -111.9480,
-    bestSeason: 'Year-round',
-    highlights: [
-      'Iconic geological formation with a natural window',
-      'Perfect for families and quick visits',
-      'Beautiful sunset views through the opening',
-      'Close to the Phoenix Zoo and Desert Botanical Garden'
+    fee: "Free",
+    trailheadAddress: "625 N Galvin Pkwy, Phoenix, AZ 85008",
+    bestSeason: "All year, early or late in summer",
+    lead: "Ten minutes on rough stone steps bring you to a natural window in a red butte, with downtown Phoenix framed inside it.",
+    body: [
+      "Wind and water hollowed out this chamber long before anybody built a city to look at from it. The path goes around the back of the butte and climbs to the opening, where you can sit on the smooth floor with your feet toward the view. The Hohokam are believed to have used a shaft of light through the ceiling to follow the seasons.",
+      "At sunset it is crowded and good-natured, with more tripods than seats. Come at sunrise and you may be alone. The Desert Botanical Garden and the zoo are both within five minutes."
     ],
-    nearbyTrailSlugs: ['double-butte-loop', 'camelback-echo-canyon', 'south-mountain-mormon'],
-    description: `Hole in the Rock is one of the most photographed and visited natural landmarks in the Phoenix area. While calling it a "hike" might be generous, this short walk to a fascinating geological formation is an essential Arizona experience that everyone from toddlers to grandparents can enjoy. It also happens to be one of the best sunset viewing spots in the entire Valley.
-
-The formation is a large natural opening in one of Papago Park's distinctive red sandstone buttes. These buttes are made of conglomerate sandstone that was deposited roughly 6 to 15 million years ago during a period when this area was covered by shallow lakes and streams. Over millions of years, wind and water erosion carved out the opening that we see today, creating a natural window roughly 15 feet wide and 10 feet tall.
-
-To reach it, you park in the designated lot off Galvin Parkway (near the Phoenix Zoo entrance) and follow a short, paved path that leads to the base of the butte. From there, a brief climb up a well-worn rocky slope brings you into the opening. The rock is smooth and grippy in most conditions, and handrails assist at the steepest points. Small children may need a hand, but it is genuinely accessible for almost everyone.
-
-Once inside the opening, you are treated to framed views of downtown Phoenix to the west and the distinctive red buttes of Papago Park in every direction. The Phoenix skyline looks particularly striking from here at sunset, when the warm light floods through the opening and paints everything golden. During the solstices, the light creates interesting patterns that archaeologists believe may have held significance for the Hohokam people who lived here centuries ago.
-
-The area around Hole in the Rock is a park with walking paths, picnic areas, and open green spaces. Many people combine a visit here with trips to the Phoenix Zoo, the Desert Botanical Garden, or the Hall of Flame Museum, all of which are within a five-minute drive. You can also walk to the nearby Double Butte Loop Trail if you want a longer excursion after visiting the formation.
-
-A few notes: parking can be challenging on weekend afternoons, especially during the cooler months when the entire park is busy. The lot is not huge, so plan to arrive early or be patient. There is no fee to visit. Dogs on leash are welcome. Sunset is far and away the best time to visit for photography, but expect crowds during that golden hour window. If you want a quieter experience, early morning on a weekday is your best bet. While this is not a challenging outing by any measure, it is a quintessential Phoenix landmark that deserves a spot on every visitor's list.`
+    tips: [
+      "The rock is worn smooth and can be slippery. Hold on to small children near the edge.",
+      "The trailhead is open from 5 a.m. to 7 p.m."
+    ],
+    nearbyTrailSlugs: [
+      "camelback-echo-canyon",
+      "south-mountain-mormon",
+      "piestewa-peak",
+      "toms-thumb"
+    ]
   },
   {
     slug: 'double-butte-loop',
-    name: 'Double Butte Loop Trail',
-    region: 'Phoenix Metro',
-    distance: '2.3 miles',
-    elevationGain: '50 ft',
-    difficulty: 'Easy',
-    estimatedTime: '45 min-1 hour',
+    name: "Double Butte Loop, Papago Park",
+    region: "Phoenix Metro",
+    distance: "2.3 mile loop",
+    elevationGain: "Less than 150 ft",
+    difficulty: "Easy",
+    estimatedTime: "1 hour",
     dogFriendly: true,
-    feeRequired: false,
-    feeAmount: null,
-    trailheadAddress: 'Papago Park, Phoenix, AZ 85008',
-    lat: 33.4530,
-    lng: -111.9450,
-    bestSeason: 'Year-round',
-    highlights: [
-      'Flat, scenic loop through Papago Park',
-      'Great views of the distinctive red sandstone buttes',
-      'Perfect for families, strollers, and casual walks',
-      'Close to Hole in the Rock and other attractions'
+    fee: "Free",
+    trailheadAddress: "West Park Drive, Papago Park, Phoenix, AZ 85008",
+    bestSeason: "October through May",
+    lead: "A nearly level circuit around the red buttes on the western side of Papago Park, good for a short walk near the airport.",
+    body: [
+      "If you have two hours before a flight, this is a better use of them than the terminal. The loop runs around a pair of sandstone buttes on wide desert paths, with Camelback Mountain to the north and planes going over at regular intervals.",
+      "The rock is full of holes, and birds nest in many of them. Runners and dog walkers from the neighborhood are here every morning. The ground is easy enough for older children on bicycles."
     ],
-    nearbyTrailSlugs: ['papago-hole-in-rock', 'camelback-echo-canyon', 'south-mountain-mormon'],
-    description: `The Double Butte Loop is Papago Park's best walking trail and offers a relaxed, scenic loop around two of the park's signature red sandstone buttes. This is the trail you recommend to friends visiting Phoenix who want to experience the beauty of the Sonoran Desert without any of the intensity that defines most Valley hikes. It is flat, well-maintained, and surrounded by some of the most photogenic geology in the metro area.
-
-The loop circles around the two large buttes that give the trail its name. These sandstone formations rise several hundred feet above the desert floor and display beautiful layers of red, orange, and tan sedimentary rock. The conglomerate sandstone contains rounded pebbles and cobbles cemented together, and you can see these textures clearly from the trail. The buttes are particularly stunning in the warm light of early morning or late afternoon when the colors intensify.
-
-Starting from the Papago Park parking area near the ramadas and picnic tables, the trail heads south and then curves around the western butte. The surface is mostly packed dirt and decomposed granite, flat enough for jogging strollers and wheelchairs in most sections. The path passes through typical lowland desert with creosote, palo verde, and scattered saguaros. During winter and spring, the area around the buttes can produce surprising wildflower displays after good rains.
-
-As you round the southern side of the loop, you get nice views of the surrounding area, including glimpses of Camelback Mountain to the northeast and the Phoenix skyline to the west. The trail weaves between the two buttes, offering different perspectives of their layered rock faces. Several informal side paths lead to the bases of the formations where you can get a closer look at the geology.
-
-The trail is popular with dog walkers, families with young children, joggers, and people simply looking for a pleasant outdoor stroll. On weekend mornings, it has a community feel with regular walkers greeting each other along the route. It is one of the few trails in the Phoenix area where the focus is purely on enjoyment rather than fitness.
-
-Practical information: parking is free and available in several lots throughout Papago Park. Restrooms are available near the ramadas. The trail is open from dawn to dusk. Because of the low elevation gain, this loop stays accessible even in summer for early morning outings, though you will want to finish before the heat builds. Combine it with a visit to Hole in the Rock, which is just a short walk from the trail, for a full Papago Park morning. The Desert Botanical Garden is also adjacent to the park and makes for a wonderful addition to a day exploring this area. This is entry-level desert hiking at its finest.`
+    tips: [
+      "There are no markers where the loop meets other paths at the start. Keep the buttes on the same side of you the whole way.",
+      "There is very little shade."
+    ],
+    nearbyTrailSlugs: [
+      "camelback-echo-canyon",
+      "south-mountain-mormon",
+      "piestewa-peak",
+      "toms-thumb"
+    ]
   },
   {
     slug: 'lookout-mountain',
-    name: 'Lookout Mountain Summit Trail',
-    region: 'Phoenix Metro',
-    distance: '1.2 miles round trip',
-    elevationGain: '500 ft',
-    difficulty: 'Moderate',
-    estimatedTime: '45 min-1 hour',
+    name: "Lookout Mountain Summit Trail",
+    region: "Phoenix Metro",
+    distance: "About 1 mile round trip",
+    elevationGain: "475 ft",
+    difficulty: "Moderate",
+    estimatedTime: "45 minutes to 1 hour",
     dogFriendly: true,
-    feeRequired: false,
-    feeAmount: null,
-    trailheadAddress: '15800 N 16th St, Phoenix, AZ 85022',
-    lat: 33.5810,
-    lng: -112.0480,
-    bestSeason: 'October through May',
-    highlights: [
-      'Quick but rewarding summit hike',
-      'Excellent views of north Phoenix and the Valley',
-      'Less crowded alternative to Piestewa Peak',
-      'Dog-friendly with a moderate challenge'
+    fee: "Free",
+    trailheadAddress: "15600 N 16th St, Phoenix, AZ 85022",
+    bestSeason: "October through April",
+    lead: "A short, steep neighborhood climb in north Phoenix that gives you a summit without the crowds on Camelback.",
+    body: [
+      "Half a mile of loose, rocky path goes straight at the mountain and reaches the top before you have settled into a rhythm. The last hundred yards need care, and hands. From the summit you look south across the Phoenix Mountains and north to the open country beyond the freeway.",
+      "It makes a good first test for anyone wondering whether to try something bigger. A longer and much flatter path goes around the base of the mountain, and that is the better choice with a dog on a warm day."
     ],
-    nearbyTrailSlugs: ['piestewa-peak', 'thunderbird-h3', 'camelback-echo-canyon'],
-    description: `Lookout Mountain is one of the best-kept secrets in the Phoenix hiking scene. Tucked into a north Phoenix neighborhood near the intersection of 16th Street and Thunderbird Road, this compact summit trail delivers big views for a modest investment of time and energy. It is the perfect trail for a quick morning workout or an introduction to Phoenix summit hiking without the crowds and intensity of Camelback or Piestewa.
-
-The trailhead has a small parking lot that fills up on weekend mornings but is rarely a problem on weekdays. From the lot, the trail heads directly uphill with little preamble. The path is rocky and somewhat steep from the start, climbing through desert terrain dotted with saguaros, chollas, and brittlebush. The footing is a mix of packed dirt and loose rock, so sturdy shoes are recommended.
-
-Within the first quarter mile, you gain enough elevation to see over the surrounding neighborhoods, and the views start to open up. The trail follows a series of switchbacks that keep the grade manageable, though there are a few steeper sections where the path goes more directly up the hillside. The total elevation gain of 500 feet packed into just over half a mile means this trail is steeper than it might sound on paper.
-
-At the summit, you are rewarded with surprisingly expansive views for a mountain that sits at a relatively modest elevation. To the south, the Phoenix skyline and South Mountain are clearly visible. Camelback Mountain and Piestewa Peak rise to the southeast, and on clear days you can see the Superstition Mountains and the Mazatzal Mountains on the distant horizon. To the north, the expanse of suburban development gives way to the raw desert of the Sonoran Preserve.
-
-What makes Lookout Mountain special is its local neighborhood feel. You will encounter regulars who hike it daily, walking their dogs and greeting fellow hikers by name. It has none of the tourist energy of Camelback and instead feels like a community gathering place that happens to sit on top of a mountain.
-
-Dogs are welcome on leash, and the trail sees plenty of four-legged hikers. The trail is short enough that water requirements are minimal, but you should still carry some, especially in warmer months. There is no shade on the route, so plan your timing accordingly. The descent requires some care on the rocky sections, particularly if you are hiking in the early morning before full daylight. For anyone staying in north Phoenix who wants a satisfying hike without driving across town, Lookout Mountain is an outstanding choice. Pair it with breakfast at one of the nearby restaurants on Greenway Parkway for a perfect morning.`
+    tips: [
+      "The surface is loose. Wear shoes with real tread.",
+      "North Mountain Park nearby is closed for renovation until early 2028, so this trailhead may be busier than usual."
+    ],
+    nearbyTrailSlugs: [
+      "thunderbird-h3",
+      "camelback-echo-canyon",
+      "toms-thumb",
+      "pinnacle-peak"
+    ]
   },
   {
     slug: 'sunrise-peak',
-    name: 'Sunrise Trail to Sunrise Peak',
-    region: 'Phoenix Metro',
-    distance: '4.2 miles round trip',
-    elevationGain: '1,340 ft',
-    difficulty: 'Hard',
-    estimatedTime: '2.5-3.5 hours',
-    dogFriendly: false,
-    feeRequired: false,
-    feeAmount: null,
-    trailheadAddress: '15000 N Fountain Hills Blvd, Fountain Hills, AZ 85268',
-    lat: 33.6117,
-    lng: -111.7174,
-    bestSeason: 'October through April',
-    highlights: [
-      'Highest point in the McDowell Mountains',
-      'Sweeping views of Fountain Hills, Verde River, and Four Peaks',
-      'Remote feel despite proximity to civilization',
-      'Challenging climb with varied terrain'
+    name: "Sunrise Trail to Sunrise Peak",
+    region: "Phoenix Metro",
+    distance: "About 4 miles round trip",
+    elevationGain: "About 1,200 ft",
+    difficulty: "Hard",
+    estimatedTime: "2.5 to 3.5 hours",
+    dogFriendly: true,
+    fee: "Free",
+    trailheadAddress: "12101 N 145th Way, Scottsdale, AZ 85259",
+    bestSeason: "October through April",
+    lead: "A steady climb up the southern end of the McDowell Mountains to a rounded summit with a view in every direction.",
+    body: [
+      "The trail wastes no time on flat ground. It zigzags up a dry hillside from a small trailhead at the eastern end of Via Linda, and with each turn more of the Valley appears behind you. Near the top a short spur leaves the main trail and climbs the last steep pitch to the summit.",
+      "From there you can see Fountain Hills and its fountain on one side, if it happens to be running, and Scottsdale on the other. The peak is just over 3,000 feet. Carry a jacket in winter, because the wind up there is colder than the parking lot suggests."
     ],
-    nearbyTrailSlugs: ['toms-thumb', 'pinnacle-peak', 'usery-wind-cave'],
-    description: `Sunrise Peak sits at 3,994 feet and stands as the highest point in the McDowell Mountains. Reaching it via the Sunrise Trail is one of the most rewarding and underrated summit hikes in the greater Phoenix area. While the trail is well-known among local hiking enthusiasts, it sees a fraction of the traffic that Camelback and Piestewa receive, giving it a quieter, more wilderness-like feel.
-
-The trailhead is located on the east side of the McDowell Mountains, accessed from Fountain Hills. Parking is available in a dirt lot that can hold roughly 20 cars. From here, the trail begins with a gradual ascent through classic Sonoran Desert terrain. Saguaros, palo verde trees, jojoba, and various cholla species populate the lower slopes. In spring following a wet winter, this area produces exceptional wildflower displays with fields of poppies, lupine, and desert marigold.
-
-The first mile gains elevation slowly as the trail winds along the base of the mountains. You cross a few sandy wash areas before the path begins to climb more steeply. By the mile-and-a-half mark, you are gaining elevation quickly through a series of switchbacks on rocky terrain. The vegetation shifts as you climb, with more agave and sotol appearing among the rocks. The trail becomes narrower and more rugged, with sections of loose rock that require careful foot placement.
-
-The final push to the summit is the steepest section, with tight switchbacks climbing through a rocky corridor. Sections here are steep enough that some hikers use their hands for balance. The rock is primarily granite and metamorphic, and the formations become increasingly dramatic as you near the top.
-
-From the summit, the views are extraordinary. To the east, the Verde River valley stretches toward the Mazatzal Mountains. Four Peaks, one of central Arizona's most recognizable landmarks, rises prominently to the northeast. Fountain Hills and its famous fountain are visible directly below to the east, and on clear days you can see the red rocks of Sedona to the north. Looking west across the Valley, the entire Phoenix metro area unfolds before you, with the White Tank Mountains and Sierra Estrella forming the western and southern horizons.
-
-Key advice: this trail is fully exposed with zero shade. In the warmer months, the eastern exposure means the trail bakes in morning sun. Start early and bring at least two liters of water. The trail is not well-suited for dogs despite being technically outside the no-dogs area because the terrain is rough on paws and there is no water available. Cell service can be spotty on the east side of the mountain, so let someone know your plans. The hike back down is hard on the knees due to the sustained grade, so trekking poles are a smart addition to your pack.`
+    tips: [
+      "The whole route faces the sun. Start early even in spring.",
+      "Dogs must be on a leash."
+    ],
+    nearbyTrailSlugs: [
+      "pinnacle-peak",
+      "usery-wind-cave",
+      "camelback-echo-canyon",
+      "piestewa-peak"
+    ]
   },
   {
     slug: 'lost-dog-wash',
-    name: 'Lost Dog Wash Trail',
-    region: 'Phoenix Metro',
-    distance: '4.6 miles round trip',
-    elevationGain: '350 ft',
-    difficulty: 'Easy to Moderate',
-    estimatedTime: '1.5-2 hours',
+    name: "Lost Dog Wash and Taliesin Overlook",
+    region: "Phoenix Metro",
+    distance: "About 4 miles round trip",
+    elevationGain: "About 400 ft",
+    difficulty: "Easy to Moderate",
+    estimatedTime: "2 hours",
     dogFriendly: true,
-    feeRequired: false,
-    feeAmount: null,
-    trailheadAddress: '12601 N 124th St, Scottsdale, AZ 85259',
-    lat: 33.5742,
-    lng: -111.8100,
-    bestSeason: 'Year-round (early morning in summer)',
-    highlights: [
-      'Namesake trail beloved by Scottsdale dog owners',
-      'Beautiful wash crossings and desert scenery',
-      'Connects to extensive preserve trail network',
-      'Gentle terrain suitable for all fitness levels'
+    fee: "Free",
+    trailheadAddress: "12601 N 124th St, Scottsdale, AZ 85259",
+    bestSeason: "October through April",
+    lead: "A gentle walk into the McDowell foothills, ending at an overlook above Frank Lloyd Wright’s Taliesin West.",
+    body: [
+      "The path rises so gradually that you barely register it. It crosses a couple of sandy washes, goes in among saguaros and palo verdes, and comes out at a low ridge with a bench and a wide view to the west. Taliesin West is below, half hidden, which is how Wright wanted it.",
+      "Because the grade is easy, this is one of the more sociable trails in the preserve, with strollers of the walking kind and plenty of dogs. To make a longer morning of it, come back by the Ringtail Trail."
     ],
-    nearbyTrailSlugs: ['gateway-loop', 'toms-thumb', 'browns-ranch'],
-    description: `Lost Dog Wash Trail is one of the most beloved trails in the McDowell Sonoran Preserve and has a devoted following among Scottsdale residents, particularly those with dogs. The trail earns its popularity through a combination of accessible terrain, beautiful desert scenery, and a well-designed trailhead that makes every visit comfortable and convenient.
-
-The Lost Dog Wash Trailhead features a large parking lot, clean restrooms, drinking water, and waste bag stations. It is one of the better-equipped trailheads in the preserve system and accommodates the heavy traffic this trail receives. From the parking area, the trail heads north into the preserve along the edge of its namesake wash.
-
-The first section of the trail is wide and gently graded, following the wash through a corridor of palo verde and mesquite trees. The sandy wash bottom is visible alongside the trail, and after rainstorms you might find small pools of water here. The vegetation is lush by desert standards, with mature saguaros standing like sentinels along the ridgelines and brittlebush adding splashes of yellow during the spring bloom season.
-
-As you progress northward, the trail begins to gain elevation gradually. The terrain becomes slightly rockier but remains well-maintained and easy to follow. Views of the McDowell Mountains grow more impressive as you climb, with the rugged granite peaks providing a dramatic backdrop. The preserve feels expansive here, and the sounds of suburban Scottsdale fade behind you.
-
-The turnaround point for most hikers is where Lost Dog Wash Trail meets the junction with other preserve trails, roughly 2.3 miles from the trailhead. From this junction, you can extend your hike by connecting to the Sunrise Trail, Prospector Trail, or the network of paths that lead deeper into the preserve. The junction area sits on slightly higher ground and offers nice views back toward the Valley.
-
-What makes this trail special is its community. On any given morning, you will encounter a steady stream of dog walkers, joggers, families with kids, and retirees enjoying the desert air. The trail has a welcoming, friendly atmosphere that reflects the neighborhood it serves. Dogs of every breed and size are out in force, all on leash as required by preserve rules.
-
-For those with dogs, this is truly one of the best options in the metro area. The terrain is gentle on paws, the trail is wide enough to pass other groups comfortably, and there are enough interesting smells and sights to keep your dog engaged the entire way. Just bring extra water for your companion, as there is no reliable water source on the trail.
-
-Parking fills up on weekend mornings during peak season, but the lot is large enough that extreme waits are uncommon. If you find it full, the Gateway Trailhead is a short drive away and offers access to the same trail network.`
+    tips: [
+      "Sunset from the overlook is excellent. Bring a headlamp for the walk down, and note that the preserve closes at dark.",
+      "There are restrooms and water at the trailhead."
+    ],
+    nearbyTrailSlugs: [
+      "camelback-echo-canyon",
+      "piestewa-peak",
+      "pinnacle-peak",
+      "south-mountain-mormon"
+    ]
   },
   {
     slug: 'usery-wind-cave',
-    name: 'Wind Cave Trail at Usery Mountain',
-    region: 'Phoenix Metro',
-    distance: '3.2 miles round trip',
-    elevationGain: '800 ft',
-    difficulty: 'Moderate',
-    estimatedTime: '1.5-2.5 hours',
+    name: "Wind Cave Trail, Usery Mountain",
+    region: "Phoenix Metro",
+    distance: "About 3 miles round trip",
+    elevationGain: "About 800 ft",
+    difficulty: "Moderate",
+    estimatedTime: "2 hours",
     dogFriendly: true,
-    feeRequired: true,
-    feeAmount: '$7 per vehicle',
-    trailheadAddress: '3939 N Usery Pass Rd, Mesa, AZ 85207',
-    lat: 33.4770,
-    lng: -111.5990,
-    bestSeason: 'October through May',
-    highlights: [
-      'Natural wind cave with panoramic views',
-      'Excellent saguaro cactus forest',
-      'Great wildflower hike in spring',
-      'Fun destination suitable for motivated beginners'
+    fee: "$10 per vehicle",
+    trailheadAddress: "3939 N Usery Pass Rd, Mesa, AZ 85207",
+    bestSeason: "October through April",
+    lead: "The most popular walk in Usery Mountain Regional Park climbs Pass Mountain to a shallow alcove below a band of pale rock.",
+    body: [
+      "A light-colored stripe runs across the face of Pass Mountain, visible from much of Mesa, and the trail goes up to it. The lower half is an easy approach through cholla. The upper half is steeper and rockier, with switchbacks that swing out to views over the East Valley.",
+      "The cave is more of an overhang, perhaps ten feet high, but the shade is real and so is the view. Water seeps from the ceiling in places and keeps a few plants alive. Most people have a snack and turn around here."
     ],
-    nearbyTrailSlugs: ['pass-mountain', 'peralta-fremont-saddle', 'sunrise-peak'],
-    description: `Wind Cave Trail at Usery Mountain Regional Park is one of the east Valley's most popular hikes and delivers hikers to a stunning natural alcove carved into the face of Pass Mountain. The cave itself is not a true cave but rather a large wind-sculpted overhang in the volcanic tuff that creates a shaded alcove with sweeping views of the Valley below. It is a fantastic destination that rewards the moderate effort required to reach it.
-
-The trail begins from the Wind Cave Trailhead within the park, where there is ample parking, restrooms, and water. A $7 per vehicle fee is collected at the park entrance, and the park has set hours, so check the current schedule before visiting. From the trailhead, the path crosses a flat area before beginning its steady climb up the western face of Pass Mountain.
-
-The lower portion of the trail passes through one of the densest saguaro forests in the Phoenix metro area. These are not scattered, occasional saguaros. They are everywhere, standing in thick groves on both sides of the trail. In spring, when the saguaros bloom with white flowers at their tips and the hillsides are carpeted with Mexican gold poppies, this trail is among the most beautiful hikes in Arizona. If you time your visit for a good wildflower year, usually late March through mid-April, the display is genuinely world-class.
-
-As you climb, the trail transitions from packed dirt to rockier terrain with some steep sections. The switchbacks are well-designed and the path is clearly marked, but the sustained climbing will get your heart rate up. About halfway, you pass through a transitional zone where the saguaros thin out and the darker volcanic rock of Pass Mountain becomes more prominent.
-
-The wind cave itself sits at roughly the 1.6-mile mark. You round a final bend and the alcove opens up before you, a large overhang maybe 30 feet deep and 50 feet wide, carved by wind erosion over millions of years. Inside, you feel the breeze that gives the cave its name flowing through the opening. The views from the cave are spectacular, stretching across the entire east Valley to the distant Superstition Mountains, with the sprawl of Mesa and Apache Junction far below.
-
-Tips from a frequent visitor: arrive early on weekends, as this trail gets crowded. The parking lot can fill by 9 AM during peak season. Bring at least a liter of water per person and snacks if you plan to spend time at the cave. Dogs are allowed on leash but the rocky upper sections can be tough on their pads. The descent is harder on your knees than the ascent, so take your time coming back down. If you want to extend your day, the Pass Mountain Trail starts from the same area and offers a longer, easier loop around the base of the mountain.`
+    tips: [
+      "Bees live in the rock near the cave. Leave food packed away, and go back down if they seem agitated.",
+      "A rough, unmaintained route continues to the top. It is only for experienced hikers."
+    ],
+    nearbyTrailSlugs: [
+      "peralta-fremont-saddle",
+      "sunrise-peak",
+      "camelback-echo-canyon",
+      "piestewa-peak"
+    ]
   },
   {
     slug: 'peralta-fremont-saddle',
-    name: 'Peralta Trail to Fremont Saddle',
-    region: 'Phoenix Metro',
-    distance: '5.8 miles round trip',
-    elevationGain: '1,500 ft',
-    difficulty: 'Moderate to Hard',
-    estimatedTime: '3-5 hours',
+    name: "Peralta Trail to Fremont Saddle",
+    region: "Phoenix Metro",
+    distance: "About 5 miles round trip",
+    elevationGain: "About 1,400 ft",
+    difficulty: "Moderate to Hard",
+    estimatedTime: "3 to 4 hours",
     dogFriendly: true,
-    feeRequired: false,
-    feeAmount: null,
-    trailheadAddress: 'Peralta Rd, Gold Canyon, AZ 85118 (unpaved last 8 miles)',
-    lat: 33.3970,
-    lng: -111.3480,
-    bestSeason: 'October through April',
-    highlights: [
-      'Face-to-face view of Weaver\'s Needle',
-      'Gateway to the legendary Superstition Wilderness',
-      'Rich mining history and Lost Dutchman lore',
-      'Dramatic canyon scenery with towering cliff walls'
+    fee: "Free",
+    trailheadAddress: "Peralta Trailhead, Peralta Rd, Gold Canyon, AZ 85118",
+    bestSeason: "October through April",
+    lead: "A canyon walk in the Superstition Mountains with the view held back until the last step, when Weavers Needle appears all at once.",
+    body: [
+      "The trail follows a canyon full of odd stone columns, crossing the streambed several times as it climbs. There is some shade from oaks and cliffs in the early part, which is rare in these mountains. Higher up the path crosses bare rock, and then you walk through a gap at Fremont Saddle and there it is.",
+      "Weavers Needle is a thousand-foot spire of volcanic rock, and it is tied to the story of the Lost Dutchman’s gold, which people have been searching for since the 1890s. Several have died doing it. The treasure most visitors come home with is a photograph."
     ],
-    nearbyTrailSlugs: ['flatiron-siphon-draw', 'usery-wind-cave', 'pass-mountain'],
-    description: `The Peralta Trail to Fremont Saddle is the classic introduction to the Superstition Mountains and culminates with one of the most iconic views in all of Arizona: the towering volcanic spire of Weaver's Needle framed by rugged canyon walls. This hike has been drawing people into the Superstitions for generations, and the view from Fremont Saddle is the reason the Lost Dutchman's Gold Mine legend has captured so many imaginations.
-
-Getting to the trailhead requires a drive down Peralta Road, which is unpaved for the last eight miles. The road is typically passable in a passenger car when dry, but it can develop washboard ruts and potholes. Take it slow. The parking area at the end of the road is a large dirt lot, and on peak-season weekends it fills completely. Arrive before 8 AM on Saturdays and Sundays between November and March, or you will likely be turned away.
-
-From the trailhead, the path follows Peralta Canyon upstream through a beautiful desert landscape. The canyon walls rise hundreds of feet on either side, composed of volcanic tuff and breccia that display remarkable colors and textures. The first mile is relatively gentle, following the wash bottom with several crossings over sandy areas. Saguaros, jojoba, and various cholla species fill the canyon floor.
-
-As you move deeper into the canyon, the trail begins to climb more aggressively. The switchbacks are rocky and the footing can be loose in places. You pass through areas shaded by canyon walls where the temperature drops noticeably. After heavy rains, you may encounter small water flows in the canyon, and the entire area takes on a greener, more lush appearance.
-
-The final approach to Fremont Saddle is the steepest section, with tight switchbacks ascending through increasingly dramatic rock formations. When you crest the saddle, Weaver's Needle explodes into view directly in front of you. This 4,553-foot volcanic plug rises sharply from the surrounding ridges, and seeing it for the first time from this vantage point is genuinely breathtaking. Many hikers sit on the rocks at the saddle for a long while, eating lunch and absorbing the scenery.
-
-The Superstitions are rich with history and legend. The tale of the Lost Dutchman's Gold Mine, supposedly hidden somewhere in these mountains, has fueled treasure hunts and expeditions for over a century. Whether you believe the stories or not, there is an undeniable mystique to these mountains that you feel on the trail.
-
-Safety notes: bring plenty of water, at least two liters per person. The trail is exposed and can be brutally hot outside the cooler months. Rattlesnakes are common in the warmer months, so watch where you step and where you place your hands on rocks. Cell service is unreliable in the canyon. Dogs are allowed but the rocky terrain and heat make it a tough outing for many dogs. This is a Tonto National Forest trail, and while there is currently no fee, conditions and policies can change, so check current information before heading out.`
+    tips: [
+      "The last miles to the trailhead are unpaved. An ordinary car can usually manage in dry weather.",
+      "There is no water. Sign the log book at the start."
+    ],
+    nearbyTrailSlugs: [
+      "flatiron-siphon-draw",
+      "camelback-echo-canyon",
+      "piestewa-peak",
+      "toms-thumb"
+    ]
   },
   {
     slug: 'flatiron-siphon-draw',
-    name: 'Flatiron via Siphon Draw Trail',
-    region: 'Phoenix Metro',
-    distance: '5.6 miles round trip',
-    elevationGain: '2,840 ft',
-    difficulty: 'Very Hard',
-    estimatedTime: '5-7 hours',
+    name: "Siphon Draw Trail to the Flatiron",
+    region: "Phoenix Metro",
+    distance: "About 6 miles round trip",
+    elevationGain: "About 2,800 ft",
+    difficulty: "Very Hard",
+    estimatedTime: "5 to 7 hours",
     dogFriendly: false,
-    feeRequired: true,
-    feeAmount: '$7 per vehicle',
-    trailheadAddress: 'Lost Dutchman State Park, 6109 N Apache Trail, Apache Junction, AZ 85119',
-    lat: 33.3870,
-    lng: -111.4830,
-    bestSeason: 'November through March',
-    highlights: [
-      'One of the most challenging hikes in the Phoenix area',
-      'Flat summit platform with jaw-dropping 360 views',
-      'Boulder scrambling and route-finding adventure',
-      'Bragging rights among local hikers'
+    dogNote: "Leashed dogs may go as far as the basin, but the scramble above it is no place for one.",
+    fee: "$10 for one person in a vehicle, $20 for two to four",
+    trailheadAddress: "Lost Dutchman State Park, 6109 N Apache Trl, Apache Junction, AZ 85119",
+    bestSeason: "November through March",
+    lead: "One of the toughest day hikes near Phoenix goes up a chute in the front of the Superstitions to a flat prow of rock high above the desert.",
+    body: [
+      "The first two miles are a real trail, leading from the campground into a smooth stone basin that sometimes has a trickle of a waterfall. Many people stop there and have had an excellent day. Beyond it there is no maintained path. White dots lead up a steep gully of boulders and loose rock, and near the top is a wall about ten feet high that has to be climbed.",
+      "Then you walk out onto the Flatiron, and the ground simply ends. The campground is a few pale specks nearly 3,000 feet below. Coming down takes about as long as going up and demands more attention."
     ],
-    nearbyTrailSlugs: ['peralta-fremont-saddle', 'usery-wind-cave', 'pass-mountain'],
-    description: `The Flatiron is the ultimate test piece for Phoenix-area hikers. This punishing climb up the western face of the Superstition Mountains takes you to a flat-topped summit platform at 4,861 feet that offers some of the most spectacular views in southern Arizona. It is not a casual outing. This hike demands solid fitness, scrambling ability, route-finding skills, and respect for the mountain. Rescue helicopters fly missions here regularly, and that should tell you something about the seriousness of this trail.
-
-The hike begins in Lost Dutchman State Park, where you pay a $7 vehicle fee at the entrance. From the Siphon Draw Trailhead, the first mile follows a well-defined path through beautiful Sonoran Desert with thick saguaro forests and views of the imposing western face of the Superstitions rising ahead of you. This opening stretch is almost deceptively pleasant.
-
-At roughly the one-mile mark, you enter Siphon Draw, a rocky drainage that climbs steeply into the mountains. This is where the trail gets serious. You scramble up the boulder-strewn wash, navigating over and around large rocks. After significant rain, a seasonal waterfall flows over a pour-off here, which is a stunning sight but also means the rock is slippery. The pour-off area requires a short but exposed scramble up a rock face. This is the section where many hikers decide to turn around, and there is no shame in that decision.
-
-Above the pour-off, the trail becomes less defined. You follow cairns and worn paths through a steep, rocky basin. The vegetation transitions from desert scrub to chaparral with manzanita, scrub oak, and mountain mahogany. The route-finding here is the crux for many hikers. Multiple use paths branch off in different directions, and taking a wrong line can lead to dangerous dead ends on loose rock. If you lose the cairns, backtrack until you find them again.
-
-The final 500 feet of elevation gain to the summit involves Class 3 scrambling over large boulders and steep rock faces. You will use your hands constantly. Some sections feel more like rock climbing than hiking. When you finally pull yourself onto the flat summit platform, the sense of accomplishment is immense. The Flatiron's top is a surprisingly large, flat expanse of rock with views extending in every direction. Phoenix sprawls to the west, Weaver's Needle rises to the east, and the rugged interior of the Superstition Wilderness unfolds to the north.
-
-Critical safety advice: start this hike at first light. You need every minute of daylight, especially in the shorter days of winter. Bring at least three liters of water, food, a headlamp (in case you are slower than expected), and layers for the cooler temperatures at the top. Wear shoes with aggressive grip. Do not attempt this hike if rain is in the forecast, as the rock becomes treacherous when wet. Tell someone your plan and expected return time. This hike is not suitable for children or inexperienced hikers regardless of their fitness level. The scrambling sections are exposed and a fall could be fatal.`
+    tips: [
+      "Rescues are common. Carry at least three liters of water, start at opening time and set an hour at which you will turn back.",
+      "Wear gloves if you have them. The rock in the gully is sharp and you will be holding on to it."
+    ],
+    alert: "A detour around construction near the start of the trail has been reported. Call the park at 480-982-4485 before you set out.",
+    nearbyTrailSlugs: [
+      "peralta-fremont-saddle",
+      "camelback-echo-canyon",
+      "piestewa-peak",
+      "toms-thumb"
+    ]
   },
   {
     slug: 'pass-mountain',
-    name: 'Pass Mountain Trail',
-    region: 'Phoenix Metro',
-    distance: '7.4 miles',
-    elevationGain: '200 ft',
-    difficulty: 'Easy',
-    estimatedTime: '2.5-3.5 hours',
+    name: "Pass Mountain Loop",
+    region: "Phoenix Metro",
+    distance: "About 7.5 mile loop",
+    elevationGain: "About 1,000 ft",
+    difficulty: "Moderate",
+    estimatedTime: "3 to 4 hours",
     dogFriendly: true,
-    feeRequired: true,
-    feeAmount: '$7 per vehicle',
-    trailheadAddress: '3939 N Usery Pass Rd, Mesa, AZ 85207',
-    lat: 33.4780,
-    lng: -111.5960,
-    bestSeason: 'October through April',
-    highlights: [
-      'Long flat loop around the base of Pass Mountain',
-      'Excellent saguaro forest throughout',
-      'Great trail running route',
-      'Solitude on the backside of the mountain'
+    fee: "$10 per vehicle",
+    trailheadAddress: "3939 N Usery Pass Rd, Mesa, AZ 85207",
+    bestSeason: "November through March",
+    lead: "A long circuit of the mountain behind Usery park, with city on one side and what looks like untouched desert on the other.",
+    body: [
+      "The two halves of this loop feel like different hikes. The western side is a rolling path through dense cactus within sight of Mesa. Then you round the northern end, enter the Tonto National Forest and lose the city completely. In its place are the Goldfield Mountains, Four Peaks and mile after mile of open country.",
+      "Going clockwise puts most of the climbing in the first half and saves the best views for the middle. The trail on the back side is narrow and crosses steep slopes, though it is never difficult."
     ],
-    nearbyTrailSlugs: ['usery-wind-cave', 'peralta-fremont-saddle', 'flatiron-siphon-draw'],
-    description: `Pass Mountain Trail is a long, mellow loop that circles the entire base of Pass Mountain within Usery Mountain Regional Park. At 7.4 miles with minimal elevation change, it is the polar opposite of the intense summit hikes that dominate the Phoenix hiking scene. This is the trail you choose when you want distance and solitude without the physical punishment of a steep climb. It is also one of the best trail running routes in the east Valley.
-
-The trail can be accessed from several points within the park, but most people start from the Wind Cave Trailhead area. Heading clockwise, the first portion follows a wide, well-graded path through open desert. You pass through extensive saguaro forests that are genuinely impressive in their density. The saguaros here range from small, single-armed youngsters to towering multi-armed giants that have stood in this spot for 150 years or more.
-
-As you round the southern side of the mountain, the trail enters a quieter zone that sees far less foot traffic. This backside section is where Pass Mountain reveals its wilder character. The Superstition Mountains loom to the east, and the landscape feels noticeably more remote. You are essentially walking through the transition zone between suburban Mesa and true wilderness. Keep your eyes open for wildlife along this stretch. Mule deer are common, coyotes are frequently spotted in the early morning, and the diverse bird population includes cactus wrens, Gila woodpeckers, and the occasional Harris's hawk hunting in groups.
-
-The eastern and northern portions of the loop offer views that most visitors to the park never see. The volcanic rock of Pass Mountain shows different faces as you circle it, from smooth tuff walls to rugged, craggy outcroppings. Several dry washes cross the trail, and after rainfall these areas can show evidence of water flow with smoothed rocks and deposited sand.
-
-The trail surface varies between packed dirt, decomposed granite, and some rocky sections, but nothing technical. The minimal elevation gain means this is essentially a flat walk, with only gentle undulations as the path crosses washes and small ridges.
-
-Practical considerations: the $7 park entry fee applies. Bring more water than you would for a typical easy hike because the distance adds up. Two liters per person is a good minimum. There is very little shade on the entire loop, so sun protection is essential. Dogs are welcome on leash and will enjoy the varied smells and terrain. Mountain bikers share the trail, particularly on the eastern sections, so stay alert for approaching cyclists.
-
-This is an excellent hike for people who want a longer desert experience without the crowds of more popular trails. On weekday mornings, you may complete the entire backside of the loop without seeing another person. Pair it with the short Wind Cave Trail for a full day of hiking in the park.`
+    tips: [
+      "There is no water after the trailhead.",
+      "After a wet winter, March brings good wildflowers on the eastern side."
+    ],
+    nearbyTrailSlugs: [
+      "peralta-fremont-saddle",
+      "camelback-echo-canyon",
+      "piestewa-peak",
+      "toms-thumb"
+    ]
   },
   {
     slug: 'white-tank-waterfall',
-    name: 'White Tank Waterfall Trail',
-    region: 'Phoenix Metro',
-    distance: '1.8 miles round trip',
-    elevationGain: '100 ft',
-    difficulty: 'Easy',
-    estimatedTime: '45 min-1 hour',
+    name: "Waterfall Trail, White Tank Mountains",
+    region: "Phoenix Metro",
+    distance: "About 2 miles round trip",
+    elevationGain: "About 250 ft",
+    difficulty: "Easy",
+    estimatedTime: "1 hour",
     dogFriendly: true,
-    feeRequired: true,
-    feeAmount: '$7 per vehicle',
-    trailheadAddress: 'White Tank Mountain Regional Park, 20304 W White Tank Mountain Rd, Waddell, AZ 85355',
-    lat: 33.5750,
-    lng: -112.5340,
-    bestSeason: 'November through March (for waterfall)',
-    highlights: [
-      'Seasonal waterfall in the White Tank Mountains',
-      'Ancient Hohokam petroglyphs along the trail',
-      'Flat, family-friendly path through a beautiful canyon',
-      'Best after winter rainstorms'
+    fee: "$10 per vehicle",
+    trailheadAddress: "20304 W White Tank Mountain Rd, Waddell, AZ 85355",
+    bestSeason: "November through March",
+    lead: "An easy path past ancient rock carvings to a dark, narrow canyon that has a waterfall for a few days each year.",
+    body: [
+      "The first half mile is smooth and barrier-free, and it leads to the best part. At Petroglyph Plaza a group of dark boulders is covered with figures, spirals and animals cut by people who lived here many centuries ago. Take your time, because more of them appear the longer you look.",
+      "After that the path becomes rocky and enters a slot in the mountain where the walls close in and the temperature drops. For most of the year the pool at the end is dry or nearly so. Within a day or two of a good rain, water comes down the cliff, and everyone in the West Valley seems to know it."
     ],
-    nearbyTrailSlugs: ['estrella-competitive', 'victory-steps-verrado', 'thunderbird-h3'],
-    description: `The Waterfall Trail in White Tank Mountain Regional Park is a gem on the far west side of the Valley that combines easy hiking with cultural history and, when conditions are right, a beautiful seasonal waterfall. This short trail is perfect for families, beginners, and anyone looking for a relaxed desert outing with a worthwhile destination.
-
-White Tank Mountain Regional Park covers nearly 30,000 acres on the western edge of the metro area. The drive out here takes you past the rapidly growing communities of Surprise and Waddell into the rugged White Tank Mountains, which are named for the natural rock pools, or "tanks," that collect rainwater in the granite formations. A $7 vehicle fee is collected at the park entrance.
-
-The Waterfall Trail begins from the well-marked trailhead at the end of the road in the Waterfall Canyon area. The path is wide, mostly flat, and follows a sandy wash into a narrow canyon. The trail surface is packed dirt with some rocky sections, but nothing that would trouble anyone wearing basic athletic shoes. Interpretive signs along the route provide information about the desert plants and geology.
-
-The real treasure along this trail is the collection of Hohokam petroglyphs etched into the dark rock surfaces on both sides of the canyon. These rock carvings were created between 500 and 1,500 years ago by the Hohokam people who lived in the Salt River Valley. The petroglyphs depict animals, geometric patterns, and figures whose meanings are still studied and debated by archaeologists. They are clearly visible from the trail and marked with informational plaques. Please stay on the trail and never touch the petroglyphs.
-
-At the end of the trail, you reach the waterfall area, a pour-off point where water cascades over a rock face after significant rainfall. The waterfall is seasonal and entirely dependent on recent precipitation. After a good winter storm, it can be a surprisingly impressive flow that fills the pool below with clear, cold water. During dry periods, you will find only damp rock or a dry cliff face. If seeing the waterfall is your primary goal, check recent weather patterns and call the park before visiting.
-
-Even without flowing water, the canyon terminus is a beautiful spot. The rock walls rise steeply around you, creating a natural amphitheater effect. The white granite that gives the mountains their name is visible in the rock faces, contrasting with the darker volcanic rock.
-
-Practical tips: the park is a 45-minute drive from central Phoenix, so factor in travel time. Bring snacks and water for the drive and the hike. The trail is popular with families on weekends but rarely feels crowded given the park's distance from the urban core. Dogs on leash are welcome. If you have time after the waterfall hike, explore some of the park's other trails. The Goat Camp Trail offers more challenging terrain deeper into the mountains for those seeking a longer adventure.`
+    tips: [
+      "Come on the day after heavy rain, never during it.",
+      "Do not touch the petroglyphs. Oil from hands damages the surface."
+    ],
+    nearbyTrailSlugs: [
+      "estrella-competitive",
+      "victory-steps-verrado",
+      "thunderbird-h3",
+      "camelback-echo-canyon"
+    ]
   },
   {
     slug: 'browns-ranch',
-    name: "Brown's Ranch Trail",
-    region: 'Phoenix Metro',
-    distance: '5.4 miles round trip',
-    elevationGain: '450 ft',
-    difficulty: 'Easy to Moderate',
-    estimatedTime: '2-2.5 hours',
+    name: "Brown’s Ranch and Brown’s Mountain",
+    region: "Phoenix Metro",
+    distance: "About 5.4 miles round trip",
+    elevationGain: "About 450 ft",
+    difficulty: "Easy to Moderate",
+    estimatedTime: "2.5 hours",
     dogFriendly: true,
-    feeRequired: false,
-    feeAmount: null,
-    trailheadAddress: '29000 N Alma School Pkwy, Scottsdale, AZ 85262',
-    lat: 33.7100,
-    lng: -111.8420,
-    bestSeason: 'Year-round (early morning in summer)',
-    highlights: [
-      'Northern gateway to the McDowell Sonoran Preserve',
-      'Pristine desert with less foot traffic',
-      'Excellent mountain biking and hiking coexistence',
-      'Beautiful views of the McDowell Mountains'
+    fee: "Free",
+    trailheadAddress: "30301 N Alma School Pkwy, Scottsdale, AZ 85262",
+    bestSeason: "October through April",
+    lead: "Broad old ranch roads and an optional small summit, in the flat northern half of the McDowell Sonoran Preserve.",
+    body: [
+      "Cattle grazed here until the 1970s, and the old roads they left behind make generous, easy trails through very healthy desert. You can walk side by side, which is less common than it sounds. Large saguaros, granite knobs and long views of the mountains keep it from being dull.",
+      "Brown’s Mountain, a dark, flat-topped hill, gives the walk a goal. A short path climbs about 300 feet to a saddle near the top. The network is large and every junction is signed and numbered, so it is simple to make the outing longer."
     ],
-    nearbyTrailSlugs: ['gateway-loop', 'toms-thumb', 'lost-dog-wash'],
-    description: `Brown's Ranch Trail offers access to the northern reaches of the McDowell Sonoran Preserve, one of the largest urban preserves in the United States. This trail provides a fantastic desert hiking experience with a distinctly different character from the more popular southern trailheads. The landscape here is wilder, the crowds are thinner, and the sense of being in genuine open desert is palpable.
-
-The Brown's Ranch Trailhead is located at the northern edge of Scottsdale, and reaching it gives you a sense of just how far the desert extends beyond the city limits. The trailhead has a paved parking lot, restrooms, and water fountains. It serves as a major hub for both hikers and mountain bikers, and the preserve does an excellent job of managing multi-use trails to minimize conflicts between the two groups.
-
-From the trailhead, the Brown's Ranch Trail heads south into the preserve through rolling desert terrain. The landscape is classic upper Sonoran Desert at its finest. Dense stands of saguaros fill the hillsides, many of them with multiple arms and impressive stature. Palo verde and ironwood trees provide scattered shade, and the ground is covered with jojoba, creosote, and various cacti. In years with good winter rain, the wildflower displays along this trail can be extraordinary.
-
-The trail surface is primarily decomposed granite and packed dirt, with some rocky sections as you gain elevation. The grade is gentle enough to maintain conversation while walking but provides enough ups and downs to feel like a real hike. The 450 feet of total elevation gain is spread out over the distance, so you never feel like you are grinding up a steep slope.
-
-One of the trail's strengths is its connectivity. Brown's Ranch serves as a starting point for numerous loop options and through-routes in the preserve. You can combine it with the Cholla Mountain Loop, Granite Mountain Loop, or continue south toward the Gateway area for much longer adventures. This makes it an excellent base for hikers who like to vary their routes and explore new territory on repeat visits.
-
-The northern preserve area tends to attract more mountain bikers than the southern trailheads, so be aware of cyclists on shared sections. The preserve has a yield system where bikers yield to hikers and everyone yields to equestrians. In practice, most cyclists are courteous and announce their approach.
-
-Wildlife sightings are common along this trail. Javelina herds move through the area regularly, and you may spot mule deer in the early morning hours. The diverse bird population includes Gambel's quail, cactus wrens, curve-billed thrashers, and during spring migration, a variety of warblers and flycatchers.
-
-Parking is rarely an issue at Brown's Ranch, even on weekends. The lot is large and the trail system disperses visitors quickly. This is a great option for anyone staying in north Scottsdale or the Carefree and Cave Creek areas who wants quality desert hiking without the drive to more distant trailheads.`
+    tips: [
+      "Bicycles are common on weekends.",
+      "Shade is scarce once you leave the trailhead. Bring a hat and more water than you expect to need."
+    ],
+    alert: "The trailhead has been rebuilt, and the city’s own pages disagree about whether it has reopened. Call 480-312-7013 first. The Granite Mountain and Fraesfield trailheads lead into the same network.",
+    nearbyTrailSlugs: [
+      "camelback-echo-canyon",
+      "piestewa-peak",
+      "pinnacle-peak",
+      "south-mountain-mormon"
+    ]
   },
   {
     slug: 'thunderbird-h3',
-    name: 'Thunderbird H3 Trail',
-    region: 'Phoenix Metro',
-    distance: '2.1 miles round trip',
-    elevationGain: '600 ft',
-    difficulty: 'Moderate',
-    estimatedTime: '1-1.5 hours',
+    name: "H-3 Trail, Thunderbird Conservation Park",
+    region: "Phoenix Metro",
+    distance: "About 2.2 miles round trip",
+    elevationGain: "About 500 ft",
+    difficulty: "Moderate",
+    estimatedTime: "1 to 1.5 hours",
     dogFriendly: true,
-    feeRequired: false,
-    feeAmount: null,
-    trailheadAddress: 'Thunderbird Conservation Park, 22800 N 59th Ave, Glendale, AZ 85310',
-    lat: 33.6750,
-    lng: -112.1840,
-    bestSeason: 'October through April',
-    highlights: [
-      'West Valley\'s best summit hike',
-      'Compact but rewarding climb with great views',
-      'Less crowded than east Valley counterparts',
-      'Interesting geological formations along the way'
+    fee: "Free",
+    trailheadAddress: "22800 N 59th Ave, Glendale, AZ 85310",
+    bestSeason: "October through April",
+    lead: "A hill climb in the northwest Valley with a surprisingly large view for a walk that takes about an hour.",
+    body: [
+      "Glendale set aside these volcanic hills before the suburbs reached them, and they are now an island of desert with houses on every side. The H-3 Trail goes up and over one of them. The climb is short and stony and the top is broad enough to wander around on.",
+      "Arrowhead’s lakes lie to the south, the Hedgpeth Hills run off to the west, and at sunset the rocks turn a deep brown red. Rabbits, quail and the occasional coyote come out at the same hour."
     ],
-    nearbyTrailSlugs: ['lookout-mountain', 'white-tank-waterfall', 'estrella-competitive'],
-    description: `Thunderbird H3 Trail is the standout hike at Thunderbird Conservation Park in Glendale and represents the west Valley's answer to the famous summit trails on the east side of Phoenix. While it may not have the name recognition of Camelback or Piestewa, this compact trail delivers a satisfying climb, interesting terrain, and excellent views that rival anything on the other side of the freeway.
-
-The conservation park is managed by the City of Glendale and offers a large parking area, restrooms, and water fountains. The H3 designation refers to its position in the park's trail system, which includes several interconnected routes ranging from easy loops to the more challenging summit options. H3 is the premier summit trail here and the one that draws the most dedicated hikers.
-
-From the trailhead, you follow signs toward the H3 route, passing through typical Sonoran Desert on the lower slopes. The vegetation includes saguaros, chollas, brittlebush, and palo verde trees. The trail begins climbing quickly, and within the first quarter mile you are gaining elevation at a steady pace. The path is well-defined but rocky, with sections of loose gravel that require attention on the descent.
-
-The geology at Thunderbird is fascinating. The mountain is composed of metamorphic and volcanic rock that has been extensively fractured and folded. As you climb, you pass through areas where the rock displays striking color variations, from dark basalt to lighter granite, sometimes in the same outcropping. Quartz veins run through some of the darker rock, catching sunlight and adding visual interest to the climb.
-
-At roughly the halfway point, the trail reaches a false summit that provides the first really expansive views. From here, the final push to the true summit involves steeper switchbacks through more exposed rock. The summit area is a rocky knoll with enough flat space for a few hikers to stand comfortably and take in the panorama.
-
-The views from the top are genuinely impressive. The west Valley spreads out in every direction, with the White Tank Mountains dominating the western horizon. To the south, the Sierra Estrella range and Estrella Mountain Park are visible. Looking east across the Valley, you can see Piestewa Peak, Camelback Mountain, and on clear days, the Superstition Mountains. The contrast between the urban development below and the rugged mountain terrain you are standing on creates a striking perspective.
-
-Practical notes: this trail is dog-friendly, and the park sees plenty of four-legged hikers. The shorter distance makes it manageable for most dogs in good condition, though the rocky terrain can be rough on sensitive paws. The park has specific hours and gates are locked outside those times, so check current schedules. Thunderbird Conservation Park is an excellent choice for west Valley residents who want a quality hiking experience without the drive to Scottsdale or the Phoenix Mountains Preserve.`
+    tips: [
+      "The park is open from sunrise to sunset.",
+      "The surface is loose volcanic stone. Wear shoes with tread."
+    ],
+    alert: "Glendale is rebuilding the parking lots in turn. The 55th Avenue lot is closed through February 2027, and the lot at 67th Avenue is due to close in January. Call 602-532-6250 to ask which one is open.",
+    nearbyTrailSlugs: [
+      "lookout-mountain",
+      "white-tank-waterfall",
+      "estrella-competitive",
+      "camelback-echo-canyon"
+    ]
   },
   {
     slug: 'estrella-competitive',
-    name: 'Estrella Mountain Competitive Track Trail',
-    region: 'Phoenix Metro',
-    distance: '4.6 mile loop',
-    elevationGain: '300 ft',
-    difficulty: 'Easy',
-    estimatedTime: '1.5-2 hours',
+    name: "Competitive Track, Estrella Mountain",
+    region: "Phoenix Metro",
+    distance: "About 10 miles for the long loop",
+    elevationGain: "About 870 ft",
+    difficulty: "Moderate",
+    estimatedTime: "4 to 5 hours on foot",
     dogFriendly: true,
-    feeRequired: true,
-    feeAmount: '$7 per vehicle',
-    trailheadAddress: 'Estrella Mountain Regional Park, 14805 W Vineyard Ave, Goodyear, AZ 85338',
-    lat: 33.3860,
-    lng: -112.3840,
-    bestSeason: 'October through April',
-    highlights: [
-      'Scenic desert loop at the base of the Sierra Estrella',
-      'Popular with trail runners and mountain bikers',
-      'Beautiful saguaro-studded landscape',
-      'Gentle terrain with sweeping mountain views'
+    fee: "$10 per vehicle",
+    trailheadAddress: "14805 W Vineyard Ave, Goodyear, AZ 85338",
+    bestSeason: "November through March",
+    lead: "A track laid out for mountain bike and trail running races, open to walkers who do not mind sharing it.",
+    body: [
+      "Most people in this corner of the park are on two wheels. The long loop swoops through low desert hills on smooth, narrow tread, with constant small ups and downs instead of any one big climb. Runners like it for the same reason that cyclists do.",
+      "For hikers it offers distance and solitude, which are hard to find close to Phoenix. The Sierra Estrella stands to the south with no road across it. If ten miles is more than you want, ask at the park entrance about the shorter loops and the regular hiking trails."
     ],
-    nearbyTrailSlugs: ['white-tank-waterfall', 'victory-steps-verrado', 'south-mountain-mormon'],
-    description: `The Competitive Track Trail at Estrella Mountain Regional Park is one of the best loop hikes in the west Valley and provides a wonderful introduction to the Sierra Estrella range. Originally designed for competitive mountain bike racing, this well-maintained loop trail has become equally popular with hikers and trail runners who appreciate its flowing terrain and beautiful desert setting.
-
-Estrella Mountain Regional Park covers over 19,000 acres on the southwestern edge of the metro area near Goodyear. The $7 per vehicle entry fee grants access to the park's extensive trail network, picnic areas, and facilities. The Competitive Track Trailhead is located in the main use area of the park, with ample parking and nearby restrooms.
-
-The loop begins on a wide, well-graded path that heads south toward the base of the Sierra Estrella mountains. The terrain is gently rolling desert with enough subtle elevation change to keep things interesting without ever becoming strenuous. The trail surface is a mix of packed dirt and decomposed granite, smooth enough for comfortable hiking but with enough texture to provide good traction.
-
-The landscape along this trail is quintessential Sonoran Desert. Saguaros dot the hillsides in impressive numbers, their silhouettes particularly striking against the morning sky. Palo verde, ironwood, and mesquite trees cluster along the dry washes that cross the trail. Barrel cactus, cholla, and prickly pear fill the spaces between the larger plants. In spring, after good winter rains, the wildflowers here can be stunning, with Mexican gold poppies, lupine, and owl clover painting the desert floor.
-
-As you round the southern portion of the loop, the Sierra Estrella mountains rise dramatically to your right. These rugged peaks are composed primarily of metamorphic rock and reach elevations exceeding 4,500 feet. The contrast between the gentle trail at their base and the steep, craggy peaks above is visually compelling. On the return portion of the loop, you get different perspectives of the mountains and nice views northward across the Valley.
-
-The trail is shared with mountain bikers, and this is worth noting. On weekends, particularly in the morning hours, you will encounter cyclists on the trail. The multi-use design means the path is wide enough in most places for comfortable passing, and most riders are respectful. Still, keep an ear out and stay to one side when you hear bikes approaching.
-
-Dogs are welcome on leash and will enjoy the varied terrain and smells. The gentle grade makes this a good option for older dogs or those not accustomed to steep desert trails. Bring water for yourself and your pet, as there are no water sources on the loop.
-
-This trail is an excellent choice for anyone in the Goodyear, Avondale, or Litchfield Park areas. It offers quality desert hiking close to home without the need to drive across the Valley. On cooler winter mornings, the combination of mountain views, healthy saguaro forests, and smooth trail surface creates a thoroughly enjoyable outing. If you want more of a challenge after the loop, the park offers trails that climb into the foothills of the Sierra Estrella for those seeking steeper terrain.`
+    tips: [
+      "Travel in the direction shown on the signs, and listen for riders coming up behind you.",
+      "There is no shade at all."
+    ],
+    nearbyTrailSlugs: [
+      "white-tank-waterfall",
+      "victory-steps-verrado",
+      "south-mountain-mormon",
+      "camelback-echo-canyon"
+    ]
   },
   {
     slug: 'victory-steps-verrado',
-    name: 'Victory Steps at Verrado',
-    region: 'Phoenix Metro',
-    distance: '0.5 miles',
-    elevationGain: '400 ft',
-    difficulty: 'Moderate',
-    estimatedTime: '30-45 minutes',
-    dogFriendly: true,
-    feeRequired: false,
-    feeAmount: null,
-    trailheadAddress: 'Verrado Main St, Buckeye, AZ 85396',
-    lat: 33.4380,
-    lng: -112.5280,
-    bestSeason: 'Year-round (early morning in summer)',
-    highlights: [
-      'Man-made staircase built into the hillside',
-      'Quick, intense cardio workout',
-      'Views of the White Tank Mountains and west Valley',
-      'Unique fitness destination in the Verrado community'
+    name: "Victory Steps, Verrado",
+    region: "Phoenix Metro",
+    distance: "0.4 miles round trip",
+    elevationGain: "About 200 ft",
+    difficulty: "Moderate",
+    estimatedTime: "20 to 30 minutes",
+    dogFriendly: false,
+    dogNote: "Guides disagree about dogs on the steps. Follow the sign at the bottom, and in any case the stairs are steep and crowded.",
+    fee: "Free",
+    trailheadAddress: "N Verrado Way, Buckeye, AZ 85396",
+    bestSeason: "October through May",
+    lead: "More than 300 railroad-tie steps go straight up a hill in the Verrado neighborhood of Buckeye.",
+    body: [
+      "This is exercise with a view. The steps rise in a single line up the front of a hill at the foot of the White Tank Mountains, and by the halfway point conversation has usually stopped. At the top the whole West Valley is laid out below you.",
+      "Regulars go up and down several times. One trip is enough for most visitors, and it combines well with breakfast on Verrado’s Main Street, five minutes away."
     ],
-    nearbyTrailSlugs: ['estrella-competitive', 'white-tank-waterfall', 'south-mountain-mormon'],
-    description: `Victory Steps at Verrado is one of the most unique outdoor fitness destinations in the Phoenix metro area. Built into the hillside at the western edge of the Verrado master-planned community in Buckeye, this series of stone steps climbs 400 vertical feet in just a quarter mile, creating an intense stair-climbing workout with sweeping views of the west Valley and White Tank Mountains.
-
-The steps were constructed as part of the Verrado community's trail system and have become a popular fitness destination that draws people from across the west side of the Valley. The construction is sturdy, with large stone steps set into the natural hillside. There are roughly 300 steps total, broken into several sections with small flat rest areas between them. Metal handrails line portions of the steeper sections.
-
-Starting from Main Street in the Verrado town center, you walk a short distance to the base of the steps. The climb begins immediately and does not let up. The steps are spaced at a comfortable height, but the sheer quantity and sustained vertical gain make this a serious cardiovascular workout. Your heart rate will be elevated within the first few minutes, and by the halfway point, most people are breathing hard. It feels like climbing the stairwell of a 40-story building, except you are outdoors with increasingly beautiful views behind you.
-
-As you ascend, the panorama of the west Valley unfolds. The town of Buckeye and the surrounding agricultural land stretch to the north and east. The White Tank Mountains rise prominently to the north, their distinctive white granite peaks catching the light. On clear days, you can see all the way across the Valley to the Superstition Mountains on the eastern horizon.
-
-At the top, a flat viewing area provides space to rest and enjoy the scenery. Many people bring water and a towel and spend a few minutes catching their breath before heading back down. Some fitness enthusiasts repeat the climb multiple times, treating it like an outdoor stair machine. The descent is easier on the lungs but harder on the knees, so take your time and use the handrails.
-
-The steps are open to the public at no charge. Dogs on leash are allowed, though the steps can be challenging for some dogs, particularly larger breeds not accustomed to stair climbing. The Verrado Main Street area has restaurants and shops, making it easy to combine a workout with a meal or coffee afterward.
-
-Practical tips: arrive early in summer, as the steps face west and get full afternoon sun. In cooler months, any time of day works well. There is no formal parking lot for the steps, but street parking is available along Main Street and in the town center area. This is not a wilderness hike by any means, but as a unique outdoor fitness experience with beautiful views, Victory Steps offers something different from the typical Arizona trail. It is worth the drive if you are looking for an efficient, intense workout in an interesting setting.`
+    tips: [
+      "Several trails into the White Tanks start nearby if you want a longer walk.",
+      "There is no shade on the steps."
+    ],
+    alert: "The steps belong to the Verrado community, and we could not find an official notice about public access. Read the signs when you arrive.",
+    nearbyTrailSlugs: [
+      "estrella-competitive",
+      "white-tank-waterfall",
+      "south-mountain-mormon",
+      "camelback-echo-canyon"
+    ]
   },
   {
     slug: 'cathedral-rock',
-    name: 'Cathedral Rock Trail',
-    region: 'Sedona',
-    distance: '1.2 miles round trip',
-    elevationGain: '600 ft',
-    difficulty: 'Moderate to Hard',
-    estimatedTime: '1-2 hours',
-    dogFriendly: false,
-    feeRequired: true,
-    feeAmount: '$5 Red Rock Pass',
-    trailheadAddress: "Back O' Beyond Rd, Sedona, AZ 86336",
-    lat: 34.8228,
-    lng: -111.7888,
-    bestSeason: 'Year-round (avoid summer afternoons)',
-    highlights: [
-      'One of the most photographed landmarks in Arizona',
-      'Scrambling route up massive red rock formation',
-      'Stunning views of Sedona\'s red rock country',
-      'Energy vortex site popular with spiritual seekers'
+    name: "Cathedral Rock Trail",
+    region: "Sedona",
+    distance: "1.1 miles round trip",
+    elevationGain: "669 ft",
+    difficulty: "Moderate to Hard",
+    estimatedTime: "1.5 to 2 hours",
+    dogFriendly: true,
+    dogNote: "Leashed dogs are allowed, though most cannot manage the steep crack without being lifted.",
+    fee: "$5 Red Rock Pass, or a national parks pass",
+    trailheadAddress: "Cathedral Rock Trailhead, Back O Beyond Rd, Sedona, AZ 86336",
+    bestSeason: "March through May, and October through November",
+    lead: "Half a mile of steep sandstone leads to a saddle between the spires of the most photographed rock in Arizona.",
+    body: [
+      "Wire baskets filled with stones mark the way up ledges and slabs of red rock. About a third of the way along you come to a crack, perhaps 40 feet of it, where you will use both hands and choose your footholds carefully. People who dislike heights often stop just below it, on a wide shelf with a splendid view of its own.",
+      "The trail ends in a gap between two towers, with a long drop on the western side. It is a fine place to sit for a while. In the last hour of the day the stone glows, but remember that you have the crack to climb down in whatever light is left."
     ],
-    nearbyTrailSlugs: ['bell-rock-courthouse', 'airport-mesa', 'boynton-canyon'],
-    description: `Cathedral Rock is Sedona's signature landmark and climbing to its saddle is an experience that defines red rock country hiking. This short but intensely steep trail takes you up one of the most photographed rock formations in Arizona, and the scramble to reach the saddle between the twin spires is thrilling, physical, and visually stunning from start to finish.
-
-The trailhead is located off Back O' Beyond Road, and parking is extremely limited. A small lot holds maybe 20 cars, and it fills before 8 AM on most days year-round. A Red Rock Pass ($5 daily or $15 weekly) is required and must be displayed on your dashboard. Many people park at the nearby Buddha Beach area on the Verde Valley School Road and walk to the trailhead, which adds about a mile each way. The Sedona shuttle system also serves this area during peak times.
-
-From the trailhead, the path heads south through a short stretch of juniper and cypress woodland before reaching the base of the formation. This is where the real climbing begins. Cathedral Rock is composed of Permian-age sandstone, primarily the Schnebly Hill Formation, which gives it the deep red and orange colors that glow intensely at sunrise and sunset. The rock surface has excellent friction when dry, and you will use that friction constantly as you scramble upward.
-
-The route involves several distinct scrambling sections where you use your hands and feet to climb slickrock faces. These are not vertical cliffs, but rather steep, angled rock surfaces that require balance and commitment. Some sections have a series of natural ledges and cracks that serve as handholds and footholds. Others are smooth, angled slabs where you rely on the sandstone's natural grip. There are no guardrails or safety features. If you are uncomfortable with exposure or heights, this trail will test your limits.
-
-The saddle between the two main spires is the destination for most hikers. When you pull yourself up the final rock face and step into the saddle, the view is extraordinary. Oak Creek winding through the valley below, the town of Sedona nestled among red formations, and an endless expanse of red rock buttes, mesas, and spires stretching to the horizon. On a clear day, the distant San Francisco Peaks near Flagstaff are visible to the north, often capped with snow in winter.
-
-Cathedral Rock is considered one of Sedona's four main vortex sites, and you will often encounter people meditating in the saddle area. Whether you subscribe to the vortex energy concept or not, there is an undeniable sense of presence and power in this place.
-
-Safety is paramount here. The scrambling sections are genuinely dangerous when wet. Do not attempt this trail after rain or when the rock has morning frost. Wear shoes with sticky rubber soles. Keep your hands free by using a daypack rather than carrying items. People fall here every year, and some of those falls have been fatal. Treat the rock with respect, take your time, and enjoy one of the most iconic short hikes in the American Southwest.`
+    tips: [
+      "On days when the free Sedona Shuttle runs, the parking lot here is closed.",
+      "Avoid the trail when the rock is wet or icy."
+    ],
+    alert: "Flood closures are in effect in parts of the Red Rock Ranger District. We found no order that names this trail, but washes may be damaged or running. Call 928-203-2900.",
+    nearbyTrailSlugs: [
+      "bell-rock-courthouse",
+      "airport-mesa",
+      "boynton-canyon",
+      "devils-bridge"
+    ]
   },
   {
     slug: 'devils-bridge',
-    name: "Devil's Bridge Trail",
-    region: 'Sedona',
-    distance: '1.8 miles (main trailhead) or 3.8 miles (Dry Creek Vista)',
-    elevationGain: '400 ft',
-    difficulty: 'Moderate',
-    estimatedTime: '1.5-3 hours depending on trailhead',
+    name: "Devil’s Bridge Trail",
+    region: "Sedona",
+    distance: "About 4 miles round trip from Mescal or Dry Creek Vista",
+    elevationGain: "About 400 ft",
+    difficulty: "Moderate",
+    estimatedTime: "2 to 3 hours",
     dogFriendly: true,
-    feeRequired: true,
-    feeAmount: '$5 Red Rock Pass',
-    trailheadAddress: 'Dry Creek Rd / FR 152, Sedona, AZ 86336 (high clearance for main)',
-    lat: 34.9024,
-    lng: -111.8135,
-    bestSeason: 'Year-round',
-    highlights: [
-      'Largest natural sandstone arch in Sedona',
-      'Walk across the top of a 54-foot-high natural bridge',
-      'Classic Instagram-worthy destination',
-      'Multiple trailhead options for different distances'
+    fee: "$5 Red Rock Pass, or a national parks pass",
+    trailheadAddress: "Mescal Trailhead, Long Canyon Rd, Sedona, AZ 86336",
+    bestSeason: "March through May, and September through November",
+    lead: "A natural sandstone arch about 50 feet high that you can walk out onto, if your nerves and the line of people allow.",
+    body: [
+      "Most of the walk is easy, across red ground dotted with juniper. The effort is saved for the end, where stone steps climb steeply to the level of the arch. From the front it looks like a narrow ribbon in the sky. When you are on it, you find it is about five feet wide at the narrowest point.",
+      "People queue here to have their picture taken, and on a spring weekend the wait can be an hour. Be on the trail at sunrise and you may have it to yourself for ten minutes, which is as much as anybody gets."
     ],
-    nearbyTrailSlugs: ['boynton-canyon', 'fay-canyon', 'soldier-pass'],
-    description: `Devil's Bridge is the largest natural sandstone arch in the Sedona area and has become one of the most visited destinations in all of northern Arizona. Walking across the top of this 54-foot-high natural bridge with red rock canyon walls dropping away on both sides is an unforgettable experience, and the photo opportunities are as dramatic as anything in the Southwest.
-
-There are three ways to reach Devil's Bridge, and your choice depends largely on your vehicle and tolerance for crowds. The shortest approach (1.8 miles round trip) starts from the main trailhead at the end of FR 152, a rough dirt road off Dry Creek Road that requires a high-clearance vehicle. Many rental car companies prohibit this road, so check your agreement. The most popular approach for standard vehicles is from the Dry Creek Vista Trailhead (3.8 miles round trip), which adds a relatively flat hike along a former jeep road before joining the main trail. A third option starts from the Mescal Trailhead and crosses through desert terrain for a slightly longer but less traveled route.
-
-Regardless of your starting point, the final section of trail is the same for everyone. You climb through a beautiful red rock canyon, gaining elevation through a series of switchbacks. The sandstone here displays stunning layered patterns in shades of red, orange, and cream. Juniper and manzanita dot the hillsides, and in spring, Indian paintbrush and claret cup cactus add splashes of color to the rock gardens.
-
-The trail reaches a junction where one path leads to a viewpoint below the bridge and another continues to the top. Take both. The view from below is impressive, showing the full span of the natural bridge against the sky. Then follow the path to the top, where a short walk along a narrow rock ledge brings you to the bridge itself.
-
-Walking across Devil's Bridge is the highlight. The bridge spans roughly 45 feet across a gap with a 54-foot drop. It is wider than it appears in most photos, perhaps 8 to 10 feet across, but there are no railings and the exposure on both sides is real. Most people walk out to the middle, pose for photos, and walk back. If heights make you nervous, you can still get excellent photos from the edge without venturing onto the bridge itself.
-
-The popularity of this trail cannot be overstated. On weekends during peak season (October through May), expect lines at the bridge as people wait for their turn to walk out and take photos. The wait can be 30 minutes or more on busy days. To avoid the worst crowds, start early in the morning, aim for a weekday, or visit during the summer when Sedona tourism decreases.
-
-A Red Rock Pass is required regardless of which trailhead you use. Dogs on leash are permitted. Bring water and sun protection. The trail has some exposed sections with limited shade. This is a must-do Sedona hike that lives up to its reputation, but managing expectations around crowds will make your experience much more enjoyable.`
+    tips: [
+      "The closer trailhead is on Dry Creek Road, which needs a high-clearance vehicle. Everyone else walks from Mescal or Dry Creek Vista.",
+      "There are no railings on the arch. Keep hold of children, and give other people room."
+    ],
+    alert: "Flood closures are in effect in parts of the Red Rock Ranger District. We found no order that names this trail, but washes may be damaged or running. Call 928-203-2900.",
+    nearbyTrailSlugs: [
+      "boynton-canyon",
+      "fay-canyon",
+      "cathedral-rock",
+      "bell-rock-courthouse"
+    ]
   },
   {
     slug: 'bell-rock-courthouse',
-    name: 'Bell Rock Pathway and Courthouse Butte Loop',
-    region: 'Sedona',
-    distance: '3.6 miles',
-    elevationGain: '200 ft',
-    difficulty: 'Easy',
-    estimatedTime: '1.5-2 hours',
+    name: "Bell Rock and Courthouse Butte Loop",
+    region: "Sedona",
+    distance: "About 4 mile loop",
+    elevationGain: "About 300 ft",
+    difficulty: "Easy",
+    estimatedTime: "2 to 2.5 hours",
     dogFriendly: true,
-    feeRequired: true,
-    feeAmount: '$5 Red Rock Pass',
-    trailheadAddress: 'Bell Rock Pathway Trailhead, Sedona, AZ 86351',
-    lat: 34.8050,
-    lng: -111.7640,
-    bestSeason: 'Year-round',
-    highlights: [
-      'Two of Sedona\'s most iconic formations up close',
-      'Flat, accessible pathway suitable for all levels',
-      'Vortex site at the base of Bell Rock',
-      'Beautiful red rock scenery from every angle'
+    fee: "$5 Red Rock Pass, or a national parks pass",
+    trailheadAddress: "Bell Rock Vista parking, State Route 179, Sedona, AZ 86351",
+    bestSeason: "All year, early in summer",
+    lead: "The best easy walk in Sedona circles two great red buttes and leaves most of the crowd behind after the first half mile.",
+    body: [
+      "Nearly everyone who stops here climbs a little way up the side of Bell Rock, takes a photograph and goes back to the car. Keep walking. On the far side of Courthouse Butte the highway noise fades and the path runs through quiet desert, with cliffs overhead and Munds Mountain to the east.",
+      "The ground is mostly level, with a few stretches of open rock where you follow stone cairns. It is a good choice for a family or for a first morning at this altitude. Go around clockwise to have the sun behind you early in the day."
     ],
-    nearbyTrailSlugs: ['cathedral-rock', 'mescal-courthouse', 'airport-mesa'],
-    description: `The Bell Rock Pathway and Courthouse Butte Loop is the ideal introductory hike for first-time visitors to Sedona's red rock country. This gentle, well-maintained trail takes you around two of the area's most recognizable formations and delivers world-class scenery without requiring any technical skill or extreme fitness. If you have time for only one Sedona hike and want something the whole family can enjoy, this is the one.
-
-The trailhead is located along Highway 179 south of the Village of Oak Creek. The parking area is large and has restroom facilities, but it still fills up quickly during peak season. A Red Rock Pass is required. From the parking lot, the Bell Rock Pathway heads north on a wide, smooth surface that is partially paved in the beginning and transitions to well-graded packed earth.
-
-Bell Rock rises to your left almost immediately, its distinctive bell shape unmistakable against the blue Arizona sky. This massive sandstone butte is composed of the same Permian-age Schnebly Hill Formation found throughout Sedona, but its isolated, symmetrical form makes it stand out from the surrounding landscape. Bell Rock is one of Sedona's four recognized vortex sites, and you will see people sitting quietly at its base in meditation throughout the day.
-
-Several spur trails branch off the main pathway and lead to the base of Bell Rock. Adventurous hikers can scramble partway up the lower slopes, though the rock gets progressively steeper and more exposed the higher you go. The upper reaches should only be attempted by experienced scramblers. For most visitors, walking around the base and finding a comfortable spot to sit and absorb the views is the perfect experience.
-
-Continuing along the pathway, you round Bell Rock and head toward Courthouse Butte, a massive flat-topped formation that looks like a giant red mesa from certain angles. The loop trail circles the base of Courthouse Butte through a landscape of juniper woodland and red soil. The views shift constantly as you walk, offering different perspectives of both formations against a backdrop of more distant red rock landmarks.
-
-The path between Bell Rock and Courthouse Butte crosses relatively flat terrain with gentle undulations. You are surrounded by juniper, cypress, and desert scrub, and the red soil beneath your feet contrasts beautifully with the green vegetation. Wildflowers bloom along this stretch in spring, particularly after wet winters, adding yellow, purple, and red to the already colorful landscape.
-
-Practical notes for this trail: the pathway is accessible to most fitness levels and can accommodate jogging strollers with some effort on the unpaved sections. Dogs on leash are welcome. The morning light is beautiful here, but sunset light on Bell Rock is absolutely spectacular, bathing the formation in deep reds and oranges. If you can time your visit for the last hour of daylight, you will see Sedona's red rocks at their most vibrant. Carry water and sun protection, as shade is limited. This is a trail that rewards a slow pace, so take your time, stop often, and let the landscape sink in.`
+    tips: [
+      "The southern lot, Bell Rock Vista, is larger than the northern one and fills later.",
+      "There is almost no shade. Carry more water than the distance suggests."
+    ],
+    alert: "Flood closures are in effect in parts of the Red Rock Ranger District. We found no order that names this trail, but washes may be damaged or running. Call 928-203-2900.",
+    nearbyTrailSlugs: [
+      "cathedral-rock",
+      "mescal-courthouse",
+      "airport-mesa",
+      "devils-bridge"
+    ]
   },
   {
     slug: 'boynton-canyon',
-    name: 'Boynton Canyon Trail',
-    region: 'Sedona',
-    distance: '6.1 miles round trip',
-    elevationGain: '700 ft',
-    difficulty: 'Moderate',
-    estimatedTime: '2.5-4 hours',
+    name: "Boynton Canyon Trail",
+    region: "Sedona",
+    distance: "6 miles round trip",
+    elevationGain: "931 ft",
+    difficulty: "Moderate",
+    estimatedTime: "3 to 4 hours",
     dogFriendly: true,
-    feeRequired: true,
-    feeAmount: '$5 Red Rock Pass',
-    trailheadAddress: 'Boynton Canyon Rd, Sedona, AZ 86336',
-    lat: 34.9100,
-    lng: -111.8470,
-    bestSeason: 'Year-round',
-    highlights: [
-      'Deep canyon hike with towering red rock walls',
-      'Vortex site near the trailhead',
-      'Diverse vegetation from desert to pine forest',
-      'Rich archaeological history with ancient ruins'
+    fee: "$5 Red Rock Pass, or a national parks pass",
+    trailheadAddress: "Boynton Canyon Trailhead, Boynton Canyon Rd, Sedona, AZ 86336",
+    bestSeason: "March through May, and October through November",
+    lead: "A long walk up a box canyon that begins in red rock and desert scrub and ends in shade among tall pines.",
+    body: [
+      "The first mile runs along the fence above Enchantment Resort, and you may wonder what the fuss is about. Be patient. After that the canyon narrows, the trees grow taller, and the path crosses a small stream bed under oaks and maples that turn red in the fall.",
+      "It ends at a rock amphitheater with walls hundreds of feet high. The Yavapai-Apache people regard this canyon as the place where they came into the world, so treat it as you would a church. There are old dwellings in the cliffs. Look at them from a distance and leave them alone."
     ],
-    nearbyTrailSlugs: ['devils-bridge', 'fay-canyon', 'bear-mountain'],
-    description: `Boynton Canyon is one of Sedona's most complete hiking experiences, offering a trail that journeys from open desert into a deep, forested canyon enclosed by soaring red rock walls. This hike has everything: stunning scenery, ecological diversity, archaeological interest, and one of Sedona's famous vortex sites right near the trailhead. It is a trail that reveals new layers of beauty the deeper you go.
-
-The trailhead is located at the end of Boynton Canyon Road, adjacent to the Enchantment Resort. Parking is limited and fills early on weekends, especially during peak season. A Red Rock Pass is required. The Sedona shuttle system has been expanding service to popular trailheads, so check if it covers Boynton Canyon during your visit.
-
-Within the first quarter mile, a spur trail on the left leads to the Boynton Canyon Vortex, perched on a small knoll with views into the mouth of the canyon. Many hikers stop here first, and you will often find cairns, crystals, and other items left by spiritual visitors. The knoll offers a wonderful vantage point of the canyon's dramatic entrance, framed by towering red sandstone walls on both sides.
-
-Returning to the main trail, you continue into the canyon proper. The path begins in juniper and pinyon pine woodland typical of Sedona's middle elevations. As you progress deeper, the canyon walls grow taller and closer, creating a sense of enclosure that is both dramatic and peaceful. The vegetation becomes noticeably greener and more diverse as you move into the canyon's interior. Arizona cypress, Douglas fir, and ponderosa pine begin to appear, creating a surprising forest environment that feels worlds away from the desert just a few miles away.
-
-The trail climbs gradually through this increasingly lush landscape. You cross the canyon floor several times, and seasonal water may flow in the drainage after rainfall or snowmelt. The red rock walls on either side display beautiful layering and erosion patterns, with alcoves and overhangs that sheltered ancient inhabitants. Keep your eyes open for remnants of cliff dwellings in the upper walls, though they should only be observed from a distance.
-
-At the trail's end, you reach a box canyon where the walls converge and the forest is at its thickest. The contrast between the deep green canopy and the red rock above is one of the most beautiful scenes in all of Sedona. This is a wonderful spot for a quiet lunch break before retracing your steps.
-
-The return trip offers entirely different light and perspectives, as the afternoon sun illuminates different sections of the canyon walls. Many hikers prefer doing this trail in the morning when the canyon is cooler and the light is softer.
-
-Practical advice: bring more water than you expect to need. Even though the trail is shaded in sections, the 6-mile round trip distance adds up. Wear layers, as temperatures inside the canyon can be significantly cooler than at the trailhead. Dogs on leash are permitted. The trail is well-marked and easy to follow. This is one of Sedona's longer hikes, but the steady, moderate grade makes it accessible to anyone with reasonable fitness and a willingness to spend a few hours in one of the most beautiful canyons in Arizona.`
+    tips: [
+      "A spur near the start climbs to two rock spires known as a vortex site. It adds about 30 minutes.",
+      "The canyon floods after heavy rain. Do not go in if storms are forecast."
+    ],
+    alert: "Flood closures are in effect in parts of the Red Rock Ranger District. We found no order that names this trail, but washes may be damaged or running. Call 928-203-2900.",
+    nearbyTrailSlugs: [
+      "devils-bridge",
+      "fay-canyon",
+      "cathedral-rock",
+      "bell-rock-courthouse"
+    ]
   },
   {
     slug: 'west-fork-oak-creek',
-    name: 'West Fork of Oak Creek Trail',
-    region: 'Sedona',
-    distance: '6.4 miles round trip',
-    elevationGain: '200 ft',
-    difficulty: 'Easy to Moderate',
-    estimatedTime: '3-4 hours',
-    dogFriendly: false,
-    feeRequired: true,
-    feeAmount: '$12 per vehicle day use fee',
-    trailheadAddress: 'Call of the Canyon Day Use Area, Oak Creek Canyon, AZ 86336',
-    lat: 35.0170,
-    lng: -111.7530,
-    bestSeason: 'March through November (fall colors peak mid-October)',
-    highlights: [
-      'Spectacular fall foliage in October',
-      'Multiple creek crossings through a narrow canyon',
-      'Towering canyon walls with lush riparian forest',
-      'One of Arizona\'s most beautiful canyon hikes'
+    name: "West Fork of Oak Creek",
+    region: "Sedona",
+    distance: "About 6.5 miles round trip",
+    elevationGain: "About 250 ft",
+    difficulty: "Easy to Moderate",
+    estimatedTime: "3 to 4 hours",
+    dogFriendly: true,
+    fee: "About $11 per vehicle at Call of the Canyon",
+    trailheadAddress: "Call of the Canyon, State Route 89A, Sedona, AZ 86336",
+    bestSeason: "May through October",
+    lead: "Red and white cliffs, a clear stream and maples that turn scarlet in October have made this the best loved walk near Sedona.",
+    body: [
+      "The path begins in an old orchard, passes the ruins of a lodge where Zane Grey and Clark Gable once stayed, and enters a canyon whose walls rise hundreds of feet on both sides. It crosses the stream about a dozen times on stepping stones. Nothing about it is steep, and there is shade almost everywhere, which is unusual in this country.",
+      "The maintained trail stops after a little more than three miles, at a place where the water fills the canyon from side to side. Mid-October is the famous season, when the maples turn red against the pale stone. It is also the most crowded, with cars waiting at the gate before it opens."
     ],
-    nearbyTrailSlugs: ['cathedral-rock', 'boynton-canyon', 'soldier-pass'],
-    description: `West Fork of Oak Creek is widely regarded as one of the most beautiful hikes in Arizona, and during the fall color season in October, it becomes one of the most stunning canyon walks in the entire Southwest. This trail follows a perennial stream through a narrow, towering canyon draped in deciduous forest, creating a hiking experience that feels more like the Pacific Northwest than the desert state most people associate with Arizona.
-
-The trailhead is at the Call of the Canyon Day Use Area in Oak Creek Canyon, about 10 miles north of Sedona on Highway 89A. The day use fee is $12 per vehicle, higher than the standard Red Rock Pass, and the parking lot has a fixed capacity. On fall weekends, particularly during peak color in mid-October, the lot fills before 9 AM and a line of cars forms along the highway. If fall colors are your goal, arrive by 7:30 AM or earlier.
-
-The trail begins by crossing the ruins of the old Mayhew Lodge, a historic resort that burned in the 1980s. A few stone walls and foundations remain and are worth a moment's attention. From here, you descend to the creek and immediately enter another world. The canyon walls rise hundreds of feet on either side, composed of red and white Coconino Sandstone and Supai Formation that creates a stunning vertical canvas.
-
-The trail crosses the creek multiple times over the course of the 3.2-mile route to its official end. These crossings are the defining feature of the hike. In most seasons, you can rock-hop across or make short wading crossings in ankle-deep water. In spring during snowmelt or after heavy rains, the creek can run higher and the crossings become more involved. Waterproof hiking shoes or sandals with good traction are highly recommended.
-
-The forest along the creek is remarkably diverse. Bigtooth maples provide the famous fall color, turning brilliant shades of red, orange, and gold in October. Arizona sycamores contribute yellow, and Gambel oaks add russet tones. In summer, the canopy creates a cool, shaded corridor where temperatures run 15 to 20 degrees cooler than the surrounding desert. Other trees along the route include ponderosa pine, Douglas fir, Arizona walnut, and box elder.
-
-The canyon narrows as you progress, and the walls lean in closer. Light filters through the canopy in shifting patterns, and the sound of the creek provides a constant soundtrack. This is a sensory hike, one where the interplay of light, water, rock, and forest creates an almost meditative experience. Take your time and absorb it.
-
-Dogs are not permitted on this trail. The ecosystem is sensitive, and the Forest Service has restricted access to protect it. This is strictly enforced. Also note that the trail is closed during certain winter months when ice makes the creek crossings dangerous. Check current conditions with the Coconino National Forest before visiting. Bring lunch and a sit pad, as there are beautiful creekside spots perfect for a long break. This is not a trail to rush through. Give yourself the full three to four hours and savor every creek crossing, every shaft of light through the trees, and every glance up at those impossibly beautiful canyon walls.`
+    tips: [
+      "Highway 89A is closed north of Pine Flat Campground through much of 2027, so the only approach is from Sedona.",
+      "For fall color without the canyon, try the Kachina Trail near Flagstaff."
+    ],
+    alert: "The Forest Service has closed the canyon through February 28, 2027, because of falling rock and flood debris from a burned area above it. The order has been extended before.",
+    nearbyTrailSlugs: [
+      "cathedral-rock",
+      "boynton-canyon",
+      "soldier-pass",
+      "devils-bridge"
+    ]
   },
   {
     slug: 'soldier-pass',
-    name: 'Soldier Pass Trail and Seven Sacred Pools',
-    region: 'Sedona',
-    distance: '4.4 miles round trip',
-    elevationGain: '500 ft',
-    difficulty: 'Moderate',
-    estimatedTime: '2-3 hours',
+    name: "Soldier Pass Trail and Seven Sacred Pools",
+    region: "Sedona",
+    distance: "4 miles round trip",
+    elevationGain: "641 ft",
+    difficulty: "Moderate",
+    estimatedTime: "2 to 3 hours",
     dogFriendly: true,
-    feeRequired: true,
-    feeAmount: '$5 Red Rock Pass (limited parking, permit required)',
-    trailheadAddress: 'Soldier Pass Rd, Sedona, AZ 86336',
-    lat: 34.8870,
-    lng: -111.7830,
-    bestSeason: 'Year-round (pools best after rain)',
-    highlights: [
-      'Seven Sacred Pools natural water features',
-      'Devil\'s Kitchen sinkhole viewpoint',
-      'Beautiful red rock formations throughout',
-      'Less crowded than Sedona\'s most popular trails'
+    fee: "Free",
+    trailheadAddress: "Soldier Pass Trailhead, Forest Service Rd 9904, Sedona, AZ 86336",
+    bestSeason: "March through May, and October through November",
+    lead: "A sinkhole, a staircase of small rock pools and a hidden arch, all within two miles of a Sedona neighborhood.",
+    body: [
+      "The first surprise comes after about ten minutes. Devil’s Kitchen is a sinkhole with a slab the size of a house lying at the bottom, where it dropped when the ground gave way. A quarter mile farther on, the Seven Sacred Pools step down a shelf of red sandstone and hold water when everything around them is dry.",
+      "Most people turn back there. The trail goes on up to a wooded pass, and a side path on the right leads to a set of arches in the cliff that you can climb inside. The last part is steep and well worth it."
     ],
-    nearbyTrailSlugs: ['devils-bridge', 'airport-mesa', 'cathedral-rock'],
-    description: `Soldier Pass Trail packs an impressive collection of geological features into a single hike, making it one of Sedona's most interesting and varied trails. Within the first mile alone, you encounter the Seven Sacred Pools, a natural sinkhole called Devil's Kitchen, and sweeping views of red rock formations. The rest of the trail continues through beautiful terrain that rewards continued exploration.
-
-Access to this trail requires some advance planning. The Soldier Pass Trailhead has only about 12 parking spaces, and the Forest Service requires a special parking permit for this location in addition to the standard Red Rock Pass. The permit system helps manage the impact on this popular area. You can also access the trail from the Jordan Trailhead nearby, which has more parking but adds distance to the hike. Check current permit requirements with the Coconino National Forest, as the system has evolved over recent years.
-
-From the Soldier Pass Trailhead, the trail heads north through juniper woodland into red rock terrain. Within the first quarter mile, a short spur leads to the Seven Sacred Pools, a series of natural depressions carved into the red sandstone that collect rainwater. After significant rainfall, these pools fill with water and create a beautiful scene of reflective pools against the red rock. During dry periods, the pools may be empty or hold only small amounts of water. The pools are a fragile geological feature, so stay on the trail and do not walk in them.
-
-Continuing on the main trail, you soon reach a viewpoint overlooking Devil's Kitchen, a large sinkhole that formed when an underground cavern collapsed. The hole is roughly 50 feet deep and over 100 feet across, and it is an impressive sight. Interpretive signs explain the geology behind its formation. The red and white rock layers visible in the sinkhole walls provide a natural cross-section of Sedona's geological history.
-
-Beyond these initial attractions, the Soldier Pass Trail continues climbing through increasingly rugged terrain. You gain elevation through a series of rocky switchbacks with expanding views of the surrounding red rock formations. The trail passes through areas of mixed desert and woodland vegetation, with juniper, pinyon pine, manzanita, and agave sharing the landscape.
-
-The upper portions of the trail offer some of the best panoramic views of Sedona's western red rock formations, including views toward Chimney Rock and Capitol Butte that are not visible from the more popular tourist viewpoints in town. The trail eventually connects to the Brins Mesa Trail, offering the possibility of a longer loop hike for those with the time and energy.
-
-Dogs on leash are welcome on this trail. The terrain is rocky in places, so dogs with sensitive paws may need booties on the more exposed sections. Bring water and sun protection, as the trail has sections of full sun exposure. The limited trailhead parking means this trail tends to be less crowded than Cathedral Rock or Devil's Bridge, which adds to its appeal. If you want a quieter Sedona hiking experience with diverse geological features, Soldier Pass delivers on all counts.`
+    tips: [
+      "The lot has room for about 14 cars and is open from 8 a.m. to 6 p.m. It closes when the free shuttle is running, so plan on the shuttle.",
+      "Do not swim or wade in the pools. Animals depend on them."
+    ],
+    alert: "Flood closures are in effect in parts of the Red Rock Ranger District. We found no order that names this trail, but washes may be damaged or running. Call 928-203-2900.",
+    nearbyTrailSlugs: [
+      "devils-bridge",
+      "airport-mesa",
+      "cathedral-rock",
+      "bell-rock-courthouse"
+    ]
   },
   {
     slug: 'bear-mountain',
-    name: 'Bear Mountain Trail',
-    region: 'Sedona',
-    distance: '4.9 miles round trip',
-    elevationGain: '2,000 ft',
-    difficulty: 'Very Hard',
-    estimatedTime: '4-6 hours',
-    dogFriendly: false,
-    feeRequired: true,
-    feeAmount: '$5 Red Rock Pass',
-    trailheadAddress: 'Doe Mountain Trailhead, Aerie Way, Sedona, AZ 86336',
-    lat: 34.9133,
-    lng: -111.8530,
-    bestSeason: 'October through April',
-    highlights: [
-      'The most challenging trail in Sedona',
-      'Unmatched 360-degree views from the summit',
-      'Rugged terrain with Class 3 scrambling sections',
-      'True wilderness feel above Sedona\'s red rock country'
+    name: "Bear Mountain Trail",
+    region: "Sedona",
+    distance: "About 5 miles round trip",
+    elevationGain: "About 2,000 ft",
+    difficulty: "Very Hard",
+    estimatedTime: "4 to 6 hours",
+    dogFriendly: true,
+    dogNote: "Leashed dogs are allowed, but the ledges are hard on them.",
+    fee: "$5 Red Rock Pass, or a national parks pass",
+    trailheadAddress: "Doe Mountain Trailhead, Boynton Pass Rd, Sedona, AZ 86336",
+    bestSeason: "October through April",
+    lead: "The hardest of Sedona’s well-known trails climbs in giant steps, and every one of them looks like the top until you get there.",
+    body: [
+      "From the road the mountain appears to be a single slope. It turns out to be a series of terraces, each separated from the next by a band of cliff that the trail finds a way through. You cross flat ground, climb, cross and climb again, on red rock at the bottom and cream-colored stone higher up.",
+      "The marked route ends at a rim with a view across canyons to the San Francisco Peaks. You will have the last part more or less to yourself, since a good many people stop at the second terrace. There is no shade and no water anywhere on it."
     ],
-    nearbyTrailSlugs: ['boynton-canyon', 'fay-canyon', 'devils-bridge'],
-    description: `Bear Mountain is Sedona's toughest mainstream trail and delivers a grueling, rewarding ascent to one of the highest points accessible by trail in the red rock area. With 2,000 feet of elevation gain in under 2.5 miles, the grade is relentless. Sections require Class 3 scrambling over exposed rock, and the route demands fitness, sure-footedness, and comfort with heights. This is not the Sedona hike you take visiting relatives on. This is the one you earn.
-
-The trail shares the Doe Mountain Trailhead off Aerie Way, accessed from Boynton Pass Road. The parking lot is shared with the much easier Doe Mountain Trail and can fill quickly on weekends. A Red Rock Pass is required. From the trailhead, the Bear Mountain Trail branches left and heads south, immediately beginning its steep ascent.
-
-The first mile climbs through juniper and pinyon pine woodland on a rocky, winding path. The terrain is rugged from the start, with loose rock and uneven footing. You gain elevation quickly, and within the first half mile, views of the Sedona landscape start appearing through gaps in the trees. The red rock formations of Boynton Canyon, Doe Mountain, and the distant spires of the western Sedona area come into view.
-
-Above the tree line, the trail enters increasingly exposed terrain. The rock here is a mix of red sandstone and lighter limestone layers, and the scrambling sections begin in earnest. You will use your hands frequently to pull yourself up rocky steps and ledges. Some sections involve ascending narrow chimneys between rock walls. The exposure increases as you climb, with drop-offs on multiple sides that require steady nerves.
-
-The trail reaches a series of false summits that can be psychologically challenging. Each time you think you have reached the top, another climbing section reveals itself above. The true summit is a broad, flat area with sparse vegetation and absolutely commanding views in every direction. To the east, the entire Sedona basin unfolds with its famous formations laid out like a geology textbook. Cathedral Rock, Bell Rock, Courthouse Butte, and the Mogollon Rim are all visible. To the west and north, the landscape transitions to the higher plateau country of the Verde Valley, and the distant San Francisco Peaks are often visible.
-
-The descent is arguably harder than the ascent. The steep, rocky terrain that was challenging to climb becomes treacherous to descend. Loose rock, steep drops, and tired legs combine to create conditions where one wrong step can result in a serious fall. Take your time, face the rock on the steepest down-climbing sections, and use your hands for stability.
-
-Critical advice: start this hike early in the morning to avoid heat and to give yourself plenty of daylight for the descent. Bring at least two liters of water per person, snacks, and a first aid kit. Wear boots with ankle support and aggressive tread. Do not attempt this trail in wet conditions, as the rock becomes extremely slippery. Dogs are not recommended or permitted on much of the route due to the technical terrain. If you have experience with strenuous mountain hiking and want to push yourself in some of the most beautiful terrain in Arizona, Bear Mountain will not disappoint. But underestimate it at your peril.`
+    tips: [
+      "Avoid it in summer, and in wind, snow or lightning at any time of year.",
+      "For the same view with a quarter of the climbing, take the Doe Mountain Trail across the road."
+    ],
+    alert: "Flood closures are in effect in parts of the Red Rock Ranger District. We found no order that names this trail, but washes may be damaged or running. Call 928-203-2900.",
+    nearbyTrailSlugs: [
+      "boynton-canyon",
+      "devils-bridge",
+      "cathedral-rock",
+      "bell-rock-courthouse"
+    ]
   },
   {
     slug: 'fay-canyon',
-    name: 'Fay Canyon Trail',
-    region: 'Sedona',
-    distance: '2.4 miles round trip',
-    elevationGain: '150 ft',
-    difficulty: 'Easy',
-    estimatedTime: '1-1.5 hours',
+    name: "Fay Canyon Trail",
+    region: "Sedona",
+    distance: "2.1 miles round trip",
+    elevationGain: "144 ft",
+    difficulty: "Easy",
+    estimatedTime: "1 to 1.5 hours",
     dogFriendly: true,
-    feeRequired: true,
-    feeAmount: '$5 Red Rock Pass',
-    trailheadAddress: 'Fay Canyon Trailhead, Boynton Pass Rd, Sedona, AZ 86336',
-    lat: 34.9040,
-    lng: -111.8420,
-    bestSeason: 'Year-round',
-    highlights: [
-      'Easy canyon walk with towering red rock walls',
-      'Natural arch accessible via a short scramble',
-      'Peaceful and shaded trail experience',
-      'Great option for families and casual hikers'
+    fee: "$5 Red Rock Pass, or a national parks pass",
+    trailheadAddress: "Fay Canyon Trailhead, Boynton Pass Rd, Sedona, AZ 86336",
+    bestSeason: "All year",
+    lead: "A short, shady, almost level walk into a red rock canyon, and a good answer when someone in the party does not want to climb.",
+    body: [
+      "The trail wanders along a sandy wash between walls of red and buff sandstone, under oaks that give real shade for much of the way. It ends at a pile of fallen rock where the canyon divides. Climb up on it, sit down, and listen for canyon wrens.",
+      "About half a mile in, an unsigned path on the right scrambles up to a natural arch that stands so close to the cliff behind it that many people walk past without seeing it. That side trip is steep and loose, and the rest of the walk is lovely without it."
     ],
-    nearbyTrailSlugs: ['boynton-canyon', 'bear-mountain', 'devils-bridge'],
-    description: `Fay Canyon is one of Sedona's hidden treasures and delivers a beautiful, peaceful canyon experience without the crowds, difficulty, or physical demands of the area's more famous trails. This easy walk into a red rock box canyon is perfect for families, older hikers, or anyone who wants to experience the magic of Sedona's landscape at a relaxed pace.
-
-The trailhead is located on Boynton Pass Road, between the Boynton Canyon and Doe Mountain trailheads. The parking area is small, holding perhaps 15 cars, but because this trail gets less traffic than its neighbors, finding a spot is usually manageable, even on weekends. A Red Rock Pass is required.
-
-From the parking area, the trail enters a woodland of juniper, cypress, and pinyon pine and heads into the mouth of Fay Canyon. The path is well-defined and mostly flat, following the canyon floor on packed dirt with only minor elevation changes. Within the first few minutes, the canyon walls begin to rise on both sides, and the signature Sedona red rock towers above the green tree canopy.
-
-The canyon is notably quiet compared to more popular Sedona destinations. The thick vegetation absorbs sound, and the enclosed nature of the canyon creates a hushed atmosphere. Birdsong is prominent here, and you may spot acorn woodpeckers, Mexican jays, and bridled titmice in the trees. The forest floor is covered with leaf litter and dappled with sunlight filtering through the canopy, and the overall feeling is more like a mountain forest than a desert trail.
-
-About halfway along the trail, an unmarked spur on the left leads to a natural sandstone arch visible in the cliff wall above. Reaching the arch requires a moderate scramble up a rocky slope that takes about 10 to 15 minutes. The scramble is steeper and more exposed than the main trail and is not suitable for everyone, but it rewards with close-up views of a beautiful natural arch framed against the sky. If you attempt it, watch your footing on the loose rock and take care near the edges.
-
-The main trail continues to its end at the base of the box canyon, where the walls converge into a dramatic amphitheater of red and white sandstone. This is a wonderful spot to sit on a rock, eat a snack, and simply absorb the beauty of the place. The layered rock walls show millions of years of geological history in their stratified bands of color.
-
-Fay Canyon is an excellent choice for morning or afternoon hikes in any season. The canyon provides shade for much of the route, making it more comfortable in summer than the fully exposed trails nearby. The easy terrain is suitable for children and dogs on leash. If you are visiting Sedona and want a break from the more strenuous and crowded options, this trail offers the red rock experience in its most peaceful and accessible form. It pairs well with the nearby Doe Mountain Trail, which is a short but more vigorous climb to a flat-topped mesa with panoramic views.`
+    tips: [
+      "It pairs well with Boynton Canyon or Doe Mountain, both a few minutes away.",
+      "Stay out of the wash if there is rain in the area."
+    ],
+    alert: "Flood closures are in effect in parts of the Red Rock Ranger District. We found no order that names this trail, but washes may be damaged or running. Call 928-203-2900.",
+    nearbyTrailSlugs: [
+      "boynton-canyon",
+      "devils-bridge",
+      "cathedral-rock",
+      "bell-rock-courthouse"
+    ]
   },
   {
     slug: 'airport-mesa',
-    name: 'Airport Mesa Loop Trail',
-    region: 'Sedona',
-    distance: '3.3 miles',
-    elevationGain: '250 ft',
-    difficulty: 'Easy to Moderate',
-    estimatedTime: '1.5-2 hours',
+    name: "Airport Mesa Loop",
+    region: "Sedona",
+    distance: "3.5 mile loop",
+    elevationGain: "535 ft",
+    difficulty: "Moderate",
+    estimatedTime: "2 to 2.5 hours",
     dogFriendly: true,
-    feeRequired: false,
-    feeAmount: null,
-    trailheadAddress: 'Airport Rd, Sedona, AZ 86336',
-    lat: 34.8560,
-    lng: -111.7780,
-    bestSeason: 'Year-round (popular sunset spot)',
-    highlights: [
-      'Best sunset views in Sedona',
-      'Panoramic 360-degree views of all major formations',
-      'Vortex site with strong local following',
-      'No Red Rock Pass required'
+    fee: "$3 to park at the top, or free at the small saddle lot",
+    trailheadAddress: "Airport Rd, Sedona, AZ 86336",
+    bestSeason: "October through May",
+    lead: "A narrow path around the edge of the mesa in the middle of Sedona, with every famous formation in view at some point.",
+    body: [
+      "Think of it as a tour of the horizon. As you circle the mesa, Cathedral Rock, Bell Rock, Thunder Mountain and Coffee Pot Rock take turns in front of you. The trail is rougher than people expect, with loose stone and a steep slope on the outside edge, so watch your feet and stop when you want to look.",
+      "The small knoll at the saddle is one of the places said to be a vortex. It is also the most popular spot in town for sunset, and the crowd usually applauds. If you would like some quiet, walk the loop in the early morning instead."
     ],
-    nearbyTrailSlugs: ['cathedral-rock', 'bell-rock-courthouse', 'soldier-pass'],
-    description: `Airport Mesa Loop Trail is Sedona's premier sunset hike and one of the best viewpoint trails in all of red rock country. Circling the mesa that serves as the foundation for the Sedona Airport, this trail provides continuously changing panoramic views of virtually every major red rock formation in the area. It is also one of the few popular Sedona trails that does not require a Red Rock Pass, making it especially accessible for visitors.
-
-The trailhead is located along Airport Road, which climbs steeply from the junction with Highway 89A to the airport at the top of the mesa. A small parking pullout near the beginning of the trail holds maybe 10 cars, and additional parking is available at a larger overlook area further up the road. The lower trailhead parking fills quickly at sunset, so arrive at least 45 minutes before sundown if an evening hike is your plan.
-
-From the lower trailhead, the loop heads south along the western edge of the mesa. Almost immediately, you are treated to sweeping views of west Sedona and the formations beyond. The trail traverses a narrow ridgeline with views dropping away on both sides. To the west, the distant Mingus Mountain and the Verde Valley are visible. To the south and east, the iconic profiles of Cathedral Rock, Bell Rock, Courthouse Butte, and the distinctive monoliths of Sedona's central corridor line the horizon.
-
-The trail surface is a mix of red rock slickrock, packed dirt, and some rocky sections. The "easy to moderate" rating reflects a few short scrambles over rock ledges and some narrow sections along the ridge. None of it is technical, but it does require attention, especially if you are distracted by the views, which you will be constantly.
-
-Airport Mesa is one of Sedona's four main vortex sites, and the energy here is said to be an "upflow" vortex associated with expansion and clarity. Whether or not you are drawn to the spiritual aspect, the physical setting is undeniably powerful. Sitting on the red rock at the edge of the mesa with 360-degree views of one of the most beautiful landscapes in America is an experience that affects people on a fundamental level.
-
-The loop continues around the eastern side of the mesa, where the views shift to include the towering walls of Wilson Mountain, the northern canyon country, and the distant rim of Oak Creek Canyon. The full loop brings you back to the trailhead with a comprehensive visual tour of the Sedona area.
-
-Sunset is the prime time for this trail, and for good reason. As the sun drops toward the western horizon, the red rock formations ignite with color. The light shifts through shades of gold, orange, red, and finally deep crimson as the sun disappears. Cathedral Rock is particularly stunning in this light, and photographers line the overlooks with tripods to capture the display.
-
-Practical notes: bring a headlamp or flashlight if you plan to watch the full sunset, as you will be hiking back in the dark. The trail has some drop-offs that are not clearly visible in low light. Dogs on leash are welcome. Water and sun protection are necessary for daytime hikes. This is one trail where the experience changes dramatically based on the time of day, so consider visiting both in the morning and at sunset if your schedule allows.`
+    tips: [
+      "The saddle lot holds only a handful of cars. Park at the top of the mesa and walk down.",
+      "The south side is fully exposed and hot from May to September."
+    ],
+    alert: "Flood closures are in effect in parts of the Red Rock Ranger District. We found no order that names this trail, but washes may be damaged or running. Call 928-203-2900.",
+    nearbyTrailSlugs: [
+      "cathedral-rock",
+      "bell-rock-courthouse",
+      "soldier-pass",
+      "devils-bridge"
+    ]
   },
   {
     slug: 'mescal-courthouse',
-    name: 'Mescal Trail to Courthouse Loop',
-    region: 'Sedona',
-    distance: '3.1 miles',
-    elevationGain: '150 ft',
-    difficulty: 'Easy',
-    estimatedTime: '1-1.5 hours',
+    name: "Mescal Trail",
+    region: "Sedona",
+    distance: "About 5 miles round trip",
+    elevationGain: "200 ft",
+    difficulty: "Easy to Moderate",
+    estimatedTime: "2 to 3 hours",
     dogFriendly: true,
-    feeRequired: true,
-    feeAmount: '$5 Red Rock Pass',
-    trailheadAddress: 'SR 179 Trailhead, Sedona, AZ 86351',
-    lat: 34.8030,
-    lng: -111.7590,
-    bestSeason: 'Year-round',
-    highlights: [
-      'Up-close views of Courthouse Butte from a quieter angle',
-      'Peaceful alternative to the busy Bell Rock Pathway',
-      'Rolling desert terrain with red rock views',
-      'Connects to an extensive trail network'
+    fee: "$5 Red Rock Pass, or a national parks pass",
+    trailheadAddress: "Mescal Trailhead, Long Canyon Rd, Sedona, AZ 86336",
+    bestSeason: "All year, early in summer",
+    lead: "A level path along the foot of Mescal Mountain, partly on open shelves of red rock, with very little climbing for the views you get.",
+    body: [
+      "This trail is popular with mountain bikers, and you can see why. It follows the contour of the mountain on smooth ground, then moves out onto a sloping bench of bare sandstone above the trees, with cliffs on one side and all of west Sedona on the other.",
+      "Walkers can go as far as they like and turn around. The first mile and a half has the best of the open rock. If you want a circuit, the Long Canyon and Deadman’s Pass trails connect with it to make a loop of several miles."
     ],
-    nearbyTrailSlugs: ['bell-rock-courthouse', 'cathedral-rock', 'airport-mesa'],
-    description: `The Mescal Trail to Courthouse Loop offers a quieter, more intimate alternative to the bustling Bell Rock Pathway. While most visitors to this area head straight for Bell Rock, the Mescal Trail approaches from a different angle and provides up-close views of Courthouse Butte with a fraction of the foot traffic. It is one of those trails that locals appreciate precisely because most tourists do not know about it.
-
-The trail begins from the SR 179 trailhead area, south of the Village of Oak Creek. A Red Rock Pass is required for parking. From the trailhead, the Mescal Trail heads west through open desert terrain dotted with juniper trees, prickly pear, and agave. The path is well-defined and gently undulating, crossing red soil that stains your shoes and reminds you that you are walking on ancient sandstone that has been weathered into fine particles over millions of years.
-
-Within the first half mile, the massive form of Courthouse Butte dominates the view ahead. From this eastern angle, the butte reveals features that are not visible from the more popular Bell Rock Pathway. The layered red and white rock bands are clearly defined, and the sheer scale of the formation becomes more apparent as you approach its base. The geological layers you are seeing span tens of millions of years, from the cream-colored Coconino Sandstone at the top through the red Schnebly Hill Formation and down to the Supai Group near the base.
-
-The trail curves around the southern base of Courthouse Butte, where you can choose to loop back toward the Bell Rock area or continue on the Courthouse Butte Loop for a full circumnavigation. The loop option takes you behind the butte into terrain that most visitors never see. The backside of Courthouse Butte has its own beauty, with dramatic erosion patterns, deep alcoves in the rock face, and views toward the distant red formations to the south.
-
-The vegetation along this trail transitions between classic desert scrub and higher-elevation juniper woodland. In the wash areas you cross, you may find seasonal wildflowers and grasses that benefit from the occasional water flow. The birdwatching here is excellent, with black-throated sparrows, Say's phoebes, and red-tailed hawks commonly spotted. In winter, the area sometimes hosts wintering sparrow flocks in impressive numbers.
-
-What makes this trail special is its sense of solitude in an area that is otherwise one of Sedona's busiest. The Mescal approach puts you in the landscape rather than on a tourist pathway. You are walking through real desert terrain with big red rock formations on the horizon, and the experience feels authentic in a way that the main pathways sometimes do not.
-
-Practical tips: this trail is dog-friendly and the flat terrain is easy on most dogs. The gentle elevation profile makes it suitable for all fitness levels. Morning light is beautiful here, casting long shadows across the red terrain and illuminating the east face of Courthouse Butte. Bring water and sun protection, as shade is minimal. This trail connects to the larger Bell Rock and Courthouse Butte trail network, so you can easily extend your hike if you want more distance. For a half-day outing, combining the Mescal approach with a full Courthouse Butte loop and a side trip to Bell Rock covers some of the best ground in the Village of Oak Creek area.`
-  }
+    tips: [
+      "Bikes are supposed to yield to walkers. Keep your ears open anyway.",
+      "The free Sedona Shuttle serves this trailhead on the days it runs."
+    ],
+    alert: "Flood damage closed the crossing of Dry Creek near the trailhead, and we could not confirm that it has reopened. Call the Red Rock Ranger District at 928-203-2900.",
+    nearbyTrailSlugs: [
+      "bell-rock-courthouse",
+      "cathedral-rock",
+      "airport-mesa",
+      "devils-bridge"
+    ]
+  },
 ];

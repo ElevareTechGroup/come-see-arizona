@@ -1,438 +1,148 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import Photo from '../components/Photo';
 import SEOHead from '../components/seo/SEOHead';
+import ClosingBand from '../components/ClosingBand';
+import { PlaceHero, Band } from '../components/PlaceParts';
 import AnswerBlock from '../components/AnswerBlock';
-import { COUNTIES, CITIES, NEIGHBORHOODS, ZIP_CODES, SCHOOL_DISTRICTS } from '../data/seedingTable';
-import { searchAll, formatPrice, formatNumber } from '../data/lookups';
-import { heroImages, getHeroImage, getCityImage } from './exploreImages';
+import { ZIP_CODES, SCHOOL_DISTRICTS } from '../data/seedingTable';
+import { COUNTIES, CITIES, NEIGHBORHOODS, searchAll, formatNumber, formatPrice } from '../data/lookups';
+import { getMarketAttribution } from '../data/dynamicLoader';
+import { COUNTY_GUIDES } from '../data/countyGuides';
+import { getHeroImage } from './exploreImages';
 
-const webPageSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: 'Explore Arizona Cities, Neighborhoods & Zip Codes',
-  description:
-    'Explore every city, neighborhood, zip code, and school district in Maricopa, Pinal, and Pima counties. Find detailed guides to Arizona communities with home prices, schools, and things to do.',
-  url: 'https://comeseearizona.com/explore',
-};
+const PATHS: Record<string, string> = { county: 'county', city: 'city', neighborhood: 'neighborhood', zip: 'zip', 'school-district': 'school-district' };
 
-type ActiveTab = 'cities' | 'neighborhoods' | 'zips' | 'districts';
+const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
+const CITIES_AZ = [...CITIES].sort(byName);
+
+const CRUMBS = [{ name: 'Home', url: '/' }, { name: 'Explore', url: '/explore' }];
+
+function PlaceSearch() {
+  const [query, setQuery] = useState('');
+  const results = searchAll(query);
+  return (
+    <div className="trail-filter place-search">
+      <p><label htmlFor="place-search">Look up a place</label></p>
+      <input id="place-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="A town, neighborhood, ZIP code or district" autoComplete="off" />
+      <div aria-live="polite">
+        {query.trim() !== '' && results.length === 0 && <p className="trail-count">Nothing here matches that. Try a ZIP code or the nearest town.</p>}
+        {results.length > 0 && (
+          <ul>
+            {results.slice(0, 8).map((result) => (
+              <li key={result.type + result.slug}>
+                <Link to={`/explore/${PATHS[result.type]}/${result.slug}`}>{result.name}</Link>
+                <span>{result.subtitle}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export default function ExplorePage() {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeTab, setActiveTab] = useState<ActiveTab>('cities');
-
-  const searchResults = searchAll(searchQuery);
-
-  const featuredCities = [...CITIES]
-    .sort((a, b) => b.population - a.population)
-    .slice(0, 16);
-
-  const citiesByCounty = COUNTIES.map((county) => ({
-    county,
-    cities: CITIES.filter((c) => c.countySlug === county.slug).sort((a, b) =>
-      a.name.localeCompare(b.name)
-    ),
-  }));
-
-  const neighborhoodsByCity = CITIES
-    .filter((city) => NEIGHBORHOODS.some((n) => n.citySlug === city.slug))
-    .map((city) => ({
-      city,
-      neighborhoods: NEIGHBORHOODS.filter((n) => n.citySlug === city.slug).sort((a, b) =>
-        a.name.localeCompare(b.name)
-      ),
-    }))
-    .sort((a, b) => a.city.name.localeCompare(b.city.name));
-
-  const zipsByCity = CITIES
-    .filter((city) => ZIP_CODES.some((z) => z.citySlug === city.slug))
-    .map((city) => ({
-      city,
-      zips: ZIP_CODES.filter((z) => z.citySlug === city.slug).sort((a, b) =>
-        a.zip.localeCompare(b.zip)
-      ),
-    }))
-    .sort((a, b) => a.city.name.localeCompare(b.city.name));
-
-  const districtsByCounty = COUNTIES.map((county) => ({
-    county,
-    districts: SCHOOL_DISTRICTS.filter((d) => d.countySlug === county.slug).sort((a, b) =>
-      a.name.localeCompare(b.name)
-    ),
-  }));
-
-  const getResultLink = (result: { type: string; slug: string }) => {
-    switch (result.type) {
-      case 'county':
-        return `/explore/county/${result.slug}`;
-      case 'city':
-        return `/explore/city/${result.slug}`;
-      case 'neighborhood':
-        return `/explore/neighborhood/${result.slug}`;
-      case 'zip':
-        return `/explore/zip/${result.slug}`;
-      case 'school-district':
-        return `/explore/school-district/${result.slug}`;
-      default:
-        return '/explore';
-    }
-  };
-
-  const getRatingClass = (rating: string) => {
-    const letter = rating.charAt(0).toUpperCase();
-    if (letter === 'A') return 'rating-a';
-    if (letter === 'B') return 'rating-b';
-    if (letter === 'C') return 'rating-c';
-    return 'rating-d';
-  };
-
   return (
     <>
       <SEOHead
-        title="Explore Arizona Cities, Neighborhoods & Zip Codes | Come See Arizona"
-        description="Explore every city, neighborhood, zip code, and school district in Maricopa, Pinal, and Pima counties. Find detailed guides to Arizona communities with home prices, schools, and things to do."
+        title="Arizona Communities: Cities, Neighborhoods and ZIP Codes | Come See Arizona"
+        description={`Guides to ${CITIES.length} cities and towns around Phoenix and Tucson, with ${NEIGHBORHOODS.length} neighborhoods, ${new Set(ZIP_CODES.map((z) => z.zip)).size} ZIP codes and ${SCHOOL_DISTRICTS.length} school districts.`}
         canonical="/explore"
-        schema={webPageSchema}
-        breadcrumbs={[
-          { name: 'Home', url: '/' },
-          { name: 'Explore Arizona', url: '/explore' },
-        ]}
+        schema={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Arizona Communities', url: 'https://comeseearizona.com/explore' }}
+        breadcrumbs={CRUMBS}
       />
 
-      {/* A) Hero Section */}
-      <div className="explore-hero">
-        <div className="explore-hero-bg">
-          <img src={heroImages.explore} alt="Arizona desert panorama" className="card-img" />
+      <PlaceHero image={getHeroImage('maricopa')} alt="Downtown Phoenix" crumbs={CRUMBS} title="Where people live in Arizona" tagline={`${CITIES.length} cities and towns around Phoenix and Tucson`} />
+
+      <div className="explore-container guide-open">
+        <div>
+          <AnswerBlock answer="Four out of five Arizonans live in one of three counties, Maricopa, Pinal and Pima, which run in a line from the far side of Phoenix down past Tucson. These pages cover the towns in them one at a time: what each is like, how it came about, what houses are reported to cost, and what to look into before you buy one." />
+          <nav className="page-menu" aria-label="On this page">
+            <a href="#counties">Counties</a>
+            <a href="#cities">Cities and towns</a>
+            <a href="#neighborhoods">Neighborhoods</a>
+            <a href="#zips">ZIP codes</a>
+            <a href="#schools">School districts</a>
+          </nav>
         </div>
-        <div className="explore-hero-overlay" />
-        <div className="explore-hero-content">
-          <div className="breadcrumb-hero">
-            <Link to="/">Home</Link> &nbsp;&gt;&nbsp; Explore Arizona
-          </div>
-          <h1>Explore Arizona</h1>
-          <p className="hero-subtitle">
-            Discover every city, neighborhood, and community across the Valley
-          </p>
-        </div>
+        <PlaceSearch />
       </div>
 
-      <AnswerBlock answer="Come See Arizona covers every city, neighborhood, zip code, and school district across Maricopa, Pinal, and Pima counties. Browse 42 cities, 130-plus neighborhoods, 180 zip codes, and 34 school districts with median home prices, walk scores, school ratings, and local insights powered by current ARMLS data." />
-
-      {/* B) Search Bar */}
-      <div className="explore-container">
-        <div className="explore-search">
-          <div className="explore-search-input">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-              />
-            </svg>
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search cities, neighborhoods, zip codes..."
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery('')}
-                aria-label="Clear search"
-                style={{ padding: '8px', color: '#9A9188' }}
-              >
-                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            )}
-          </div>
-          {searchQuery && searchResults.length > 0 && (
-            <div className="explore-search-dropdown">
-              {searchResults.map((result) => (
-                <Link
-                  key={`${result.type}-${result.slug}`}
-                  to={getResultLink(result)}
-                  onClick={() => setSearchQuery('')}
-                >
-                  <span className="result-name">{result.name}</span>
-                  <span className="result-subtitle">{result.subtitle}</span>
-                </Link>
-              ))}
-            </div>
-          )}
-          {searchQuery && searchResults.length === 0 && (
-            <div className="explore-search-dropdown" style={{ padding: '20px 24px', color: '#9A9188', fontSize: '14px' }}>
-              No results found for &ldquo;{searchQuery}&rdquo;
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* C) Stats Row */}
-      <div className="explore-container">
-        <div className="explore-stats-row">
-          {[
-            { label: 'Counties', value: COUNTIES.length },
-            { label: 'Cities', value: CITIES.length },
-            { label: 'Neighborhoods', value: NEIGHBORHOODS.length },
-            { label: 'Zip Codes', value: ZIP_CODES.length },
-            { label: 'School Districts', value: SCHOOL_DISTRICTS.length },
-          ].map((stat) => (
-            <div key={stat.label} className="explore-stat-card">
-              <div className="stat-number">{formatNumber(stat.value)}</div>
-              <div className="stat-label">{stat.label}</div>
-            </div>
+      <Band id="counties" title="Start with the county" tint>
+        <div className="guide-grid guide-grid-three guide-grid-even">
+          {COUNTIES.map((county) => (
+            <Link className="guide-card" to={`/explore/county/${county.slug}`} key={county.slug}>
+              <Photo src={getHeroImage(county.slug)} alt={county.name} sizes="(max-width: 640px) 100vw, 33vw" />
+              <h3>{county.name}</h3>
+              <p>{COUNTY_GUIDES[county.slug].tagline}. {formatNumber(county.population)} residents, with a reported median home price of {formatPrice(county.medianHomePrice)}.</p>
+            </Link>
           ))}
         </div>
-      </div>
+      </Band>
 
-      {/* D) Counties Section */}
-      <div className="explore-section">
-        <div className="explore-container-narrow">
-          <h2 className="explore-section-title">Explore by County</h2>
-        </div>
-        <div className="explore-container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '32px', maxWidth: 1200, margin: '0 auto', padding: '0 24px' }}>
-            {COUNTIES.map((county) => {
-              const cityCount = CITIES.filter((c) => c.countySlug === county.slug).length;
-              return (
-                <Link
-                  key={county.slug}
-                  to={`/explore/county/${county.slug}`}
-                  className="explore-image-card county-card"
-                  style={{ maxWidth: '380px', width: '100%', justifySelf: 'center' }}
-                >
-                  <img src={getHeroImage(county.slug)} alt={county.name} className="card-img" />
-                  <div className="card-gradient" />
-                  <div className="card-body">
-                    <h3>{county.name}</h3>
-                    <div className="card-stats">
-                      <span>Pop. {formatNumber(county.population)}</span>
-                      <span>{formatPrice(county.medianHomePrice)}</span>
-                      <span>{cityCount} cities</span>
-                    </div>
-                    <span className="card-link">
-                      Explore &rarr;
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
+      <Band id="cities" title="Cities and towns">
+        {COUNTIES.map((county) => (
+          <div className="place-group" key={county.slug}>
+            <h3>{county.name}</h3>
+            <ul className="place-index">
+              {CITIES_AZ.filter((city) => city.countySlug === county.slug).map((city) => (
+                <li key={city.slug}>
+                  <Link to={`/explore/city/${city.slug}`}>{city.name}</Link>
+                  <span>{formatNumber(city.population)} residents, {formatPrice(city.medianHomePrice)}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-      </div>
+        ))}
+        <p className="story-sources">Residents are from the 2020 Census, and the price beside each is the reported median. {getMarketAttribution()}</p>
+      </Band>
 
-      {/* E) Featured Cities */}
-      <div className="explore-section alt-bg">
-        <div className="explore-container-narrow">
-          <h2 className="explore-section-title">Featured Cities</h2>
+      <Band id="neighborhoods" title="Neighborhoods" tint>
+        <div className="place-columns">
+          {CITIES_AZ.map((city) => {
+            const items = NEIGHBORHOODS.filter((n) => n.citySlug === city.slug).sort(byName);
+            return items.length > 0 && (
+              <div key={city.slug}>
+                <h3>{city.name}</h3>
+                <ul>{items.map((n) => <li key={n.slug}><Link to={`/explore/neighborhood/${n.slug}`}>{n.name}</Link></li>)}</ul>
+              </div>
+            );
+          })}
         </div>
-        <div className="explore-container">
-          <div className="explore-card-grid">
-            {featuredCities.map((city) => (
-              <Link
-                key={city.slug}
-                to={`/explore/city/${city.slug}`}
-                className="explore-image-card city-card"
-              >
-                <img src={getCityImage(city.slug)} alt={city.name} className="card-img" />
-                <div className="card-gradient" />
-                <div className="card-body">
-                  <h3 style={{ fontSize: '18px' }}>{city.name}</h3>
-                  <div className="card-stats">
-                    <span>Pop. {formatNumber(city.population)}</span>
-                    <span>{formatPrice(city.medianHomePrice)}</span>
-                  </div>
-                </div>
-              </Link>
-            ))}
+      </Band>
+
+      <Band id="zips" title="ZIP codes">
+        <div className="place-columns place-columns-zips">
+          {CITIES_AZ.map((city) => {
+            const items = ZIP_CODES.filter((z) => z.citySlug === city.slug).sort((a, b) => a.zip.localeCompare(b.zip));
+            return items.length > 0 && (
+              <div key={city.slug}>
+                <h3>{city.name}</h3>
+                <ul>{items.map((z) => <li key={z.zip}><Link to={`/explore/zip/${z.zip}`}>{z.zip}</Link></li>)}</ul>
+              </div>
+            );
+          })}
+        </div>
+      </Band>
+
+      <Band id="schools" title="School districts" tint>
+        {COUNTIES.map((county) => (
+          <div className="place-group" key={county.slug}>
+            <h3>{county.name}</h3>
+            <ul className="place-index">
+              {SCHOOL_DISTRICTS.filter((d) => d.countySlug === county.slug).sort(byName).map((d) => (
+                <li key={d.slug}>
+                  <Link to={`/explore/school-district/${d.slug}`}>{d.name.replace(/ School District/, '')}</Link>
+                  <span>{formatNumber(d.studentCount)} students</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-      </div>
+        ))}
+      </Band>
 
-      {/* F) Browse by Type */}
-      <div className="explore-section">
-        <div className="explore-container-narrow">
-          <h2 className="explore-section-title">Browse by Type</h2>
-        </div>
-        <div className="explore-container">
-          <div className="explore-tabs">
-            {([
-              { key: 'cities' as ActiveTab, label: `Cities (${CITIES.length})` },
-              { key: 'neighborhoods' as ActiveTab, label: `Neighborhoods (${NEIGHBORHOODS.length})` },
-              { key: 'zips' as ActiveTab, label: `Zip Codes (${ZIP_CODES.length})` },
-              { key: 'districts' as ActiveTab, label: `Districts (${SCHOOL_DISTRICTS.length})` },
-            ]).map((tab) => (
-              <button
-                key={tab.key}
-                className={`explore-tab${activeTab === tab.key ? ' active' : ''}`}
-                onClick={() => setActiveTab(tab.key)}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Cities Tab */}
-          {activeTab === 'cities' && (
-            <div className="explore-grid-3">
-              {citiesByCounty.map(({ county, cities }) => (
-                <div key={county.slug}>
-                  <h4 style={{
-                    fontFamily: 'var(--font-heading)',
-                    fontSize: '18px',
-                    fontWeight: 700,
-                    marginBottom: '16px',
-                    color: 'var(--color-text)',
-                  }}>
-                    {county.name}
-                  </h4>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                    {cities.map((city) => (
-                      <Link
-                        key={city.slug}
-                        to={`/explore/city/${city.slug}`}
-                        className="explore-pill"
-                      >
-                        {city.name}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* Neighborhoods Tab */}
-          {activeTab === 'neighborhoods' && (
-            <div style={{ columnCount: 3, columnGap: '32px' }}>
-              {neighborhoodsByCity.map(({ city, neighborhoods }) => (
-                <div key={city.slug} style={{ breakInside: 'avoid', marginBottom: '24px' }}>
-                  <h4 style={{
-                    fontFamily: 'var(--font-heading)',
-                    fontSize: '16px',
-                    fontWeight: 700,
-                    marginBottom: '10px',
-                    color: 'var(--color-text)',
-                  }}>
-                    {city.name}
-                  </h4>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                    {neighborhoods.map((n) => (
-                      <Link
-                        key={n.slug}
-                        to={`/explore/neighborhood/${n.slug}`}
-                        className="explore-pill"
-                      >
-                        {n.name}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* Zips Tab */}
-          {activeTab === 'zips' && (
-            <div style={{ columnCount: 3, columnGap: '32px' }}>
-              {zipsByCity.map(({ city, zips }) => (
-                <div key={city.slug} style={{ breakInside: 'avoid', marginBottom: '24px' }}>
-                  <h4 style={{
-                    fontFamily: 'var(--font-heading)',
-                    fontSize: '16px',
-                    fontWeight: 700,
-                    marginBottom: '10px',
-                    color: 'var(--color-text)',
-                  }}>
-                    {city.name}
-                  </h4>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                    {zips.map((z) => (
-                      <Link
-                        key={z.zip}
-                        to={`/explore/zip/${z.zip}`}
-                        className="explore-pill"
-                      >
-                        {z.zip}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* Districts Tab */}
-          {activeTab === 'districts' && (
-            <div>
-              {districtsByCounty.map(({ county, districts }) => (
-                <div key={county.slug} style={{ marginBottom: '32px' }}>
-                  <h4 style={{
-                    fontFamily: 'var(--font-heading)',
-                    fontSize: '18px',
-                    fontWeight: 700,
-                    marginBottom: '16px',
-                    color: 'var(--color-text)',
-                  }}>
-                    {county.name}
-                  </h4>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-                    {districts.map((d) => (
-                      <Link
-                        key={d.slug}
-                        to={`/explore/school-district/${d.slug}`}
-                        className="explore-pill"
-                        style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
-                      >
-                        {d.name}
-                        <span
-                          className={`rating-badge ${getRatingClass(d.rating)}`}
-                          style={{ width: '26px', height: '26px', fontSize: '12px', borderRadius: '6px' }}
-                        >
-                          {d.rating}
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* G) Footer CTA */}
-      <div className="explore-section alt-bg" style={{ textAlign: 'center' }}>
-        <div className="explore-container">
-          <p style={{
-            fontFamily: 'var(--font-body)',
-            fontSize: '18px',
-            color: 'var(--color-text-secondary)',
-            marginBottom: '20px',
-          }}>
-            Can&apos;t find what you&apos;re looking for?
-          </p>
-          <Link
-            to="/"
-            style={{
-              display: 'inline-block',
-              background: 'var(--color-primary)',
-              color: 'white',
-              padding: '14px 32px',
-              borderRadius: '50px',
-              fontFamily: 'var(--font-body)',
-              fontWeight: 600,
-              fontSize: '15px',
-              transition: 'background 0.2s',
-            }}
-          >
-            Back to Homepage
-          </Link>
-        </div>
-      </div>
+      <ClosingBand title="Thinking about a move?" ask="Tell us which town you have in mind and we will tell you what has sold there recently, and what the numbers on this page leave out." />
     </>
   );
 }

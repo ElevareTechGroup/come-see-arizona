@@ -1,3 +1,4 @@
+import { photoSrc, shareImage } from '../../data/photos';
 import { Helmet } from 'react-helmet-async';
 import { siteConfig } from '../../data/siteConfig';
 
@@ -13,7 +14,7 @@ interface SEOHeadProps {
   imageAlt?: string;
 }
 
-const DEFAULT_IMAGE = `${siteConfig.siteUrl}/hero-desert.jpg`;
+const DEFAULT_IMAGE = photoSrc('hopi');
 
 export default function SEOHead({
   title,
@@ -28,11 +29,8 @@ export default function SEOHead({
   const fullCanonical = `${siteUrl}${canonical}`;
 
   // Allow root-relative or absolute image URLs; fall back to the site hero.
-  const resolvedImage = image
-    ? image.startsWith('http')
-      ? image
-      : `${siteUrl}${image}`
-    : DEFAULT_IMAGE;
+  const sharePath = shareImage(image ?? DEFAULT_IMAGE);
+  const resolvedImage = sharePath.startsWith('http') ? sharePath : `${siteUrl}${sharePath}`;
   const resolvedImageAlt = imageAlt || title;
 
   const breadcrumbSchema = {
@@ -46,7 +44,10 @@ export default function SEOHead({
     })),
   };
 
-  const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+  // Structured data needs full image addresses.
+  const schemas: object[] = JSON.parse(
+    JSON.stringify(schema ? (Array.isArray(schema) ? schema : [schema]) : []).replaceAll('"/photos/', `"${siteUrl}/photos/`),
+  );
 
   return (
     <Helmet>

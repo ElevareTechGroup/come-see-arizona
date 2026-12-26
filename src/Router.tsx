@@ -1,6 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { lazy, Suspense, useEffect, useState, useSyncExternalStore } from 'react';
-import { Search } from 'lucide-react';
 import App from './App';
 import ScrollToTop from './components/ScrollToTop';
 import SiteHeader from './components/SiteHeader';
@@ -10,7 +9,7 @@ const CommandPalette = lazy(() => import('./components/CommandPalette'));
 
 /**
  * Global search launcher: mounts after hydration (no SSR mismatch), opens the
- * command palette via ⌘K / Ctrl+K, the floating button, or a
+ * command palette via ⌘K / Ctrl+K, or a
  * `csa:open-search` custom event (dispatched by nav search buttons).
  */
 const emptySubscribe = () => () => {};
@@ -43,15 +42,6 @@ function SearchLauncher() {
 
   return (
     <>
-      <button
-        className="global-search-fab"
-        onClick={() => { setEverOpened(true); setOpen(true); }}
-        aria-label="Search Come See Arizona (Command+K)"
-      >
-        <Search size={18} aria-hidden="true" />
-        <span className="global-search-fab-label">Search</span>
-        <kbd className="global-search-fab-kbd">⌘K</kbd>
-      </button>
       {everOpened && (
         <Suspense fallback={null}>
           <CommandPalette open={open} onOpenChange={setOpen} />
@@ -66,7 +56,6 @@ const EatAndDrinkPage = lazy(() => import('./pages/EatAndDrinkPage'));
 const WhereToStayPage = lazy(() => import('./pages/WhereToStayPage'));
 const TravelGuidesPage = lazy(() => import('./pages/TravelGuidesPage'));
 const ArticlePage = lazy(() => import('./pages/ArticlePage'));
-const HikingGuidePage = lazy(() => import('./pages/HikingGuidePage'));
 const TrailPage = lazy(() => import('./pages/TrailPage'));
 const TrailsLandingPage = lazy(() => import('./pages/TrailsLandingPage'));
 const ItineraryPage = lazy(() => import('./pages/ItineraryPage'));
@@ -90,6 +79,7 @@ const ContactPage = lazy(() => import('./pages/ContactPage'));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
 const TermsOfUsePage = lazy(() => import('./pages/TermsOfUsePage'));
 const AccessibilityPage = lazy(() => import('./pages/AccessibilityPage'));
+const PhotoCreditsPage = lazy(() => import('./pages/PhotoCreditsPage'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function LoadingFallback() {
@@ -97,7 +87,7 @@ function LoadingFallback() {
     <div className="min-h-screen flex items-center justify-center bg-white">
       <div className="text-center">
         <div className="w-8 h-8 border-4 border-[#C1502E] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-        <p className="font-['Inter'] text-[#6B6259]">Loading...</p>
+        <p className="text-[#3F5263]">Loading...</p>
       </div>
     </div>
   );
@@ -118,7 +108,6 @@ export default function Router() {
           <Route path="/eat-and-drink" element={<EatAndDrinkPage />} />
           <Route path="/where-to-stay" element={<WhereToStayPage />} />
           <Route path="/travel-guides" element={<TravelGuidesPage />} />
-          <Route path="/articles/arizona-best-hiking-trails" element={<HikingGuidePage />} />
           <Route path="/articles/:slug" element={<ArticlePage />} />
           <Route path="/trails" element={<TrailsLandingPage />} />
           <Route path="/trails/:slug" element={<TrailPage />} />
@@ -133,6 +122,7 @@ export default function Router() {
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/terms-of-use" element={<TermsOfUsePage />} />
           <Route path="/accessibility" element={<AccessibilityPage />} />
+          <Route path="/photo-credits" element={<PhotoCreditsPage />} />
           <Route path="/housing-market" element={<HousingMarketPage />} />
           <Route path="/housing-market/:citySlug" element={<CityHousingMarketPage />} />
           <Route path="/explore" element={<ExplorePage />} />

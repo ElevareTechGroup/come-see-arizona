@@ -7,7 +7,7 @@ const EFFECTIVE_DATE = 'July 11, 2026';
 function LegalSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section style={{ marginBottom: 40 }}>
-      <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 22, fontWeight: 700, color: '#211B24', marginBottom: 12 }}>
+      <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 22, fontWeight: 700, color: '#10263B', marginBottom: 12 }}>
         {title}
       </h2>
       {children}
@@ -17,7 +17,7 @@ function LegalSection({ title, children }: { title: string; children: React.Reac
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ fontFamily: 'var(--font-body)', fontSize: 16, lineHeight: 1.8, color: '#4A4239', marginBottom: 12 }}>
+    <p style={{ fontFamily: 'var(--font-body)', fontSize: 16, lineHeight: 1.8, color: '#2B3F51', marginBottom: 12 }}>
       {children}
     </p>
   );
@@ -50,9 +50,9 @@ export default function TermsOfUsePage() {
         ]}
       />
 
-      <div style={{ background: '#211B24', padding: '72px 24px 56px' }}>
-        <div style={{ maxWidth: 800, margin: '0 auto' }}>
-          <div style={{ fontFamily: 'var(--font-body)', fontSize: 14, color: 'rgba(255,255,255,0.7)', marginBottom: 16 }}>
+      <div style={{ background: '#10263B', padding: '72px 24px 56px' }}>
+        <div className="page-read">
+          <div style={{ fontFamily: 'var(--font-body)', fontSize: 16, color: 'rgba(255,255,255,0.7)', marginBottom: 16 }}>
             <Link to="/" style={{ color: 'rgba(255,255,255,0.7)' }}>Home</Link> &nbsp;&gt;&nbsp; Terms of Use
           </div>
           <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 40, fontWeight: 700, color: '#fff', marginBottom: 12 }}>
@@ -65,7 +65,7 @@ export default function TermsOfUsePage() {
       </div>
 
       <div style={{ background: '#fff', padding: '56px 24px 72px' }}>
-        <div style={{ maxWidth: 800, margin: '0 auto' }}>
+        <div className="page-read">
           <P>
             Welcome to Come See Arizona. By accessing comeseearizona.com (the "Site"), you agree to these terms of
             use. If you do not agree, please do not use the Site.
@@ -73,9 +73,9 @@ export default function TermsOfUsePage() {
 
           <LegalSection title="What the Site Is">
             <P>
-              Come See Arizona is an independent travel and community guide to the state of Arizona. It publishes
+              Come See Arizona is a travel and community guide to the state of Arizona. It publishes
               editorial content about destinations, events, dining, trails, neighborhoods, and housing market trends.
-              The Site is operated in partnership with {siteConfig.brokerageName}, a licensed Arizona real estate
+              The Site is published by {siteConfig.brokerageName}, a licensed Arizona real estate
               brokerage. The Site is not affiliated with the Arizona Office of Tourism or any government agency.
             </P>
           </LegalSection>
@@ -85,7 +85,7 @@ export default function TermsOfUsePage() {
               You may browse, read, and share links to the Site for personal, non-commercial purposes. You may quote
               brief excerpts with attribution and a link to the source page. AI assistants and search engines may
               cite and summarize our content with attribution to Come See Arizona; see our{' '}
-              <Link to="/ai" style={{ color: '#C1502E', fontWeight: 600 }}>AI reference page</Link> for citation guidance.
+              <Link to="/ai" style={{ color: '#00666E', fontWeight: 600 }}>AI reference page</Link> for citation guidance.
               You may not republish substantial portions of the Site, scrape it to build a competing product, or use
               it in a way that misrepresents the source of the content.
             </P>
@@ -155,8 +155,8 @@ export default function TermsOfUsePage() {
           <LegalSection title="Contact">
             <P>
               Questions about these terms can be sent to{' '}
-              <a href="mailto:info@comeseearizona.com" style={{ color: '#C1502E', fontWeight: 600 }}>info@comeseearizona.com</a>{' '}
-              or through our <Link to="/contact" style={{ color: '#C1502E', fontWeight: 600 }}>contact page</Link>.
+              <a href="mailto:info@comeseearizona.com" style={{ color: '#00666E', fontWeight: 600 }}>info@comeseearizona.com</a>{' '}
+              or through our <Link to="/contact" style={{ color: '#00666E', fontWeight: 600 }}>contact page</Link>.
             </P>
           </LegalSection>
         </div>

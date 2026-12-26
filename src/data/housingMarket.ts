@@ -1,5 +1,5 @@
 /**
- * Assembles the /housing-market report pages from verified market data.
+ * Assembles the /housing-market report pages from the reported market data.
  *
  * Every number on these pages comes from marketPrices.json (via
  * dynamicLoader) joined to the static city records for names and county
@@ -9,7 +9,10 @@
 
 import { getAllCityMarkets, getCityMarket, getCountyMarket, getMarketPricesLastUpdated } from './dynamicLoader';
 import type { DynamicCityPrice } from './dynamicLoader';
+import { formatReportMonth } from './marketData';
 import { getCity, getCounty } from './lookups';
+
+export { formatPriceFull, formatReportMonth } from './marketData';
 
 export interface MarketReportRow {
   slug: string;
@@ -19,27 +22,12 @@ export interface MarketReportRow {
   market: DynamicCityPrice;
 }
 
-const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-
-/** Exact dollar figure ("$461,457") for report pages, where precision is the point (site-wide formatPrice abbreviates to $461K). */
-export function formatPriceFull(price: number): string {
-  return `$${price.toLocaleString('en-US')}`;
-}
-
-/** "2026-07-05" or "2026-07" -> "July 2026". Falls back to the raw string. */
-export function formatReportMonth(isoDate: string): string {
-  const match = /^(\d{4})-(\d{2})/.exec(isoDate);
-  if (!match) return isoDate;
-  const month = MONTH_NAMES[Number(match[2]) - 1];
-  return month ? `${month} ${match[1]}` : isoDate;
-}
-
 /** The report's display month, from the data file's lastUpdated stamp. */
 export function getReportMonth(): string {
   return formatReportMonth(getMarketPricesLastUpdated());
 }
 
-/** All cities with verified market data, joined to their static records. */
+/** All cities with a reported price, joined to their static records. */
 export function getMarketReportRows(): MarketReportRow[] {
   const rows: MarketReportRow[] = [];
   for (const [slug, market] of Object.entries(getAllCityMarkets())) {
@@ -61,15 +49,6 @@ export function getMarketReportRows(): MarketReportRow[] {
 export function getMetroRows(metro: 'phoenix' | 'tucson'): MarketReportRow[] {
   const counties = metro === 'phoenix' ? ['maricopa', 'pinal'] : ['pima'];
   return getMarketReportRows().filter((r) => counties.includes(r.countySlug));
-}
-
-/** Cities with a verified year-over-year figure, sorted by movement (parse is for ordering only; the displayed value is the raw string). */
-export function getYoyMovers(): Array<MarketReportRow & { yoyValue: number }> {
-  return getMarketReportRows()
-    .filter((r) => r.market.yearOverYearChange)
-    .map((r) => ({ ...r, yoyValue: parseFloat((r.market.yearOverYearChange as string).replace('%', '')) }))
-    .filter((r) => !Number.isNaN(r.yoyValue))
-    .sort((a, b) => b.yoyValue - a.yoyValue);
 }
 
 export function getReportRow(slug: string): MarketReportRow | undefined {

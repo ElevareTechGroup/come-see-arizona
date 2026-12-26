@@ -1,28 +1,21 @@
 import type { Neighborhood } from './types';
 
+// Facts and ZIP codes checked in December 2026 against city, National Park Service and
+// developer pages, and against Census Bureau maps. homeTypes is unconfirmed and not
+// shown on the site until MLS data can check it.
 export const NEIGHBORHOODS: Neighborhood[] = [
-  // ============================================================
-  // PHOENIX (citySlug: "phoenix", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "arcadia",
     name: "Arcadia",
     citySlug: "phoenix",
     countySlug: "maricopa",
     zipCodes: ["85018", "85008"],
-    description:
-      "Arcadia is the neighborhood that makes people fall in love with Phoenix. Nestled between Camelback Mountain to the north and the Arizona Canal to the south, this pocket of the city blends midcentury ranch homes with sleek new luxury builds shaded by mature citrus trees and towering palms. Residents jog and bike along the canal paths, grab a pastry at La Grande Orange, and hike Camelback before the heat sets in. The lots here are generous, the yards are green, and the restaurants along 44th Street keep the dining scene lively without the Scottsdale crowds. If you want a neighborhood that feels both established and evolving, Arcadia delivers on every front.",
-    medianHomePrice: 1200000,
-    homeTypes: ["Single-Family", "Luxury Estate", "Ranch"],
-    vibe: "Tree-lined streets with a mix of midcentury ranch homes and new luxury builds tucked between Camelback and the canal.",
-    nearbySchools: ["Arcadia High School", "Hopi Elementary", "Tavan Elementary"],
-    walkScore: 45,
-    highlights: [
-      "Camelback Mountain hiking",
-      "La Grande Orange Grocery",
-      "Postino WineCafe",
-      "Canal running paths",
+    districts: ["Scottsdale Unified School District"],
+    description: "Arcadia lies at the south foot of Camelback Mountain, roughly from 44th Street to 68th Street between Camelback Road and the Arizona Canal, and it crosses the city line from Phoenix into Scottsdale without much announcement.",
+    more: [
+      "The Arcadia Water Company was founded in 1919 to bring irrigation to what became citrus groves, and the first lots were sold as small farms of four to ten acres. Most have been divided since, though half an acre and more is still common, and a good number of yards keep a few of the old orange and grapefruit trees. Ranch houses from the 1950s stand beside the large new houses that have been replacing them for the past twenty years.",
     ],
+    homeTypes: ["Single-Family", "Luxury Estate", "Ranch"],
   },
   {
     slug: "biltmore",
@@ -30,23 +23,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "phoenix",
     countySlug: "maricopa",
     zipCodes: ["85016"],
-    description:
-      "The Biltmore area carries a legacy that stretches back to the 1929 opening of the Arizona Biltmore resort, designed with input from Frank Lloyd Wright. Today, the neighborhood surrounds that iconic property with a mix of luxury condos, gated estates, and elegant single-family homes. Biltmore Fashion Park anchors the retail scene with high-end boutiques and restaurants like The Capital Grille and True Food Kitchen. The tree-lined streets feel more like a resort campus than a typical subdivision, and the proximity to both Camelback Mountain and the 51 freeway makes it a practical choice for professionals who want polish without a long commute. Sunday brunch at Wrigley Mansion remains a local tradition worth keeping.",
-    medianHomePrice: 850000,
+    districts: ["Phoenix Union High School District","Madison Elementary School District"],
+    description: "The Biltmore area takes its name from the Arizona Biltmore, the resort near 24th Street and Camelback Road that opened on February 23, 1929. Albert Chase McArthur was the architect, with Frank Lloyd Wright consulting on the patterned concrete blocks.",
+    more: [
+      "What surrounds it now is a mix that is unusual for Phoenix: gated streets of large houses beside the golf courses, townhouses and mid-rise condominiums a few blocks away, and the offices and shops of the Camelback corridor within walking distance of both.",
+    ],
     homeTypes: ["Condo", "Luxury Estate", "Single-Family", "Townhome"],
-    vibe: "Polished resort living near the Arizona Biltmore with upscale shopping at Biltmore Fashion Park.",
-    nearbySchools: [
-      "Madison Simis Elementary",
-      "Biltmore Preparatory Academy",
-      "Camelback High School",
-    ],
-    walkScore: 55,
-    highlights: [
-      "Arizona Biltmore Resort",
-      "Biltmore Fashion Park",
-      "Wrigley Mansion",
-      "Frank Lloyd Wright architecture",
-    ],
   },
   {
     slug: "north-central",
@@ -54,24 +36,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "phoenix",
     countySlug: "maricopa",
     zipCodes: ["85012", "85013", "85014"],
-    description:
-      "North Central is the neighborhood that longtime Phoenicians brag about. The corridor along Central Avenue from Camelback Road up to Northern Avenue is lined with mature trees, historic homes, and locally owned businesses that give the area its distinct character. Families gather at Luci's at the Orchard for weekend breakfast, kids ride bikes to neighborhood parks, and the Saturday farmers market draws regulars who know each vendor by name. Homes range from 1940s brick bungalows to custom contemporary builds, and the lots are bigger than anywhere else this close to downtown. North Central proves you do not have to leave the city to find a real neighborhood with deep roots and genuine community.",
-    medianHomePrice: 650000,
+    districts: [],
+    description: "North Central Phoenix follows Central Avenue north of Camelback Road, on land that William J. Murphy, the builder of the Arizona Canal, platted as the Orangewood subdivision in 1895.",
+    more: [
+      "Wealthy families built country estates along the avenue in the 1920s and 1930s, when it was still well outside the city, and the larger lots date from then. The dirt path beside Central is the Murphy Bridle Path, about two and a half miles from Bethany Home Road to the canal. The Arizona Horse Lovers Club put up its sign in 1948, and these days it carries far more runners and dog walkers than horses.",
+    ],
     homeTypes: ["Single-Family", "Historic Bungalow", "Ranch", "Custom"],
-    vibe: "One of Phoenix's most established corridors where mature trees line Central Avenue and families gather at local coffee shops.",
-    nearbySchools: [
-      "Madison Highland Prep",
-      "Camelback High School",
-      "Central High School",
-      "Royal Palm Middle School",
-    ],
-    walkScore: 52,
-    highlights: [
-      "Central Avenue corridor",
-      "Phoenix Mountain Preserve",
-      "Luci's at the Orchard",
-      "North Central farmers market",
-    ],
   },
   {
     slug: "camelback-east",
@@ -79,19 +49,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "phoenix",
     countySlug: "maricopa",
     zipCodes: ["85018"],
-    description:
-      "Camelback East puts you on the slopes of one of Arizona's most famous landmarks. The homes here climb the hillside east of Camelback Mountain, offering panoramic views of the valley floor and city lights that stretch to the horizon. Echo Canyon Trail is practically in the backyard, and residents can be at the Scottsdale border in minutes. The housing stock includes sprawling estates with private casitas, updated midcentury gems, and newer luxury builds designed to frame the mountain. Dining options along Camelback Road range from neighborhood Italian spots to resort-caliber restaurants at The Phoenician and Sanctuary on Camelback. This is aspirational Phoenix living with a surprisingly relaxed, outdoorsy vibe.",
-    medianHomePrice: 750000,
-    homeTypes: ["Single-Family", "Luxury Estate", "Condo"],
-    vibe: "Upscale living on the slopes of Camelback Mountain with panoramic city views and quick access to Scottsdale.",
-    nearbySchools: ["Arcadia High School", "Tavan Elementary", "Hopi Elementary"],
-    walkScore: 40,
-    highlights: [
-      "Echo Canyon Trail",
-      "Camelback Mountain summit",
-      "The Phoenician resort nearby",
-      "Sanctuary on Camelback",
+    districts: ["Phoenix Union High School District","Creighton Elementary School District"],
+    description: "Camelback East is one of the 15 urban villages Phoenix uses for planning. It sits between Piestewa Peak and Camelback Mountain, next to Paradise Valley and Scottsdale, and one of its two centers is the business district at 24th Street and Camelback Road.",
+    more: [
+      "A village is a planning area and covers a great deal of ground, so the name takes in several places people know better by their own names, Arcadia and the Biltmore among them. Much of the housing between them went up from 1950 to 1970.",
     ],
+    homeTypes: ["Single-Family", "Luxury Estate", "Condo"],
   },
   {
     slug: "desert-ridge",
@@ -99,23 +62,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "phoenix",
     countySlug: "maricopa",
     zipCodes: ["85050"],
-    description:
-      "Desert Ridge is north Phoenix's answer to the master-planned question. Built in the early 2000s around the massive Desert Ridge Marketplace, this community delivers wide streets, community parks, and mountain views in nearly every direction. Families love the top-rated Pinnacle High School, the abundance of youth sports leagues at Cashman Park, and the convenience of having Target, Trader Joe's, and dozens of restaurants within a few minutes' drive. The Musical Instrument Museum sits at the community's edge, and the 101 freeway provides quick access to Scottsdale and Tempe. Homes are well-maintained and range from entry-level townhomes to spacious family houses with pools and three-car garages.",
-    medianHomePrice: 550000,
+    districts: ["Paradise Valley Unified School District"],
+    description: "Desert Ridge is a planned community of about 5,700 acres in northeast Phoenix, laid out on state trust land under a plan the city adopted in 1990. The first houses sold in 1996.",
+    more: [
+      "The Mayo Clinic hospital opened here in 1998 and Desert Ridge Marketplace followed in 2001, which gave the area jobs and a commercial center before many of the houses were finished. The JW Marriott resort and the Musical Instrument Museum are both close by, and Loop 101 runs along the south side.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "Condo"],
-    vibe: "A master-planned community anchored by Desert Ridge Marketplace with wide streets and mountain views in every direction.",
-    nearbySchools: [
-      "Pinnacle High School",
-      "Explorer Middle School",
-      "Desert Trails Elementary",
-    ],
-    walkScore: 35,
-    highlights: [
-      "Desert Ridge Marketplace",
-      "Cashman Park",
-      "Butterfly Wonderland nearby",
-      "Musical Instrument Museum",
-    ],
   },
   {
     slug: "ahwatukee",
@@ -123,23 +75,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "phoenix",
     countySlug: "maricopa",
     zipCodes: ["85044", "85045", "85048"],
-    description:
-      "Ahwatukee sits tucked between South Mountain and Interstate 10, creating a self-contained community that locals half-jokingly call its own city. The Foothills area has its own town center, its own high schools, and a loyal resident base that rarely feels the need to cross the mountain. Families here appreciate the Kyrene school district, the proximity to Club West and Ahwatukee Country Club golf courses, and the miles of desert trails that start where the subdivisions end. Weekend mornings mean farmers market runs and coffee at local spots along Chandler Boulevard. The housing stock is mostly 1990s and 2000s single-family homes, many with pools and mountain views, plus newer townhomes and patio homes for those looking to downsize.",
-    medianHomePrice: 480000,
+    districts: ["Tempe Union High School District","Kyrene School District"],
+    description: "Ahwatukee Foothills is the southernmost part of Phoenix, cut off from the rest of the city by South Mountain and usually counted as part of the East Valley.",
+    more: [
+      "International Harvester once tested heavy equipment on this land. Houses came in the 1970s, Phoenix annexed the area in stages between 1980 and 1987, and most of what stands today was built from the late 1980s into the 1990s. For years the only ways in were from the east, along Interstate 10. The South Mountain Freeway, open since December 2019, added a route west to the other side of the mountain.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "Patio Home"],
-    vibe: "A self-contained foothill community tucked between South Mountain and I-10 with its own town center feel.",
-    nearbySchools: [
-      "Desert Vista High School",
-      "Mountain Pointe High School",
-      "Kyrene de la Mirada",
-    ],
-    walkScore: 30,
-    highlights: [
-      "South Mountain Park",
-      "Ahwatukee Country Club",
-      "Club West Golf",
-      "Foothills Community Foundation",
-    ],
   },
   {
     slug: "encanto",
@@ -147,23 +88,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "phoenix",
     countySlug: "maricopa",
     zipCodes: ["85003", "85007"],
-    description:
-      "Encanto-Palmcroft is where Phoenix history lives. Developed in the 1920s and 1930s, this neighborhood features some of the city's finest Spanish Colonial Revival homes alongside English Tudor cottages and stately Colonials, all set on wide, palm-lined streets. Encanto Park, with its lake, boathouse, golf course, and bandshell, serves as the neighborhood's gathering place. Families picnic on the lawns, joggers circle the lake, and the adjacent Enchanted Island amusement park keeps young kids entertained for hours. Light rail access on Central Avenue makes commuting easy, and the nearby Coronado Historic District adds even more walkable charm. This is the neighborhood for people who appreciate character, craftsmanship, and a front-porch lifestyle.",
-    medianHomePrice: 600000,
+    districts: ["Phoenix Union High School District","Phoenix Elementary School District"],
+    description: "Encanto-Palmcroft is the historic district beside Encanto Park, a 222-acre city park in central Phoenix with a fishing lagoon, a boathouse, a swimming pool, a small amusement park and two golf courses.",
+    more: [
+      "Dwight Heard and William Hartranft planned Palmcroft in the late 1920s, with curving streets and palms in place of the city's usual grid. The houses are mostly period revivals, Spanish Colonial and Tudor in particular, and the district is on the National Register of Historic Places.",
+    ],
     homeTypes: ["Historic", "Single-Family", "Spanish Colonial", "Tudor"],
-    vibe: "One of Phoenix's original historic neighborhoods where Spanish Colonial revival homes sit alongside Tudors and Encanto Park is the backyard.",
-    nearbySchools: [
-      "Kenilworth Middle School",
-      "Encanto Elementary",
-      "Central High School",
-    ],
-    walkScore: 60,
-    highlights: [
-      "Encanto Park",
-      "Encanto Golf Course",
-      "Coronado Historic District nearby",
-      "Light rail access",
-    ],
   },
   {
     slug: "willo",
@@ -171,23 +101,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "phoenix",
     countySlug: "maricopa",
     zipCodes: ["85003"],
-    description:
-      "Willo is the kind of neighborhood that surprises people who think Phoenix is all sprawl and stucco. Bounded roughly by McDowell Road, Thomas Road, 1st Avenue, and 7th Avenue, this historic district is packed with 1920s and 1930s bungalows, Tudor revivals, and Craftsman homes set under a canopy of mature trees. The annual Willo Home Tour draws thousands who want a peek inside these lovingly restored houses. Third Avenue offers a growing row of restaurants and cafes, and the light rail stop on Central puts you downtown in minutes. It is one of the few places in Phoenix where you can walk to dinner, stroll home under streetlights, and feel like you are living in a small town with a big city at your doorstep.",
-    medianHomePrice: 550000,
+    districts: [],
+    description: "Willo is a historic district just north of downtown Phoenix, roughly between Central and Seventh avenues from McDowell Road to Thomas Road. It was assembled from 22 small subdivisions platted between the turn of the century and the Second World War.",
+    more: [
+      "Because it was built up a few blocks at a time, bungalows, Tudor cottages, Spanish Revival houses and early ranches share the same streets. Residents open some of them to the public for a home tour each year, and the light rail runs along Central Avenue on the east side.",
+    ],
     homeTypes: ["Historic Bungalow", "Ranch", "Tudor", "Craftsman"],
-    vibe: "Phoenix's most walkable historic neighborhood where 1920s bungalows and mature trees create a small-town feel minutes from downtown.",
-    nearbySchools: [
-      "Kenilworth Middle School",
-      "Garfield Elementary",
-      "Central High School",
-    ],
-    walkScore: 68,
-    highlights: [
-      "Annual Willo Home Tour",
-      "Downtown proximity",
-      "Light rail access",
-      "Verdian restaurant row on 3rd Ave",
-    ],
   },
   {
     slug: "roosevelt-row",
@@ -195,19 +114,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "phoenix",
     countySlug: "maricopa",
     zipCodes: ["85004"],
-    description:
-      "Roosevelt Row is where Phoenix gets creative. Stretching along Roosevelt Street between 7th Avenue and 16th Street, this arts district pulses with murals, galleries, independent bookstores, and chef-driven restaurants. First Friday art walks transform the area into a massive block party each month, and the energy carries over into daily life with open studio nights and pop-up markets. Housing here skews toward lofts, modern condos, and adaptive reuse projects in former warehouse buildings. ASU's downtown campus brings a youthful energy, and the light rail connects you to Tempe and Mesa without a car. If you want an urban lifestyle in Arizona with real cultural depth, Roosevelt Row is the only neighborhood that truly delivers it.",
-    medianHomePrice: 400000,
-    homeTypes: ["Condo", "Loft", "Townhome", "Adaptive Reuse"],
-    vibe: "The creative heart of Phoenix where murals cover every wall and First Friday art walks draw thousands monthly.",
-    nearbySchools: ["Roosevelt Elementary", "ASU Downtown Phoenix campus"],
-    walkScore: 82,
-    highlights: [
-      "First Friday Art Walk",
-      "Roosevelt Row murals",
-      "Changing Hands bookstore",
-      "Palabras bilingual bookstore",
+    districts: [],
+    description: "Roosevelt Row is the arts district on the north side of downtown Phoenix, centered on Roosevelt Street between Seventh Street and Seventh Avenue. The sidewalks were poured in 1909, when this was the northern edge of the city.",
+    more: [
+      "Hundreds of houses came down here from the 1960s on, many of them for a freeway, and artists moved into the cheap buildings that were left. Their open studios became First Fridays in 1994. The monthly art walk is still held, although organizers dropped the street closures and vendor market in 2026. The murals stay up all month, and apartment towers have filled in many of the empty lots around them.",
     ],
+    homeTypes: ["Condo", "Loft", "Townhome", "Adaptive Reuse"],
   },
   {
     slug: "downtown-phoenix",
@@ -215,20 +127,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "phoenix",
     countySlug: "maricopa",
     zipCodes: ["85003", "85004"],
-    description:
-      "Downtown Phoenix has been reborn. What was once a ghost town after 5 p.m. is now a thriving urban district with new high-rise condos, renovated historic buildings, and a restaurant scene that can hold its own against any Western city. Chase Field and Footprint Center anchor the sports and entertainment calendar, Heritage Square preserves a piece of territorial-era Phoenix, and CityScape offers dining and nightlife on a walkable plaza. The light rail threads through the core, connecting downtown to Midtown, Tempe, and Mesa. New residential towers are bringing thousands of residents into the heart of the city, creating the density and street life that Phoenix has needed for decades. This is ground zero for Arizona's urban future.",
-    medianHomePrice: 380000,
-    homeTypes: ["Condo", "High-Rise", "Loft", "Townhome"],
-    vibe: "The urban core of Arizona with light rail, sports arenas, and a rapidly growing residential scene.",
-    nearbySchools: ["ASU Downtown Phoenix campus", "Roosevelt Elementary"],
-    walkScore: 85,
-    highlights: [
-      "Chase Field",
-      "Footprint Center",
-      "Heritage Square",
-      "CityScape",
-      "Phoenix Convention Center",
+    districts: [],
+    description: "Downtown is the central business district of Phoenix and the center of city, county and state government. Chase Field, the retractable-roof ballpark of the Arizona Diamondbacks, opened here in 1998.",
+    more: [
+      "The city describes the core as everything between Seventh Street and Seventh Avenue, with Roosevelt Row to the north and the old warehouse district to the south. Arizona State University has a campus here, the light rail crosses it in both directions, and most of the housing is in apartment and condominium buildings.",
     ],
+    homeTypes: ["Condo", "High-Rise", "Loft", "Townhome"],
   },
   {
     slug: "midtown-phoenix",
@@ -236,23 +140,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "phoenix",
     countySlug: "maricopa",
     zipCodes: ["85012", "85014", "85016"],
-    description:
-      "Midtown Phoenix is the connective tissue between downtown's urban energy and the residential calm of North Central. Running along Central Avenue from McDowell to Camelback, this corridor is home to the Heard Museum, the Phoenix Art Museum, and Steele Indian School Park. The Uptown Farmers Market draws weekend crowds, and restaurant rows along Central and Camelback keep the dining options fresh. Housing ranges from 1950s ranches on quiet side streets to newer condo towers along the light rail line. The walkability here is some of the best in the Valley, and the creative energy of nearby Roosevelt Row spills northward. For renters and buyers who want to be in the middle of everything without sacrificing neighborhood charm, Midtown delivers.",
-    medianHomePrice: 500000,
+    districts: ["Phoenix Union High School District","Osborn Elementary School District"],
+    description: "Midtown follows Central Avenue north of McDowell Road toward Camelback Road, and it is where Phoenix put its first wave of high-rise offices in the 1960s.",
+    more: [
+      "The Phoenix Art Museum and the Heard Museum are both on Central, with the light rail outside. One block back from the towers the streets turn residential again, and several of them belong to historic districts that were there long before the offices.",
+    ],
     homeTypes: ["Single-Family", "Condo", "Townhome", "Ranch"],
-    vibe: "Central Phoenix's most connected corridor where Heard Museum, galleries, and restaurants line Central Avenue.",
-    nearbySchools: [
-      "Madison Highland Prep",
-      "Creighton Elementary",
-      "Camelback High School",
-    ],
-    walkScore: 62,
-    highlights: [
-      "Heard Museum",
-      "Steele Indian School Park",
-      "Phoenix Art Museum",
-      "Uptown Farmers Market",
-    ],
   },
   {
     slug: "moon-valley",
@@ -260,23 +153,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "phoenix",
     countySlug: "maricopa",
     zipCodes: ["85022", "85023"],
-    description:
-      "Moon Valley is where north-central Phoenix slows down. Built around the Moon Valley Country Club in the 1960s and 1970s, this neighborhood has a mature, settled feel with established trees, cul-de-sac streets, and homes that sit on generous lots. Families have lived here for generations, drawn by the strong schools, the proximity to North Mountain Park and Lookout Mountain, and the quiet evenings on back patios. You can hike to the top of North Mountain in 20 minutes and see the entire Valley spread below. The Pointe Hilton Tapatio Cliffs resort sits at the neighborhood's edge, adding a touch of resort atmosphere. Moon Valley is not flashy, but it is the kind of place where neighbors know each other and roots run deep.",
-    medianHomePrice: 480000,
+    districts: ["Glendale Union High School District","Washington Elementary School District"],
+    description: "Moon Valley is a neighborhood of about 1,600 homes in north Phoenix, set around the private Moon Valley Country Club, with Seventh Street on the east and Thunderbird Road on the south.",
+    more: [
+      "It dates to the early 1960s and was built as 29 subdivisions. One of them, Hillcrest, was designed in 1969 by the firm of Ralph Haver, whose low-roofed houses are among the best-known midcentury work in Phoenix. The Phoenix Mountains and Lookout Mountain close in the views to the south and east.",
+    ],
     homeTypes: ["Single-Family", "Ranch", "Custom"],
-    vibe: "A quiet golf course community in north-central Phoenix where families have put down roots for decades.",
-    nearbySchools: [
-      "Moon Valley High School",
-      "Royal Palm Middle School",
-      "Mountain Sky Junior High",
-    ],
-    walkScore: 28,
-    highlights: [
-      "Moon Valley Country Club",
-      "North Mountain Park",
-      "Pointe Hilton Tapatio Cliffs",
-      "Lookout Mountain",
-    ],
   },
   {
     slug: "deer-valley",
@@ -284,47 +166,25 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "phoenix",
     countySlug: "maricopa",
     zipCodes: ["85024", "85027", "85085"],
-    description:
-      "Deer Valley covers a wide stretch of north Phoenix where families consistently rank the schools among the Valley's best. The Deer Valley Unified School District anchors the community, and campuses like Sandra Day O'Connor High School and Barry Goldwater High School have earned strong reputations. The Deer Valley Rock Art Center preserves ancient Hohokam petroglyphs on a hillside just off the I-17 corridor, and Reach 11 Sports Complex provides fields and trails for every age group. Norterra shopping center adds modern retail to the area's north end. Housing is predominantly single-family homes built from the 1990s onward, with newer construction pushing further north. Freeway access via I-17 and the 101 makes commuting straightforward, and Lake Pleasant is a short drive away.",
-    medianHomePrice: 420000,
+    districts: ["Deer Valley Unified School District"],
+    description: "Deer Valley is a large part of north Phoenix, in the valley formed by Skunk Creek. Its oldest landmark is the Deer Valley Petroglyph Preserve, where more than 1,500 petroglyphs are protected on 47 acres.",
+    more: [
+      "The area is as much a place of work as of houses. Deer Valley Airport is one of the busiest general aviation fields in the country, and offices, warehouses and factories line Interstate 17 and Loop 101. The housing runs from 1970s subdivisions in the south to newer ones as you go north.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "Patio Home"],
-    vibe: "Suburban north Phoenix with top-rated Deer Valley schools, community parks, and easy freeway access.",
-    nearbySchools: [
-      "Barry Goldwater High School",
-      "Sandra Day O'Connor High School",
-      "Deer Valley High School",
-    ],
-    walkScore: 25,
-    highlights: [
-      "Deer Valley Rock Art Center",
-      "Reach 11 Sports Complex",
-      "Norterra shopping",
-      "Ben Avery Shooting Facility",
-    ],
   },
   {
     slug: "norterra",
     name: "Norterra",
     citySlug: "phoenix",
     countySlug: "maricopa",
-    zipCodes: ["85085", "85086"],
-    description:
-      "Norterra represents one of north Phoenix's most polished master-planned communities, built in the mid-2000s around a retail village anchored by Target, Safeway, and a growing roster of restaurants. The homes are newer construction with desert-contemporary architecture, open floor plans, and energy-efficient features. Sonoran Desert trails start where the subdivisions end, and the views of the Bradshaw Mountains to the north are unobstructed on clear days. Boulder Creek High School serves the community and has earned a solid academic reputation. Weekend life here revolves around the community pool, Saturday soccer games at nearby parks, and quick trips to Lake Pleasant for boating. The I-17 freeway provides a direct commute corridor to downtown Phoenix and Scottsdale via the 101.",
-    medianHomePrice: 520000,
+    zipCodes: ["85085"],
+    districts: ["Deer Valley Unified School District"],
+    description: "Norterra is a cluster of offices, shops and new housing around Happy Valley Road and Interstate 17 in north Phoenix. The newest part, Union Park at Norterra, is a 400-acre project planned with its own parks and shops.",
+    more: [
+      "USAA owned the land and has a large office campus here, and Sunbelt Holdings planned Union Park. Its first phase, 309 houses by three builders, began selling in late 2018, and later phases have added apartments and more houses since.",
+    ],
     homeTypes: ["Single-Family", "Townhome"],
-    vibe: "One of north Phoenix's newest master-planned communities built around a retail village and surrounded by open desert.",
-    nearbySchools: [
-      "Boulder Creek High School",
-      "Norterra Canyon School",
-      "Fireside Elementary",
-    ],
-    walkScore: 30,
-    highlights: [
-      "Norterra retail village",
-      "Sonoran Desert trails",
-      "Lake Pleasant nearby",
-      "I-17 corridor access",
-    ],
   },
   {
     slug: "laveen",
@@ -332,23 +192,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "phoenix",
     countySlug: "maricopa",
     zipCodes: ["85339"],
-    description:
-      "Laveen is south Phoenix's biggest growth story. Once a rural farming community with horse properties and cotton fields, it has transformed into a booming residential area with new subdivisions, new schools, and a fiercely proud local identity. The Laveen Civic Center serves as a community hub, and South Mountain Park is right next door with thousands of acres of trails and open desert. You can still find larger lots with equestrian zoning alongside newer master-planned communities with modern amenities. Betty Fairfax High School and a wave of new elementary campuses serve a young and growing population. The commute into central Phoenix is manageable via Baseline Road and the I-10, and home prices remain well below the Valley average, making Laveen one of the metro area's strongest value propositions.",
-    medianHomePrice: 380000,
+    districts: ["Phoenix Union High School District","Laveen Elementary School District"],
+    description: "Laveen is about eight miles southwest of downtown Phoenix, between South Mountain and the meeting of the Gila and Salt rivers. Part of it is in the city as Laveen Village, and part is unincorporated county land.",
+    more: [
+      "Farmers and dairymen settled here in 1884, and alfalfa and cotton fields still separate some of the subdivisions. The South Mountain Freeway opened through the middle of it in December 2019, and shops and a good deal of new housing have followed.",
+    ],
     homeTypes: ["Single-Family", "Townhome"],
-    vibe: "A rapidly growing south Phoenix community with new builds, equestrian lots, and a strong sense of neighborhood pride.",
-    nearbySchools: [
-      "Laveen Elementary",
-      "Betty Fairfax High School",
-      "Vista del Sur",
-    ],
-    walkScore: 18,
-    highlights: [
-      "South Mountain Park access",
-      "New development",
-      "Large lots",
-      "Laveen Civic Center",
-    ],
   },
   {
     slug: "maryvale",
@@ -356,23 +205,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "phoenix",
     countySlug: "maricopa",
     zipCodes: ["85031", "85033", "85035"],
-    description:
-      "Maryvale is one of Phoenix's most culturally vibrant neighborhoods, and locals know the food alone is worth the visit. Taco trucks, birria spots, panaderias, and family-run Mexican restaurants line the main corridors, making this one of the best food destinations in the Valley. Maryvale Baseball Park hosts spring training games that bring Major League energy to the neighborhood each February and March. The housing stock is mostly affordable single-family ranch homes built in the 1960s and 1970s, perfect for first-time buyers and growing families. Estrella Mountain Regional Park is a short drive west, offering hiking and picnic areas. The community is tight-knit and diverse, and ongoing investment in parks, schools, and infrastructure is steadily reshaping Maryvale's trajectory.",
-    medianHomePrice: 300000,
+    districts: ["Phoenix Union High School District","Cartwright Elementary School District"],
+    description: "Maryvale is the west Phoenix community that John F. Long began building in the mid-1950s and named for his wife, Mary.",
+    more: [
+      "Long bought thousands of acres of farmland west of the city in 1954 and built houses at a price that ordinary wages could cover, on an assembly-line method he kept refining. The architect Victor Gruen, better known for shopping malls, helped plan it. Homes here have a median construction date of about 1958. The Milwaukee Brewers hold spring training here, at American Family Fields.",
+    ],
     homeTypes: ["Single-Family", "Ranch", "Starter Home"],
-    vibe: "One of Phoenix's most diverse neighborhoods with affordable homes, local taco shops on every corner, and Maryvale Baseball Park.",
-    nearbySchools: [
-      "Maryvale High School",
-      "Alhambra High School",
-      "Cartwright Elementary",
-    ],
-    walkScore: 35,
-    highlights: [
-      "Maryvale Baseball Park (spring training)",
-      "Affordable entry point",
-      "Cultural diversity",
-      "Estrella Mountain Park nearby",
-    ],
   },
   {
     slug: "south-mountain",
@@ -380,23 +218,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "phoenix",
     countySlug: "maricopa",
     zipCodes: ["85040", "85042"],
-    description:
-      "South Mountain is defined by its namesake preserve, the largest municipal park in the country at over 16,000 acres. The neighborhood spreads along the base of the mountain range, offering residents immediate access to trails for hiking, mountain biking, and horseback riding. Dobbins Lookout provides one of the best sunset viewpoints in the entire Valley, and ancient Hohokam petroglyphs dot the rocky hillsides. The housing here is diverse, ranging from modest ranch homes and manufactured housing to newer subdivision builds. South Mountain High School has deep community roots, and the area is seeing new investment in commercial corridors along Baseline and 24th Street. If you want wide-open skies, room to breathe, and a mountain in your backyard, this is the spot.",
-    medianHomePrice: 350000,
+    districts: ["Phoenix Union High School District","Roosevelt Elementary School District"],
+    description: "South Mountain is named for the park beside it, more than 16,000 acres of desert that is among the largest city parks in the United States.",
+    more: [
+      "The land below the mountain was citrus, vegetables and flowers for much of the last century. Japanese American families grew acres of blooms along Baseline Road from the 1930s, and people drove out to see them in spring. The last fields were sold in the mid-2000s, though Baseline Flowers, founded in 1950, still has its shop at 3801 E. Baseline Road.",
+    ],
     homeTypes: ["Single-Family", "Ranch", "Manufactured"],
-    vibe: "Spread along the base of South Mountain Park, Arizona's largest municipal park, with horseback riding, mountain biking, and wide-open skies.",
-    nearbySchools: [
-      "South Mountain High School",
-      "Baseline Middle School",
-      "Kyrene del Pueblo",
-    ],
-    walkScore: 20,
-    highlights: [
-      "South Mountain Park and Preserve",
-      "16,000 acres of desert trails",
-      "Dobbins Lookout",
-      "Petroglyphs",
-    ],
   },
   {
     slug: "north-gateway",
@@ -404,23 +231,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "phoenix",
     countySlug: "maricopa",
     zipCodes: ["85086"],
-    description:
-      "North Gateway is the frontier of Phoenix growth, where brand-new homes sit at the edge of open desert and construction cranes dot the horizon. This rapidly developing area near the I-17 and Carefree Highway is attracting families who want modern floor plans, energy-efficient builds, and room to grow without the sticker shock of more established neighborhoods. Lake Pleasant Regional Park is a short drive north for boating, fishing, and waterside camping. Desert washes and trail systems weave through the new communities, and retail is following the rooftops with grocery stores and restaurants filling in along Carefree Highway. Schools are expanding to keep pace with the population surge, and early buyers here are building equity in one of the Valley's fastest-appreciating corridors.",
-    medianHomePrice: 470000,
+    districts: ["Deer Valley Unified School District"],
+    description: "North Gateway is the Phoenix planning village along Interstate 17 above Loop 303, about 45 square miles, much of it still open desert.",
+    more: [
+      "It has become one of the most closely watched pieces of land in the state because of the semiconductor plants TSMC is building here. In December 2025 the city council approved NorthPark, a 7,400-acre plan south of Loop 303 for housing, shops, trails and industry, over objections from some residents about traffic, chemicals and lost habitat. Anyone looking at a house nearby should ask what is planned for the land around it.",
+    ],
     homeTypes: ["Single-Family", "New Construction"],
-    vibe: "Rapidly developing north Phoenix with brand-new homes, desert washes, and proximity to Lake Pleasant.",
-    nearbySchools: [
-      "Boulder Creek High School",
-      "Gavilan Peak School",
-      "Diamond Canyon Elementary",
-    ],
-    walkScore: 15,
-    highlights: [
-      "New construction",
-      "Lake Pleasant access",
-      "Desert hiking",
-      "Growing retail",
-    ],
   },
   {
     slug: "desert-view",
@@ -428,23 +244,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "phoenix",
     countySlug: "maricopa",
     zipCodes: ["85050", "85054"],
-    description:
-      "Desert View occupies a sweet spot in north Phoenix, right along the Scottsdale border where the Tatum Boulevard corridor meets the 101 freeway. Homes here look out toward the McDowell Mountains, and the proximity to Desert Ridge Marketplace means shopping, dining, and entertainment are minutes away. The neighborhood draws families who want Pinnacle High School's strong academics and the convenience of north Scottsdale amenities at Phoenix price points. The housing stock is well-maintained, mostly built in the late 1990s and 2000s, with a mix of single-family homes, patio homes, and townhome communities. Weekend routines include Saturday morning hikes at the nearby McDowell Sonoran Preserve and brunch along the Scottsdale Road restaurant corridor.",
-    medianHomePrice: 500000,
+    districts: ["Paradise Valley Unified School District"],
+    description: "Desert View is the northeast corner of Phoenix, a planning village that begins at the Central Arizona Project canal and runs north toward Cave Creek and Carefree, with Scottsdale Road on the east.",
+    more: [
+      "It was sparsely populated until the late 1990s, and most of the building came after Desert Ridge Marketplace opened in 2001. Desert Ridge and Tatum Ranch are both in it. The Reach 11 recreation area, a long strip of protected desert beside the canal, has sports fields at one end and trails for the rest of its length.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "Patio Home"],
-    vibe: "A north Phoenix pocket on the Scottsdale border where homes look out toward the McDowell Mountains.",
-    nearbySchools: [
-      "Pinnacle High School",
-      "Desert Canyon Elementary",
-      "Explorer Middle School",
-    ],
-    walkScore: 32,
-    highlights: [
-      "Scottsdale border",
-      "Desert Ridge Marketplace nearby",
-      "Mountain views",
-      "Tatum corridor",
-    ],
   },
   {
     slug: "tramonto",
@@ -452,47 +257,25 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "phoenix",
     countySlug: "maricopa",
     zipCodes: ["85086"],
-    description:
-      "Tramonto is a master-planned community in the north Valley that rewards residents with some of the most dramatic sunset views in metropolitan Phoenix. The name means sunset in Italian, and the western-facing homesites deliver on that promise with unobstructed views toward the Bradshaw Mountains. A community recreation center with pools, fitness facilities, and gathering spaces anchors daily life, while well-maintained trails wind through the desert washes that border the community. Boulder Creek High School serves the area, and families appreciate the newer school campuses that have been built to keep up with growth. The homes are mostly mid-2000s construction with stucco exteriors, tile roofs, and open floor plans. Lake Pleasant is an easy drive north for weekend boating and fishing.",
-    medianHomePrice: 450000,
-    homeTypes: ["Single-Family", "Patio Home"],
-    vibe: "A north Phoenix master-planned community with a recreation center, community pools, and sunset views toward the Bradshaw Mountains.",
-    nearbySchools: ["Boulder Creek High School", "Tramonto Ridge School"],
-    walkScore: 20,
-    highlights: [
-      "Community recreation center",
-      "Mountain views",
-      "Hiking trails",
-      "North Valley location",
+    districts: ["Deer Valley Unified School District"],
+    description: "Tramonto is a planned community in the far north of Phoenix, just off Interstate 17 at Carefree Highway, with the desert of the Phoenix Sonoran Preserve on its south side.",
+    more: [
+      "Most of the houses were built between 2001 and 2014, and residents share pools, tennis courts and a network of paths. Downtown Phoenix is about half an hour south when the freeway is moving. The road is also the main route to Flagstaff, so Friday afternoons and holiday weekends are another matter.",
     ],
+    homeTypes: ["Single-Family", "Patio Home"],
   },
-
-  // ============================================================
-  // SCOTTSDALE (citySlug: "scottsdale", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "dc-ranch",
     name: "DC Ranch",
     citySlug: "scottsdale",
     countySlug: "maricopa",
     zipCodes: ["85255"],
-    description:
-      "DC Ranch is north Scottsdale luxury at its most refined. Nestled against the McDowell Mountains with direct access to the McDowell Sonoran Preserve, this master-planned community offers gated neighborhoods, two private clubs, and a charming Market Street village with restaurants, boutiques, and a Saturday farmers market. The Country Club at DC Ranch and the ultra-exclusive Silverleaf Club cater to different tiers of membership, from family-focused to corporate elite. Homes range from elegant patio homes in the mid-range to custom estates that push well into the millions, all designed to complement the desert landscape. The trail system connects to thousands of acres of protected Sonoran Desert, making it a paradise for hikers, trail runners, and mountain bikers who want world-class recreation outside their front door.",
-    medianHomePrice: 1500000,
+    districts: ["Scottsdale Unified School District"],
+    description: "DC Ranch is a planned community against the McDowell Mountains in north Scottsdale, on land that was once part of a cattle ranch of more than 40,000 acres.",
+    more: [
+      "Dr. W. B. Crosby registered the DC brand in 1885, and E. O. Brown bought it along with the ranch around the turn of the century. The last cattle drive was in the late 1950s. DMB began planning the community in 1993 and the first residents arrived a few years later. Market Street has the shops and restaurants, and trails lead from the neighborhood into the McDowell Sonoran Preserve.",
+    ],
     homeTypes: ["Luxury Estate", "Custom", "Single-Family"],
-    vibe: "A guarded luxury enclave at the base of the McDowell Mountains with a market street village and two private clubs.",
-    nearbySchools: [
-      "Desert Mountain High School",
-      "Cochise Elementary",
-      "Copper Ridge School",
-    ],
-    walkScore: 18,
-    highlights: [
-      "DC Ranch Market Street",
-      "McDowell Sonoran Preserve",
-      "Country Club at DC Ranch",
-      "Silverleaf Club",
-    ],
   },
   {
     slug: "grayhawk",
@@ -500,23 +283,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "scottsdale",
     countySlug: "maricopa",
     zipCodes: ["85255"],
-    description:
-      "Grayhawk delivers the north Scottsdale lifestyle without the gated exclusivity. This community is built around two championship golf courses, the Raptor and the Talon, and the Grayhawk village serves as a social hub with restaurants like Phil's Grill and an AJ's Fine Foods that doubles as a gathering spot. Families love the top-rated schools, the community parks with splash pads and playgrounds, and the trails that connect to the broader north Scottsdale path network. Housing options range from attached patio homes and townhomes to larger single-family residences with mountain views. The 101 freeway provides quick access to employment centers along the Scottsdale Road corridor, and the McDowell Sonoran Preserve is minutes away for weekend hikes. Grayhawk balances community warmth with Scottsdale polish.",
-    medianHomePrice: 850000,
+    districts: ["Paradise Valley Unified School District"],
+    description: "Grayhawk is a planned community of about 1,600 acres in north Scottsdale, just north of Loop 101, with nearly 3,800 homes.",
+    more: [
+      "The golf club opened in 1994, before most of the houses. Its two courses, Talon and Raptor, are open to the public. Building ran from the mid-1990s to about 2012 and produced everything from condominiums to large houses behind gates, so prices inside Grayhawk cover a wide range.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "Patio Home", "Condo"],
-    vibe: "A north Scottsdale golf community centered around two championship courses with a lively village of restaurants and shops.",
-    nearbySchools: [
-      "Desert Mountain High School",
-      "Grayhawk Elementary",
-      "Copper Ridge School",
-    ],
-    walkScore: 30,
-    highlights: [
-      "Grayhawk Golf Club (Raptor and Talon courses)",
-      "AJ's Fine Foods",
-      "Phil's Grill",
-      "Community parks and pools",
-    ],
   },
   {
     slug: "gainey-ranch",
@@ -524,47 +296,25 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "scottsdale",
     countySlug: "maricopa",
     zipCodes: ["85258"],
-    description:
-      "Gainey Ranch is one of Scottsdale's crown jewels. This gated community, developed by the Gainey family on former agricultural land, features meticulously maintained fairways, lush lakes, and estates that blend seamlessly into the manicured landscape. The Hyatt Regency Scottsdale Resort anchors the eastern edge, bringing resort-level dining and spa services to the neighborhood. The Gainey Village shopping center adds boutique retail and dining options right outside the gates. Homes here range from elegant attached villas along the golf course to sprawling custom estates with private courtyards and casitas. The Gainey Ranch Golf Club offers 27 holes of championship golf, and the community's central Scottsdale location puts Old Town, Fashion Square, and the 101 freeway within easy reach.",
-    medianHomePrice: 1200000,
+    districts: ["Scottsdale Unified School District"],
+    description: "Gainey Ranch was the Arabian horse ranch of Daniel C. Gainey, 640 acres on Scottsdale Road that became a planned community in the 1980s.",
+    more: [
+      "There are 19 separate neighborhoods and roughly a thousand homes, from golf villas to large houses on lakes, arranged around 27 holes of golf and the Grand Hyatt resort. Gainey's own ranch house is now the Estate Club, where residents have their pool, tennis courts and meeting rooms.",
+    ],
     homeTypes: ["Luxury Estate", "Condo", "Villa", "Custom"],
-    vibe: "One of Scottsdale's most prestigious addresses where gated estates overlook manicured fairways and the Hyatt Regency resort.",
-    nearbySchools: [
-      "Chaparral High School",
-      "Kiva Elementary",
-      "Mohave Middle School",
-    ],
-    walkScore: 25,
-    highlights: [
-      "Gainey Ranch Golf Club",
-      "Hyatt Regency Scottsdale",
-      "The Gainey Village",
-      "Lakes and waterways",
-    ],
   },
   {
     slug: "mccormick-ranch",
     name: "McCormick Ranch",
     citySlug: "scottsdale",
     countySlug: "maricopa",
-    zipCodes: ["85258", "85260"],
-    description:
-      "McCormick Ranch holds the distinction of being Scottsdale's first master-planned community, and decades later, it still stands as one of the Valley's best neighborhoods to call home. Built around a network of lakes, golf courses, and bike paths, this community feels green and connected in a way that most desert neighborhoods do not. Lake Margherite is the centerpiece, drawing joggers, cyclists, and families with strollers along its shores. The McCormick-Stillman Railroad Park nearby is a beloved family destination with a working carousel and miniature train rides. Housing ranges from updated original-era townhomes and condos to remodeled single-family homes with lake or golf course views. The Shea Boulevard corridor provides easy access to shopping, dining, and the 101 freeway.",
-    medianHomePrice: 700000,
+    zipCodes: ["85258"],
+    districts: ["Scottsdale Unified School District"],
+    description: "McCormick Ranch was a 4,236-acre working ranch owned by Anne and Fowler McCormick, who bred Arabian horses here. It was sold to Kaiser-Aetna around 1970 and became Scottsdale's first large planned community.",
+    more: [
+      "Building ran from 1972 to 1989. The planners put in a chain of lakes, two golf courses and miles of paths, and the paths connect to the Indian Bend Wash greenbelt, so it is possible to ride a bicycle from here to Tempe with few street crossings. The McCormicks also gave the city the land for the McCormick-Stillman Railroad Park, at Scottsdale and Indian Bend roads.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "Condo", "Patio Home"],
-    vibe: "Scottsdale's original master-planned community built around interconnected lakes, golf courses, and miles of bike paths.",
-    nearbySchools: [
-      "Chaparral High School",
-      "Cochise Elementary",
-      "Cocopah Middle School",
-    ],
-    walkScore: 38,
-    highlights: [
-      "McCormick Ranch Golf Club",
-      "Lake Margherite",
-      "Bike path network",
-      "McCormick-Stillman Railroad Park",
-    ],
   },
   {
     slug: "old-town-scottsdale",
@@ -572,24 +322,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "scottsdale",
     countySlug: "maricopa",
     zipCodes: ["85251"],
-    description:
-      "Old Town Scottsdale is Arizona's most walkable, most entertaining, and most dynamic urban neighborhood. From the Thursday night ArtWalk along the gallery district to the weekend energy of the Entertainment District to the high-end shopping at Scottsdale Fashion Square and Scottsdale Waterfront, Old Town packs an enormous amount of life into a compact area. Fifth Avenue shops cater to tourists and locals alike, and the restaurant scene stretches from upscale steakhouses to late-night taco spots. Housing is mostly condos, townhomes, and modern high-rises, with adaptive reuse projects converting older buildings into stylish lofts. The Scottsdale trolley and walkable grid make a car optional for daily errands. This is where Scottsdale's personality shines brightest.",
-    medianHomePrice: 550000,
+    districts: ["Scottsdale Unified School District"],
+    description: "Old Town is the original center of Scottsdale, on part of the 640 acres that an army chaplain, Winfield Scott, began farming in 1888.",
+    more: [
+      "The Little Red Schoolhouse, built in 1909, is now the historical museum, and the Cavalliere family's blacksmith shop still works out of the adobe it moved into in 1920. Around them are the galleries of Main Street and Marshall Way, the museums, the ballpark where the San Francisco Giants train, and several blocks of bars that are loud until late on weekends. Most of the housing is condominiums and apartments.",
+    ],
     homeTypes: ["Condo", "Townhome", "High-Rise", "Adaptive Reuse"],
-    vibe: "The beating heart of Scottsdale where galleries, nightlife, and restaurants fill walkable blocks from the waterfront to 5th Avenue.",
-    nearbySchools: [
-      "Saguaro High School",
-      "Navajo Elementary",
-      "Tonalea K-8",
-    ],
-    walkScore: 78,
-    highlights: [
-      "Scottsdale ArtWalk",
-      "5th Avenue shops",
-      "Scottsdale Waterfront",
-      "Entertainment district",
-      "SouthBridge",
-    ],
   },
   {
     slug: "north-scottsdale",
@@ -597,43 +335,25 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "scottsdale",
     countySlug: "maricopa",
     zipCodes: ["85262"],
-    description:
-      "North Scottsdale is where the Sonoran Desert lives up to its postcard reputation. Custom homes on acre-plus lots sit among saguaros and palo verdes, with views stretching across washes and mountain ridgelines. Gated communities like Whisper Rock, Estancia, and Desert Highlands attract buyers who want privacy, space, and world-class golf. Pinnacle Peak anchors the area as both a landmark and a trailhead, and the Boulders Resort nearby adds a resort dimension. This is not a dense or walkable neighborhood by any measure, but that is precisely the point. Residents here chose the desert for its solitude, its sunsets, and the feeling of living on the edge of wild country while still being 30 minutes from Scottsdale Fashion Square and Sky Harbor airport.",
-    medianHomePrice: 1100000,
+    districts: [],
+    description: "North Scottsdale is a loose name for the northern half of the city, the desert the city annexed as it grew toward Pinnacle Peak, Carefree and Cave Creek, much of it in the 1980s.",
+    more: [
+      "A city ordinance adopted in 1991 covers 134 square miles up here, and it limits how much desert can be cleared, how tall a house can be and how near it can sit to washes and boulders. That is why the houses are spread out and the hillsides are still largely intact. Golf communities take up a good share of the land, and the McDowell Sonoran Preserve takes up much of the rest.",
+    ],
     homeTypes: ["Luxury Estate", "Custom", "Ranchette", "Single-Family"],
-    vibe: "Where the Sonoran Desert meets gated luxury, with custom homes on acre-plus lots and protected desert washes.",
-    nearbySchools: [
-      "Cactus Shadows High School",
-      "Desert Sun Academy",
-      "Lone Mountain Elementary",
-    ],
-    walkScore: 10,
-    highlights: [
-      "Troon North Golf Club",
-      "Pinnacle Peak",
-      "AZ-101 corridor",
-      "Boulders Resort nearby",
-    ],
   },
   {
     slug: "troon",
     name: "Troon",
     citySlug: "scottsdale",
     countySlug: "maricopa",
-    zipCodes: ["85262"],
-    description:
-      "Troon is the pinnacle of north Scottsdale living, an exclusive enclave where custom homes are designed to merge with the desert landscape beneath Pinnacle Peak. The Troon North Golf Club, with its Monument and Pinnacle courses, consistently ranks among the top public courses in Arizona and draws golfers from around the world. Homes here are architectural statements, built with natural stone, rusted steel, and walls of glass that frame mountain panoramas. Guard-gated communities like Troon Village, Troon Fairways, and Estancia offer varying levels of privacy and amenity access. The Sonoran Desert envelops the area, and residents share the trails with jackrabbits, roadrunners, and the occasional coyote. This is desert luxury at its most dramatic.",
-    medianHomePrice: 1300000,
-    homeTypes: ["Luxury Estate", "Custom", "Golf Villa"],
-    vibe: "An exclusive north Scottsdale enclave set against Pinnacle Peak with world-class golf and some of the valley's finest custom homes.",
-    nearbySchools: ["Cactus Shadows High School", "Desert Sun Academy"],
-    walkScore: 8,
-    highlights: [
-      "Troon North Golf Club",
-      "Pinnacle Peak views",
-      "Gated communities",
-      "Desert luxury living",
+    zipCodes: ["85255", "85262"],
+    districts: ["Cave Creek Unified School District"],
+    description: "Troon is a group of golf communities around Pinnacle Peak in north Scottsdale, some of them gated, with houses set among granite boulders and old saguaros.",
+    more: [
+      "Troon North Golf Club, a little farther north, opened its Monument course in 1990 to a design by Tom Weiskopf and Jay Morrish, and the Pinnacle course followed a few years later. Both are open to the public. Troon Country Club, beside the peak, is private. The trailhead at Pinnacle Peak Park is minutes from most of the houses.",
     ],
+    homeTypes: ["Luxury Estate", "Custom", "Golf Villa"],
   },
   {
     slug: "mcdowell-mountain-ranch",
@@ -641,47 +361,25 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "scottsdale",
     countySlug: "maricopa",
     zipCodes: ["85255"],
-    description:
-      "McDowell Mountain Ranch is north Scottsdale's best-kept secret for families who want trail access, community amenities, and solid schools without the seven-figure price tag. The community sits at the base of the McDowell Mountains with direct entry points into the McDowell Sonoran Preserve, one of the largest urban preserves in the country. The aquatic center and community parks keep kids busy, and the network of walking paths connects neighborhoods to schools, shopping, and each other. Desert Mountain High School serves the area with strong academics and competitive sports programs. Homes range from townhomes and patio homes to larger custom residences with mountain views. Thompson Peak Parkway connects to the 101 freeway, making this an accessible home base for work and play.",
-    medianHomePrice: 750000,
+    districts: ["Scottsdale Unified School District"],
+    description: "McDowell Mountain Ranch is a 3,200-acre planned community in Scottsdale, at the foot of the mountains and beside the McDowell Sonoran Preserve, which protects about 30,500 acres of desert.",
+    more: [
+      "It has 26 neighborhoods and roughly 4,000 homes, put up by 14 builders beginning in the 1990s. The city runs an aquatic center and a park here, and the Gateway trailhead, the main way into the southern half of the preserve, is just off Thompson Peak Parkway.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "Custom"],
-    vibe: "A family-friendly community with direct trail access into the McDowell Sonoran Preserve and a vibrant aquatic center.",
-    nearbySchools: [
-      "Desert Mountain High School",
-      "McDowell Mountain Elementary",
-      "Cochise Elementary",
-    ],
-    walkScore: 22,
-    highlights: [
-      "McDowell Sonoran Preserve trails",
-      "Aquatic Center",
-      "Community parks",
-      "Thompson Peak Parkway",
-    ],
   },
   {
     slug: "scottsdale-ranch",
     name: "Scottsdale Ranch",
     citySlug: "scottsdale",
     countySlug: "maricopa",
-    zipCodes: ["85258", "85260"],
-    description:
-      "Scottsdale Ranch is an established community near the intersection of Shea Boulevard and the 101 freeway, offering a comfortable, family-oriented lifestyle in the heart of Scottsdale. The neighborhood centers around Scottsdale Ranch Park, a community gathering place with sports fields, playgrounds, and ramadas that host weekend birthday parties and holiday events. Many of the homes back up to lakes or green belts, giving the area a lush feel that stands out in the desert. The TPC Scottsdale, home of the Waste Management Phoenix Open, is just down the road. Housing includes original single-family homes from the 1980s and 1990s alongside updated patio homes and townhomes. The Shea corridor puts grocery stores, medical offices, and restaurants within a five-minute drive.",
-    medianHomePrice: 650000,
+    zipCodes: ["85258", "85259"],
+    districts: ["Scottsdale Unified School District"],
+    description: "Scottsdale Ranch is a planned community of about 1,100 acres on either side of Via Linda, built around Lake Serena, a man-made lake of 42 acres with some five miles of shoreline.",
+    more: [
+      "Building began in 1984, and there are 3,939 homes, by the community association's count, from condominiums to houses with their own docks. The lake was a joint project with the city, the county and the Army Corps of Engineers.",
+    ],
     homeTypes: ["Single-Family", "Patio Home", "Townhome"],
-    vibe: "An established lakeside community near Shea Boulevard with mature landscaping and a real neighborhood feel.",
-    nearbySchools: [
-      "Chaparral High School",
-      "Cochise Elementary",
-      "Sequoya Elementary",
-    ],
-    walkScore: 32,
-    highlights: [
-      "Scottsdale Ranch Park",
-      "Lake community",
-      "Shea Boulevard corridor",
-      "Near TPC Scottsdale",
-    ],
   },
   {
     slug: "kierland",
@@ -689,51 +387,25 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "scottsdale",
     countySlug: "maricopa",
     zipCodes: ["85254"],
-    description:
-      "Kierland is the Scottsdale neighborhood that feels most like a walkable urban village. Anchored by Kierland Commons and the adjacent Scottsdale Quarter, this area offers one of the highest concentrations of restaurants, boutiques, and entertainment venues in the Valley, all connected by pedestrian-friendly streets and outdoor plazas. The Westin Kierland Resort adds spa services, golf, and resort dining to the mix. Condos and townhomes within walking distance of the retail centers are especially popular with young professionals and empty nesters who want a low-maintenance lifestyle with everything at their doorstep. Single-family neighborhoods nearby offer more space while keeping Kierland's amenities close. The 101 freeway and Scottsdale Road provide easy commuter access, and the energy here never really slows down.",
-    medianHomePrice: 680000,
+    districts: [],
+    description: "Kierland is the area around Kierland Commons, an outdoor shopping center with homes above the stores that was finished in 2000. The center has a Scottsdale mailing address but is in Phoenix, right at the city line.",
+    more: [
+      "The plan covers a little over 1,000 acres and dates to 1975, long before anything was built. It now includes the Westin resort, three nine-hole golf courses, offices, condominium towers and streets of single-family houses. Scottsdale Quarter is across the road, on the Scottsdale side. Which city an address belongs to decides its taxes, its services and who issues the permits, so it is worth checking.",
+    ],
     homeTypes: ["Condo", "Townhome", "Single-Family"],
-    vibe: "Built around Kierland Commons and the Westin resort, this area is one of Scottsdale's most walkable with shops and restaurants steps away.",
-    nearbySchools: [
-      "Chaparral High School",
-      "Sequoya Elementary",
-      "Navajo Elementary",
-    ],
-    walkScore: 55,
-    highlights: [
-      "Kierland Commons shopping",
-      "Scottsdale Quarter",
-      "Westin Kierland Resort",
-      "North Sight Blvd restaurants",
-    ],
   },
-
-  // ============================================================
-  // MESA (citySlug: "mesa", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "las-sendas",
     name: "Las Sendas",
     citySlug: "mesa",
     countySlug: "maricopa",
     zipCodes: ["85207"],
-    description:
-      "Las Sendas is northeast Mesa's premier hillside community, built into the foothills of the Usery Mountains with views that stretch across the Valley floor to Four Peaks and beyond. The Las Sendas Golf Club offers one of the most scenic rounds in the state, with holes carved into the natural desert terrain. The Trailhead members club provides pools, fitness, and a gathering point for community events. Homes range from courtyard patio homes at the lower elevations to custom hillside estates with dramatic desert landscaping and infinity pools. The Usery Mountain Regional Park is practically in the backyard, offering miles of trails including the popular Wind Cave trail. Red Mountain Freeway access keeps the commute manageable, and the neighborhood's elevated position means cooler evening breezes and stunning sunsets.",
-    medianHomePrice: 650000,
+    districts: ["Mesa Unified School District (Mesa Public Schools)"],
+    description: "Las Sendas is a planned community in northeast Mesa, in the foothills of the Usery Mountains, at about 1,800 feet above sea level.",
+    more: [
+      "Robert Trent Jones Jr. laid out the golf course around Spook Hill in 1995 and the houses followed, stepping up the slopes toward Tonto National Forest. The height is the attraction: many streets look west across the whole valley, and city lights fill the view after dark.",
+    ],
     homeTypes: ["Single-Family", "Custom", "Luxury Estate", "Patio Home"],
-    vibe: "A hillside golf community in the Usery Mountain foothills with panoramic Valley views and a members-only trailhead club.",
-    nearbySchools: [
-      "Red Mountain High School",
-      "Las Sendas Elementary",
-      "Fremont Junior High",
-    ],
-    walkScore: 15,
-    highlights: [
-      "Las Sendas Golf Club",
-      "Usery Mountain Regional Park",
-      "Wind Cave Trail",
-      "Mountain views",
-    ],
   },
   {
     slug: "red-mountain",
@@ -741,23 +413,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "mesa",
     countySlug: "maricopa",
     zipCodes: ["85207", "85215"],
-    description:
-      "Red Mountain is the established heart of northeast Mesa, a family-centered area defined by its namesake landmark and a strong sense of community. Red Mountain Park and the adjacent trails offer easy hiking, and Red Mountain High School has been producing generations of alumni since 1975. The housing stock is mostly single-family homes from the 1980s and 1990s, many of which have been thoughtfully updated while keeping their spacious desert lots. The Bush Highway and Saguaro Lake are a short drive northeast for weekend kayaking and tubing on the Salt River. Mesa Riverview shopping center and the Mesa Arts Center are a quick trip down the 202 freeway. Families appreciate the mature trees, quiet cul-de-sacs, and the feeling that this part of Mesa has been loved and lived in for a long time.",
-    medianHomePrice: 480000,
+    districts: ["Mesa Unified School District (Mesa Public Schools)"],
+    description: "Red Mountain is the northeast corner of Mesa, named for the sandstone butte across the Salt River that turns a deep red near sunset. The butte itself is on the Salt River Pima-Maricopa Indian Community and is closed to the public.",
+    more: [
+      "Red Mountain Ranch, the best-known development here, covers roughly 800 acres around a golf course that Pete and Perry Dye designed in 1986, and most of its houses went up over the following fifteen years. Usery Mountain Regional Park, with its campground and the Wind Cave Trail, is a short drive east.",
+    ],
     homeTypes: ["Single-Family", "Ranch", "Patio Home"],
-    vibe: "Established northeast Mesa with a beloved high school, desert trails, and quick access to Saguaro Lake.",
-    nearbySchools: [
-      "Red Mountain High School",
-      "Shepherd Junior High",
-      "Red Mountain Ranch Elementary",
-    ],
-    walkScore: 28,
-    highlights: [
-      "Red Mountain Park",
-      "Saguaro Lake access",
-      "Salt River tubing",
-      "Red Mountain High School legacy",
-    ],
   },
   {
     slug: "dobson-ranch",
@@ -765,23 +426,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "mesa",
     countySlug: "maricopa",
     zipCodes: ["85202"],
-    description:
-      "Dobson Ranch is one of Mesa's original master-planned communities, and four decades later, it remains one of the most sought-after addresses in the East Valley. Built around a network of lakes, parks, and tree-lined walking paths, the neighborhood offers a mature, settled feel that newer communities simply cannot replicate. The man-made lakes throughout the community attract ducks, herons, and evening walkers, while Dobson Ranch Park provides sports fields, a swimming pool, and a community center. The light rail runs along Main Street on the neighborhood's northern edge, providing car-free access to Tempe and Phoenix. Shopping at Fiesta Mall and the Superstition Springs corridor is close. Homes here are affordable and range from townhomes and condos to traditional single-family houses, many with lake or greenbelt views.",
-    medianHomePrice: 380000,
+    districts: ["Mesa Unified School District (Mesa Public Schools)"],
+    description: "Dobson Ranch was Mesa's first planned community, built from 1973 on land where the pioneer Wilson Wesley Dobson had started a cattle ranch in 1886.",
+    more: [
+      "Most of it was finished by the mid-1980s, and the last house went up in 1999 on a lot that had sat empty for more than two decades. There are several small lakes, a city golf course and shared pools. US 60 runs along the north side and Loop 101 along the west, which puts Tempe and the airport within easy reach.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "Condo"],
-    vibe: "Mesa's beloved lakeside community with mature trees, walking paths, and light rail access along Main Street.",
-    nearbySchools: [
-      "Dobson High School",
-      "Riverview High School",
-      "Rhodes Junior High",
-    ],
-    walkScore: 48,
-    highlights: [
-      "Lake and greenbelt system",
-      "Light rail access",
-      "Dobson Ranch Park",
-      "Mature landscaping",
-    ],
   },
   {
     slug: "superstition-springs",
@@ -789,23 +439,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "mesa",
     countySlug: "maricopa",
     zipCodes: ["85206", "85209"],
-    description:
-      "Superstition Springs takes its name from the mountain range visible on the eastern horizon and the shopping center that has anchored east Mesa's retail scene for decades. Superstition Springs Center and the surrounding Power Road corridor offer every shopping and dining option a family could need, while the Superstition Springs Golf Club provides 18 holes of affordable public golf. The neighborhood is predominantly single-family homes built in the 1990s and 2000s, with well-maintained HOA communities, community pools, and proximity to the 202 Santan Freeway. Eastmark and Gateway Airport are nearby, bringing new employment and energy to the area. The Superstition Mountains provide a dramatic eastern backdrop, and the Lost Dutchman State Park is a reasonable weekend drive. This is practical, comfortable East Valley living at its best.",
-    medianHomePrice: 420000,
+    districts: ["Mesa Unified School District (Mesa Public Schools)"],
+    description: "Superstition Springs is the part of east Mesa around Superstition Springs Center, the mall that opened at US 60 and Power Road in November 1990 with open fields on nearly every side.",
+    more: [
+      "The houses, apartments and restaurants came afterward. The mall has thinned out lately, with Sears gone in 2018 and Macy's in 2025, though Dillard's and JCPenney remain. US 60 is the great convenience of the location, since it runs straight west to Tempe and Phoenix and east to the Superstition Mountains.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "Patio Home"],
-    vibe: "East Mesa's shopping and golf hub with Superstition Mountain views and easy freeway access.",
-    nearbySchools: [
-      "Mountain View High School",
-      "Stapley Junior High",
-      "Hale Elementary",
-    ],
-    walkScore: 35,
-    highlights: [
-      "Superstition Springs Center",
-      "Superstition Springs Golf Club",
-      "Power Road corridor",
-      "Superstition Mountain views",
-    ],
   },
   {
     slug: "eastmark",
@@ -813,99 +452,51 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "mesa",
     countySlug: "maricopa",
     zipCodes: ["85212"],
-    description:
-      "Eastmark is southeast Mesa's flagship new community, and it has redefined what a modern Arizona neighborhood can be. Built on the site of the former Williams Air Force Base, this master-planned development centers community life around The Mark, a gathering space with food trucks, a splash pad, event lawns, and community programming that keeps the calendar packed. Homes are contemporary in design with smart-home features, efficient floor plans, and the kind of builder variety that gives buyers real choices. The Great Park serves as the community's green heart, with sports fields, playgrounds, and a catch-and-release fishing lake. Eastmark schools within the Higley Unified district have quickly earned strong reputations. The 202 freeway and Gateway Airport are minutes away, and the tech corridor along Elliot Road continues to attract employers.",
-    medianHomePrice: 480000,
+    districts: ["Queen Creek Unified School District"],
+    description: "Eastmark is a 3,200-acre planned community in southeast Mesa on the northern part of the General Motors Desert Proving Ground, where the company tested cars from 1953 until 2009.",
+    more: [
+      "DMB bought the land in 2006, the city approved the plan in 2008, and houses began selling in 2013. As many as 15,000 homes are allowed over the life of the project, along with offices, schools and shops. The Great Park runs through the middle of it. Phoenix-Mesa Gateway Airport is close to the south, and technology companies have built large data centers and factories on the land nearby.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "New Construction"],
-    vibe: "Mesa's most celebrated new community with The Mark gathering space, a Great Park, and smart-home technology.",
-    nearbySchools: [
-      "Eastmark High School",
-      "Eastmark Junior High",
-      "Sequoia Pathway Academy",
-    ],
-    walkScore: 30,
-    highlights: [
-      "The Mark community gathering space",
-      "Great Park",
-      "Food truck events",
-      "Gateway Airport corridor",
-    ],
   },
   {
     slug: "mesa-downtown",
-    name: "Mesa Downtown",
+    name: "Downtown Mesa",
     citySlug: "mesa",
     countySlug: "maricopa",
     zipCodes: ["85201", "85210"],
-    description:
-      "Downtown Mesa is in the middle of one of the most exciting urban revivals in the Valley. The once-sleepy Main Street corridor has come alive with new restaurants, craft breweries, co-working spaces, and the Mesa Arts Center, one of the largest performing arts venues in the Southwest. The light rail connects downtown Mesa to Tempe and Phoenix, and a wave of new condo and apartment development is bringing residents into the walkable core. The Mesa City Plaza hosts farmers markets and community events, and locally owned businesses are filling storefronts that sat empty for years. Housing is affordable compared to Tempe and Scottsdale, making this an attractive option for first-time buyers and creatives. The energy here is genuine, and the revitalization still has room to grow.",
-    medianHomePrice: 320000,
+    districts: ["Mesa Unified School District (Mesa Public Schools)"],
+    description: "Downtown Mesa has the Mesa Arts Center, a performing and visual arts complex that opened in 2005, and the Arizona Museum of Natural History.",
+    more: [
+      "It is the square mile that Mormon settlers laid out in 1878, and the unusually wide streets come from their plan. Many of the houses around the center date from the 1920s and 1930s, and several blocks are historic districts. Main Street has the light rail, which runs to Tempe and Phoenix, and an Arizona State University building that opened in 2022.",
+    ],
     homeTypes: ["Condo", "Townhome", "Single-Family", "Historic"],
-    vibe: "A revitalizing urban core with the Mesa Arts Center, light rail, and an emerging restaurant and brewery scene.",
-    nearbySchools: [
-      "Mesa High School",
-      "Carson Junior High",
-      "Emerson Elementary",
-    ],
-    walkScore: 62,
-    highlights: [
-      "Mesa Arts Center",
-      "Light rail access",
-      "Main Street restaurants",
-      "Mesa Farmers Market",
-    ],
   },
-
-  // ============================================================
-  // CHANDLER (citySlug: "chandler", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "ocotillo",
     name: "Ocotillo",
     citySlug: "chandler",
     countySlug: "maricopa",
     zipCodes: ["85248", "85249"],
-    description:
-      "Ocotillo is south Chandler's crown jewel, a lakeside community built around a massive man-made lake and the Ocotillo Golf Resort. The lake draws stand-up paddleboarders, kayakers, and evening walkers, while the golf courses offer 27 holes of championship play. Shopping and dining along the Alma School Road corridor includes popular spots like The Porch and Brio Tuscan Grille at Chandler Fashion Center nearby. Homes surround the lakes and fairways, with many offering waterfront or golf course views. The Chandler Unified School District serves the area with consistently high-performing campuses. The 202 Santan Freeway and Price Road corridor provide commuter access to the tech jobs concentrated in south Chandler's employment centers. Ocotillo successfully blends resort-style living with everyday suburban convenience.",
-    medianHomePrice: 600000,
+    districts: ["Chandler Unified School District"],
+    description: "Ocotillo is a planned community in south Chandler built around a chain of man-made lakes, with about 165 acres of water kept full by reclaimed water from the city.",
+    more: [
+      "Development began in the 1980s and moved outward in phases, so the houses run from modest condominiums to large ones with docks. The 27-hole golf club is open to the public. Intel's largest Arizona campus is a couple of miles away and carries the same name.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "Luxury Estate", "Patio Home"],
-    vibe: "A lakeside community built around Ocotillo Golf Resort with waterfront living and top Chandler schools.",
-    nearbySchools: [
-      "Hamilton High School",
-      "Santan Junior High",
-      "Basha High School",
-    ],
-    walkScore: 30,
-    highlights: [
-      "Ocotillo Golf Resort",
-      "Man-made lake with water sports",
-      "Chandler Fashion Center nearby",
-      "Price Road tech corridor",
-    ],
   },
   {
     slug: "fulton-ranch",
     name: "Fulton Ranch",
     citySlug: "chandler",
     countySlug: "maricopa",
-    zipCodes: ["85224", "85226"],
-    description:
-      "Fulton Ranch sits in the heart of Chandler and offers a well-rounded community experience centered around neighborhood parks, tree-lined walking paths, and a convenient location near the intersection of the 101 and 202 freeways. The community was built in the early 2000s and has matured nicely, with established landscaping and homes that reflect a range of sizes and price points. Intel's Chandler campus is a short commute south, and Downtown Chandler's restaurant row is just up Arizona Avenue. Chandler Unified schools serve the area, and families appreciate the reliable bus routes and nearby charter options. The Paseo Trail, a multi-use path that connects several Chandler neighborhoods, runs through the area. Fulton Ranch Park provides a community pool, sports courts, and picnic areas that host neighborhood gatherings year-round.",
-    medianHomePrice: 480000,
+    zipCodes: ["85248"],
+    districts: ["Chandler Unified School District"],
+    description: "Fulton Ranch is a 520-acre planned community in south Chandler, between Alma School Road and Arizona Avenue, developed by Fulton Homes.",
+    more: [
+      "Most of the houses were built between 2006 and 2012. Lakes, streams and waterfalls cover roughly 30 acres, with paths beside them, and the shops and restaurants of Fulton Ranch Towne Center are on the Arizona Avenue side.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "Patio Home"],
-    vibe: "A mature, centrally located Chandler community with parks, trails, and freeway access for tech corridor commuters.",
-    nearbySchools: [
-      "Chandler High School",
-      "Willis Junior High",
-      "Fulton Elementary",
-    ],
-    walkScore: 38,
-    highlights: [
-      "Fulton Ranch Park",
-      "Paseo Trail",
-      "Near Intel campus",
-      "Downtown Chandler access",
-    ],
   },
   {
     slug: "sun-groves",
@@ -913,99 +504,51 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "chandler",
     countySlug: "maricopa",
     zipCodes: ["85249"],
-    description:
-      "Sun Groves occupies a prime stretch of south Chandler where the homes are newer, the lots are generous, and the views of the San Tan Mountains to the east create a scenic daily backdrop. This planned community was built in the 2000s with family living in mind, and it shows in the wide sidewalks, pocket parks, and the community recreation center that keeps kids and adults active. Basha High School, one of the top-ranked campuses in the Chandler district, is a major draw for families. The 202 Santan Freeway is minutes away, connecting residents to employment centers across the Valley. Weekend life revolves around Saturday morning trail runs at nearby San Tan Mountain Regional Park and brunch along the Queen Creek Road corridor. Sun Groves is suburban Chandler at its most polished.",
-    medianHomePrice: 520000,
+    districts: ["Chandler Unified School District"],
+    description: "Sun Groves is in the southeast corner of Chandler, south of Riggs Road between Lindsay and Val Vista, with Hunt Highway and the Pinal County line at its southern edge.",
+    more: [
+      "D.R. Horton and Fulton Homes built most of it between 2002 and 2010. Residents share a pool, sports courts and a good deal of grass. It is a long way from the freeway: Loop 202 is about five miles north, a drive that takes longer than the distance suggests at rush hour.",
+    ],
     homeTypes: ["Single-Family", "Townhome"],
-    vibe: "A south Chandler planned community with San Tan Mountain views, strong schools, and a family-first atmosphere.",
-    nearbySchools: [
-      "Basha High School",
-      "Payne Junior High",
-      "Sun Groves Elementary",
-    ],
-    walkScore: 25,
-    highlights: [
-      "San Tan Mountain views",
-      "Community recreation center",
-      "Basha High School district",
-      "202 Santan Freeway access",
-    ],
   },
   {
     slug: "chandler-downtown",
-    name: "Chandler Downtown",
+    name: "Downtown Chandler",
     citySlug: "chandler",
     countySlug: "maricopa",
     zipCodes: ["85225"],
-    description:
-      "Downtown Chandler has quietly become one of the Valley's best walkable neighborhoods. Arizona Avenue between Chandler Boulevard and Frye Road is lined with locally owned restaurants, craft breweries like SanTan Brewing Company, and boutique shops that give the area a small-town Main Street feel. The Chandler Center for the Arts hosts concerts and performances throughout the year, and the downtown farmers market draws weekend regulars. Housing ranges from charming 1950s ranch homes on tree-lined streets to new condo and townhome developments designed to capitalize on the walkable lifestyle. The annual Chandler Ostrich Festival and monthly art walks keep the community calendar full. Chandler's investment in its downtown has paid off, creating a genuine gathering place that residents are proud to call their own.",
-    medianHomePrice: 400000,
+    districts: ["Chandler Unified School District"],
+    description: "Downtown Chandler is the town that Dr. Alexander J. Chandler, a veterinary surgeon, laid out on his ranch and opened in May 1912.",
+    more: [
+      "He built the San Marcos Hotel the same year, and it still stands on the west side of the square. Most of the buildings around it, with their covered sidewalks, date from the 1910s and 1920s and now hold restaurants and bars. Houses near the center range from the 1930s to a few years old, often on the same street.",
+    ],
     homeTypes: ["Single-Family", "Condo", "Townhome", "Ranch"],
-    vibe: "A walkable, brewery-and-bistro downtown with a small-town feel and year-round community events.",
-    nearbySchools: [
-      "Chandler High School",
-      "San Marcos Elementary",
-      "Galveston Elementary",
-    ],
-    walkScore: 65,
-    highlights: [
-      "SanTan Brewing Company",
-      "Chandler Center for the Arts",
-      "Downtown farmers market",
-      "Arizona Avenue restaurant row",
-    ],
   },
-
-  // ============================================================
-  // GILBERT (citySlug: "gilbert", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "power-ranch",
     name: "Power Ranch",
     citySlug: "gilbert",
     countySlug: "maricopa",
     zipCodes: ["85297"],
-    description:
-      "Power Ranch is one of Gilbert's most established master-planned communities, and the reason is simple: it delivers everything a family needs without pretension. Built around a network of parks, fishing lakes, and community centers, Power Ranch offers a lifestyle that keeps kids outside and neighbors connected. The community boasts multiple pools, sports courts, and a full calendar of HOA events from summer movie nights to holiday festivals. Gilbert Public Schools serve the area with top-rated campuses, and the Power Road corridor provides access to every retail and dining option imaginable. Homes range from starter townhomes to larger single-family residences with pools and RV gates. The San Tan Mountain Regional Park is a short drive south for weekend hiking. Power Ranch is the community that gives Gilbert its family-friendly reputation.",
-    medianHomePrice: 520000,
+    districts: ["Higley Unified School District"],
+    description: "Power Ranch is a planned community in southeast Gilbert, named for the family that farmed here for much of the last century.",
+    more: [
+      "Building began around 2000 and was finished by about 2014. There are more than 200 acres of green space, some 26 miles of trails and two catch-and-release fishing lakes, and residents gather at the Ranch House and at the Barn, a community hall that can seat 200. Trilogy at Power Ranch, next door, is a separate community for people 55 and older with its own association.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "Patio Home"],
-    vibe: "A beloved Gilbert master-planned community with fishing lakes, community events, and Gilbert's top-rated schools.",
-    nearbySchools: [
-      "Higley High School",
-      "Power Ranch Elementary",
-      "Sossaman Middle School",
-    ],
-    walkScore: 28,
-    highlights: [
-      "Community fishing lakes",
-      "Power Ranch parks and pools",
-      "San Tan Mountain Regional Park nearby",
-      "Year-round HOA events",
-    ],
   },
   {
     slug: "morrison-ranch",
     name: "Morrison Ranch",
     citySlug: "gilbert",
     countySlug: "maricopa",
-    zipCodes: ["85234"],
-    description:
-      "Morrison Ranch is a newer Gilbert community that has quickly earned a reputation for its thoughtful design and family-centered amenities. The homes here reflect contemporary Arizona architecture with open floor plans, covered patios, and desert-adapted landscaping that keeps maintenance manageable. Community parks dot the neighborhood, connected by walking paths that wind past play structures, ramadas, and open green spaces. Gilbert Road and the 202 freeway provide easy access to Chandler's tech corridor, SanTan Village shopping, and the wider East Valley. Morrison Ranch Elementary and nearby campuses in the Gilbert Unified School District draw families who prioritize education. The neighborhood has a clean, well-maintained feel that reflects resident pride, and the location between established Gilbert and the growing southeast Valley corridor gives it long-term value.",
-    medianHomePrice: 550000,
+    zipCodes: ["85296"],
+    districts: ["Gilbert Unified School District (Gilbert Public Schools)"],
+    description: "Morrison Ranch is a planned community in east Gilbert, on fields the Morrison family farmed for most of the twentieth century and still had a hand in developing.",
+    more: [
+      "The grain silos near Higley and Elliot roads were kept as a landmark, and the long rows of trees and deep, grassy setbacks along the main streets were the family's idea as well. Building started around 1999 and has continued since, with offices and shops joining the houses along Elliot Road.",
+    ],
     homeTypes: ["Single-Family", "Townhome"],
-    vibe: "A well-designed newer Gilbert community with contemporary homes, walking paths, and top-rated Gilbert schools.",
-    nearbySchools: [
-      "Mesquite High School",
-      "Morrison Ranch Elementary",
-      "South Valley Junior High",
-    ],
-    walkScore: 30,
-    highlights: [
-      "Community parks and paths",
-      "Gilbert Unified schools",
-      "Near SanTan Village Mall",
-      "Contemporary home designs",
-    ],
   },
   {
     slug: "val-vista-lakes",
@@ -1013,23 +556,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "gilbert",
     countySlug: "maricopa",
     zipCodes: ["85234"],
-    description:
-      "Val Vista Lakes is Gilbert's original lakeside community, and the neighborhood's waterfront lifestyle has made it a perennial favorite since it was built in the 1980s. The man-made lakes that wind through the community support paddleboarding, kayaking, and catch-and-release fishing, while tree-lined walking paths connect the waterfront to parks, playgrounds, and a community center. Many homes back directly onto the water, with private docks and patio views that feel worlds away from the desert. The Val Vista Lakes community center hosts swim meets, tennis leagues, and neighborhood socials. Gilbert's top-rated schools are a major draw for families, and the location near Val Vista Drive and Baseline Road puts shopping and dining within easy reach. This is a neighborhood where lakeside living meets East Valley convenience.",
-    medianHomePrice: 500000,
+    districts: ["Gilbert Unified School District (Gilbert Public Schools)"],
+    description: "Val Vista Lakes is a planned community of about 900 acres in north Gilbert, set around man-made lakes with some six miles of shoreline.",
+    more: [
+      "The lakes and clubhouse were built first and the first houses were finished in 1986. There are 24 subdivisions, ranging from small condominiums to large waterfront houses, and all of them share the clubhouse, whose pool has a sand beach. US 60 is close by to the north.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "Condo"],
-    vibe: "Gilbert's beloved lakeside community with waterfront paths, paddleboarding, and a community center that keeps neighbors connected.",
-    nearbySchools: [
-      "Gilbert High School",
-      "Greenfield Junior High",
-      "Val Vista Lakes Elementary",
-    ],
-    walkScore: 35,
-    highlights: [
-      "Lakeside living and water sports",
-      "Community center and pools",
-      "Tree-lined walking paths",
-      "Gilbert Unified schools",
-    ],
   },
   {
     slug: "agritopia",
@@ -1037,76 +569,38 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "gilbert",
     countySlug: "maricopa",
     zipCodes: ["85296"],
-    description:
-      "Agritopia is unlike any other neighborhood in the Valley. This urban farm community in central Gilbert was built around a working organic farm, and residents can literally walk from their front porch to pick fresh produce at the farm stand. Joe's Farm Grill, a beloved Valley restaurant housed in the original Johnston family farmhouse, anchors the community's food culture. The Coffee Shop next door and Barnone, an indoor-outdoor entertainment venue with craft food stalls, have made Agritopia a destination for the entire metro area. Homes are designed in a neo-traditional style with front porches, tree-lined streets, and alley-loaded garages that prioritize pedestrian life. The lots are compact but the community spaces are generous. Gilbert Unified schools serve the area, and the Higley Road corridor connects to the 202 freeway.",
-    medianHomePrice: 650000,
+    districts: ["Higley Unified School District"],
+    description: "Agritopia is a 166-acre planned community near Loop 202 in Gilbert, built around a working farm that is certified organic, with shops, restaurants and an assisted living residence.",
+    more: [
+      "Joe Johnston developed it in the 2000s on his family's farm. There are 452 house lots, with front porches near the sidewalk and low fences between neighbors, as he wanted. The old tractor shed is now Joe's Farm Grill, the farm sells what it grows, and Epicenter, a block of apartments over restaurants, opened beside it in 2022.",
+    ],
     homeTypes: ["Single-Family", "Cottage", "Custom"],
-    vibe: "An urban farm community where working organic fields, Joe's Farm Grill, and front-porch living create something truly unique.",
-    nearbySchools: [
-      "Gilbert Classical Academy",
-      "Highland Junior High",
-      "Patterson Elementary",
-    ],
-    walkScore: 52,
-    highlights: [
-      "Working organic farm",
-      "Joe's Farm Grill",
-      "Barnone entertainment venue",
-      "Front-porch community design",
-    ],
   },
   {
     slug: "gilbert-downtown",
-    name: "Gilbert Downtown",
+    name: "Downtown Gilbert",
     citySlug: "gilbert",
     countySlug: "maricopa",
     zipCodes: ["85233", "85234"],
-    description:
-      "Downtown Gilbert has transformed from a quiet agricultural crossroads into one of the Valley's most charming dining and entertainment districts. The Heritage District along Gilbert Road between Elliot and Guadalupe is packed with restaurants, ice cream shops, wine bars, and boutiques, all housed in a mix of renovated historic buildings and new construction that respects the area's agricultural roots. The Gilbert Water Tower is the iconic landmark, and the seasonal farmers market draws loyal weekend crowds. Housing in the surrounding blocks includes original ranch homes from the 1970s and 1980s alongside newer infill townhomes and cottages. Gilbert Unified schools serve the area, and the walkability here is among the best in the East Valley. If you want a downtown that feels genuine rather than manufactured, Gilbert delivers.",
-    medianHomePrice: 420000,
+    districts: ["Gilbert Unified School District (Gilbert Public Schools)"],
+    description: "Downtown Gilbert grew up beside the 1902 rail line between Phoenix and Florence. The first store in town opened in 1910, and the town incorporated in 1920.",
+    more: [
+      "For decades it was a farm town that shipped hay. Now the few blocks along Gilbert Road, which the town calls the Heritage District, hold one of the busiest rows of restaurants in the East Valley, with the old water tower lit up at night in the middle. A large mixed-use project, Heritage Park, is going up at the north end. Older houses, many of them small ranches, are on the streets behind.",
+    ],
     homeTypes: ["Single-Family", "Ranch", "Townhome", "Cottage"],
-    vibe: "A charming Heritage District with restaurants, boutiques, and walkable streets that honor Gilbert's farming roots.",
-    nearbySchools: [
-      "Gilbert High School",
-      "Mesquite Junior High",
-      "Gilbert Elementary",
-    ],
-    walkScore: 58,
-    highlights: [
-      "Heritage District dining",
-      "Gilbert Water Tower",
-      "Downtown farmers market",
-      "Walkable restaurant row",
-    ],
   },
-
-  // ============================================================
-  // TEMPE (citySlug: "tempe", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "tempe-downtown",
-    name: "Tempe Downtown",
+    name: "Downtown Tempe",
     citySlug: "tempe",
     countySlug: "maricopa",
     zipCodes: ["85281"],
-    description:
-      "Downtown Tempe is the most energetic urban neighborhood in the East Valley, fueled by Arizona State University's main campus and the vibrant Mill Avenue District. Tempe Town Lake stretches along the Salt River, offering kayaking, paddleboarding, and a lakeside path popular with runners and cyclists. Mill Avenue's bars, restaurants, and live music venues keep the nightlife buzzing, while Tempe Marketplace and the surrounding blocks add retail depth. New high-rise apartments and condos have reshaped the skyline, bringing a density and walkability that rivals downtown Phoenix. The light rail connects Tempe to Mesa, Phoenix, and the airport, making car-free living genuinely possible. Housing ranges from student-oriented apartments to upscale condos with lake views. This is urban Arizona at its most vibrant and connected.",
-    medianHomePrice: 380000,
+    districts: ["Tempe Union High School District","Tempe Elementary School District"],
+    description: "Downtown Tempe is between the main campus of Arizona State University and Tempe Town Lake, a reservoir in the bed of the Salt River, with Tempe Butte rising beside it.",
+    more: [
+      "The town began as Hayden's Ferry, and Charles Hayden's flour mill, rebuilt in 1918, still stands at the foot of the butte. Mill Avenue is named for it. Towers of offices, apartments and student housing have gone up quickly since the lake was filled in 1999, and both the light rail and a streetcar run through.",
+    ],
     homeTypes: ["Condo", "High-Rise", "Townhome", "Loft"],
-    vibe: "ASU's front yard with Tempe Town Lake, Mill Avenue nightlife, and light rail connectivity.",
-    nearbySchools: [
-      "Arizona State University",
-      "Tempe High School",
-      "Connolly Middle School",
-    ],
-    walkScore: 80,
-    highlights: [
-      "Tempe Town Lake",
-      "Mill Avenue District",
-      "Light rail access",
-      "ASU campus",
-      "Tempe Marketplace",
-    ],
   },
   {
     slug: "maple-ash",
@@ -1114,23 +608,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "tempe",
     countySlug: "maricopa",
     zipCodes: ["85281"],
-    description:
-      "Maple-Ash is Tempe's most charming historic neighborhood, a tree-canopied pocket of streets just north of downtown where 1930s and 1940s bungalows sit on quiet lots shaded by massive ash and elm trees. The neighborhood is small and walkable, with an intimate scale that makes it feel more like a Midwestern college town than a Sunbelt suburb. Residents walk to Mill Avenue restaurants, bike to ASU events, and gather at neighborhood potlucks that have been a tradition for decades. The homes are modest in size but rich in character, with wood floors, original casement windows, and covered front porches. Tempe's light rail stops are within walking distance, and the neighborhood's central location puts everything in the Valley within easy reach. Maple-Ash is for people who value authenticity over square footage.",
-    medianHomePrice: 520000,
+    districts: [],
+    description: "Maple-Ash is the oldest neighborhood in Tempe, a few shaded blocks west of Mill Avenue between University Drive and the streets just south.",
+    more: [
+      "The city counts three subdivisions in it: the Gage Addition of 1909, Park Tract of 1924 and College View of 1945. Lots are large and many are still flood irrigated, which keeps the lawns green and the trees tall. It holds the greatest concentration of historic buildings in Tempe, and with the university across the street, plenty of the houses are rented to students.",
+    ],
     homeTypes: ["Historic Bungalow", "Ranch", "Craftsman", "Cottage"],
-    vibe: "Tempe's most charming historic pocket with tree-canopied streets, 1930s bungalows, and a walkable path to Mill Avenue.",
-    nearbySchools: [
-      "Tempe High School",
-      "Connolly Middle School",
-      "Holdeman Elementary",
-    ],
-    walkScore: 75,
-    highlights: [
-      "Historic bungalow architecture",
-      "Walkable to Mill Avenue",
-      "Mature tree canopy",
-      "Neighborhood character and community",
-    ],
   },
   {
     slug: "university-heights",
@@ -1138,127 +621,64 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "tempe",
     countySlug: "maricopa",
     zipCodes: ["85281", "85282"],
-    description:
-      "University Heights is the Tempe neighborhood that bridges campus life and residential calm. Located south of ASU's main campus between Rural Road and Mill Avenue, this area has a youthful energy tempered by long-term homeowners who appreciate the walkability and central location. The housing mix includes 1960s ranch homes with large yards, updated duplexes, and newer infill townhomes designed for the urban-minded buyer. Students, professors, young professionals, and retirees share the sidewalks, creating a diverse and dynamic community. Tempe Beach Park and the Town Lake are a bike ride north, and the 202 and I-10 freeways are accessible via Broadway and University. Local coffee shops and neighborhood restaurants along University Drive and Apache Boulevard give the area a relaxed, everyday vibe.",
-    medianHomePrice: 400000,
+    districts: ["Tempe Union High School District","Tempe Elementary School District"],
+    description: "University Heights is a small neighborhood of about 100 acres east of the Arizona State University campus, built from 1954 to 1960 as Tempe spread south and east after the war.",
+    more: [
+      "The houses are mostly low brick and block ranches of that period on modest lots. The campus is an easy bicycle ride away. In a neighborhood this near the university, ask how the houses on either side are used before you buy.",
+    ],
     homeTypes: ["Single-Family", "Ranch", "Townhome", "Duplex"],
-    vibe: "A walkable Tempe neighborhood between ASU and the freeway with a diverse mix of residents and housing styles.",
-    nearbySchools: [
-      "Arizona State University",
-      "Tempe High School",
-      "Marcos de Niza High School",
-    ],
-    walkScore: 68,
-    highlights: [
-      "ASU campus proximity",
-      "Walkable to shops and restaurants",
-      "Tempe Beach Park nearby",
-      "Light rail access",
-    ],
   },
-
-  // ============================================================
-  // GLENDALE (citySlug: "glendale", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "arrowhead-ranch",
     name: "Arrowhead Ranch",
     citySlug: "glendale",
     countySlug: "maricopa",
     zipCodes: ["85308"],
-    description:
-      "Arrowhead Ranch is the heart of northwest Glendale and one of the West Valley's most desirable neighborhoods. Built around the Arrowhead Country Club and anchored by the Arrowhead Towne Center mall, this community has been attracting families since the 1990s with its solid schools, well-maintained parks, and reliable home values. The 101 freeway runs right through the area, providing quick access to Scottsdale, Tempe, and downtown Phoenix. Homes range from starter properties to larger estate-style houses on the golf course, with many featuring pools, covered patios, and mountain views toward the White Tank Mountains to the west. Deer Valley Unified School District schools serve the area, and the retail along 75th Avenue and Bell Road means you rarely need to leave the neighborhood. Arrowhead Ranch is dependable, comfortable, and built to last.",
-    medianHomePrice: 430000,
+    districts: ["Deer Valley Unified School District"],
+    description: "Arrowhead Ranch is the northern part of Glendale that was once a large citrus farm. Developers bought it in 1978, and the city annexed it the next year.",
+    more: [
+      "Several neighborhoods share the name, among them the Lakes, the Legends, Sierra Verde and the Highlands, some built around golf and others around water. Most of the houses are from the 1980s and 1990s. Arrowhead Towne Center, the main mall of the northwest Valley, opened in 1993, and Loop 101 runs through the area.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "Patio Home"],
-    vibe: "A well-established northwest Glendale community with a country club, top schools, and quick 101 freeway access.",
-    nearbySchools: [
-      "Deer Valley High School",
-      "Mountain Ridge High School",
-      "Arrowhead Elementary",
-    ],
-    walkScore: 38,
-    highlights: [
-      "Arrowhead Towne Center",
-      "Arrowhead Country Club",
-      "101 freeway access",
-      "Deer Valley schools",
-    ],
   },
   {
     slug: "glendale-downtown",
-    name: "Glendale Downtown",
+    name: "Downtown Glendale",
     citySlug: "glendale",
     countySlug: "maricopa",
     zipCodes: ["85301"],
-    description:
-      "Downtown Glendale is the antique capital of Arizona, and locals know the charming brick-front shops and vintage stores along Glendale Avenue are worth the drive from anywhere in the Valley. Historic Catlin Court, a neighborhood of restored bungalows turned into boutiques, cafes, and galleries, anchors the area with small-town character. The Cerreta Candy Company offers factory tours and handmade chocolates, and the annual Glendale Glitters holiday light display transforms downtown into a winter wonderland each December. Housing in the surrounding blocks includes affordable ranch homes from the 1950s and 1960s, many on generous lots with mature citrus trees. The light rail's western extension is improving connectivity, and the neighborhood's affordability makes it a strong option for first-time buyers looking for character and community.",
-    medianHomePrice: 300000,
+    districts: [],
+    description: "Downtown Glendale is the center of a farm town founded in 1892, with a commercial core that was built up between 1896 and 1921 around Murphy Park.",
+    more: [
+      "The Catlin Court Historic District, a few blocks north, has bungalows from the 1910s and 1920s, many of them now shops behind their original porches. Grand Avenue and the railroad cut diagonally past one corner. The stadium where the Cardinals play is about five miles west and has little to do with the old downtown.",
+    ],
     homeTypes: ["Single-Family", "Ranch", "Historic Bungalow"],
-    vibe: "Arizona's antique capital with Catlin Court charm, affordable ranch homes, and the famous Glendale Glitters holiday display.",
-    nearbySchools: [
-      "Glendale High School",
-      "Independencia Elementary",
-      "Bicentennial South Elementary",
-    ],
-    walkScore: 55,
-    highlights: [
-      "Catlin Court antique district",
-      "Cerreta Candy Company",
-      "Glendale Glitters holiday display",
-      "Affordable historic homes",
-    ],
   },
-
-  // ============================================================
-  // PEORIA (citySlug: "peoria", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "vistancia",
     name: "Vistancia",
     citySlug: "peoria",
     countySlug: "maricopa",
     zipCodes: ["85383"],
-    description:
-      "Vistancia is Peoria's signature master-planned community, a sprawling development in the north Valley that has attracted thousands of families with its excellent schools, abundant parks, and mountain-framed desert views. The community includes multiple distinct villages, each with its own personality and price range, from starter homes to luxury builds. A vibrant retail village along Vistancia Boulevard provides grocery stores, restaurants, and services, while the community trail system connects neighborhoods to schools and parks. Lake Pleasant Regional Park is a short drive north, opening up boating, fishing, and lakeside camping on weekends. Sunrise Mountain sits on the eastern edge, offering a quick hike with 360-degree Valley views. Peoria Unified School District campuses within Vistancia consistently rank among the best in the state.",
-    medianHomePrice: 520000,
+    districts: ["Peoria Unified School District"],
+    description: "Vistancia is a planned community of 7,100 acres in northwest Peoria, begun in 2004 and still being built. About 1,700 acres are set aside as open space.",
+    more: [
+      "Sunbelt Holdings and Shea Homes started it, and roughly 8,000 homes have sold. It includes Blackstone, a country club neighborhood, Trilogy, for residents 55 and older, and Northpointe, which opened in 2021 in the hills to the north. Loop 303 is the road that connects it to everything else, and Lake Pleasant is about 20 minutes away.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "Patio Home"],
-    vibe: "Peoria's master-planned crown jewel with village retail, mountain views, and some of Arizona's highest-rated schools.",
-    nearbySchools: [
-      "Sunrise Mountain High School",
-      "Vistancia Elementary",
-      "Heritage Elementary",
-    ],
-    walkScore: 25,
-    highlights: [
-      "Lake Pleasant Regional Park nearby",
-      "Sunrise Mountain hiking",
-      "Vistancia Village retail",
-      "Top-rated Peoria schools",
-    ],
   },
   {
     slug: "peoria-downtown",
-    name: "Peoria Downtown",
+    name: "Old Town Peoria",
     citySlug: "peoria",
     countySlug: "maricopa",
     zipCodes: ["85345"],
-    description:
-      "Downtown Peoria, known locally as Old Town Peoria, has been quietly revitalizing along Grand Avenue with new restaurants, a brewpub scene, and community events that are bringing fresh energy to one of the Valley's oldest agricultural towns. The Peoria Center for the Performing Arts and the nearby Peoria Sports Complex, home to spring training for the San Diego Padres and Seattle Mariners, anchor the area's entertainment offerings. Housing is affordable, with 1970s and 1980s ranch homes on large lots available at prices well below the Valley median. The New River trail system provides bike and walking paths, and Rio Vista Park offers community recreation. The neighborhood rewards buyers who recognize that early investment in a revitalizing area pays dividends. Old Town Peoria has roots and is growing new branches.",
-    medianHomePrice: 350000,
+    districts: ["Peoria Unified School District"],
+    description: "Old Town Peoria is the few blocks between Peoria Avenue and Madison Street from 83rd to 84th avenues, settled in the late 1880s by families from Peoria, Illinois.",
+    more: [
+      "The town well of 1889 was in what is now Osuna Park, and the two-room Central School of 1906 is the historical society's museum. A fire in 1917 destroyed most of the business district, which is why the older buildings are brick. The city built a performing arts center here in the 2000s to bring people back downtown.",
+    ],
     homeTypes: ["Single-Family", "Ranch", "Starter Home"],
-    vibe: "A revitalizing agricultural town center with spring training baseball, craft breweries, and affordable ranch homes.",
-    nearbySchools: [
-      "Peoria High School",
-      "Centennial High School",
-      "Alta Loma Elementary",
-    ],
-    walkScore: 40,
-    highlights: [
-      "Peoria Sports Complex (spring training)",
-      "Grand Avenue revitalization",
-      "Peoria Center for the Performing Arts",
-      "Affordable housing stock",
-    ],
   },
   {
     slug: "trilogy-at-vistancia",
@@ -1266,47 +686,25 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "peoria",
     countySlug: "maricopa",
     zipCodes: ["85383"],
-    description:
-      "Trilogy at Vistancia is the Valley's premier active-adult community, designed for residents 55 and older who want resort-style living without leaving the neighborhood. The Kiva Club serves as the social and fitness hub with pools, a spa, a performance stage, and more clubs and activity groups than you can count. The Wickenburg-style championship golf course weaves through the community, and the views of the surrounding desert and distant mountains are breathtaking from the elevated homesites. Homes are single-level, energy-efficient designs with open floor plans and outdoor living spaces built for the Arizona climate. Lake Pleasant is minutes away for weekend boating, and the Vistancia retail village handles daily errands. The community calendar is packed with concerts, wine tastings, fitness classes, and group travel. Retirement here is anything but sedentary.",
-    medianHomePrice: 480000,
-    homeTypes: ["Single-Family", "Patio Home", "Villa"],
-    vibe: "A premier 55-plus community with resort-caliber amenities, championship golf, and a social calendar that never stops.",
-    nearbySchools: ["Sunrise Mountain High School", "Vistancia Elementary"],
-    walkScore: 18,
-    highlights: [
-      "Kiva Club amenity center",
-      "Championship golf course",
-      "Lake Pleasant access",
-      "Active-adult lifestyle",
+    districts: ["Peoria Unified School District"],
+    description: "Trilogy at Vistancia is a gated community for residents 55 and older inside the larger Vistancia plan in Peoria. Shea Homes began it in 2004, with about 3,300 homes planned.",
+    more: [
+      "The Kiva Club, a 35,000-square-foot clubhouse, has indoor and outdoor pools, a gym, a spa and a restaurant. Gary Panks designed the golf course, which is open to the public, so you can play it before deciding whether you would like to live beside it.",
     ],
+    homeTypes: ["Single-Family", "Patio Home", "Villa"],
   },
-
-  // ============================================================
-  // SURPRISE (citySlug: "surprise", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "marley-park",
     name: "Marley Park",
     citySlug: "surprise",
     countySlug: "maricopa",
     zipCodes: ["85379"],
-    description:
-      "Marley Park is the neighborhood that put Surprise on the map as more than just a retirement destination. This award-winning community was designed with a neo-traditional philosophy: front porches face the street, alleys handle garage access, and pocket parks appear on nearly every block. The Marley Park Heritage Club serves as the community gathering space with pools, a fitness center, and event lawns. Tree-lined sidewalks connect neighborhoods to schools, the community farm, and a playground network that keeps kids entertained. The homes are well-built, with architectural standards that give the streetscape a cohesive, inviting look. Surprise Stadium, where the Kansas City Royals and Texas Rangers hold spring training, is nearby. The 303 freeway provides west Valley commuter access. Marley Park proves that thoughtful planning creates neighborhoods people genuinely love.",
-    medianHomePrice: 450000,
+    districts: ["Dysart Unified School District"],
+    description: "Marley Park is a planned community of a little under 1,000 acres in Surprise, begun in 2005 by DMB in partnership with the Kemper and Ethel Marley Foundation, for which it is named.",
+    more: [
+      "It was drawn on older lines than most of its neighbors, with porches close to the sidewalk, garages pushed back and small parks linked by a shaded path called the Arbor Walk. Residents share the Heritage Club, which has a pool and rooms for events. The Surprise ballpark, where the Royals and Rangers train, is a few minutes away.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "Cottage"],
-    vibe: "An award-winning neo-traditional community with front porches, pocket parks, and a community farm in the heart of Surprise.",
-    nearbySchools: [
-      "Willow Canyon High School",
-      "Marley Park Elementary",
-      "Desert Oasis Elementary",
-    ],
-    walkScore: 35,
-    highlights: [
-      "Neo-traditional front-porch design",
-      "Heritage Club amenity center",
-      "Community farm",
-      "Surprise Stadium spring training",
-    ],
   },
   {
     slug: "surprise-farms",
@@ -1314,51 +712,25 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "surprise",
     countySlug: "maricopa",
     zipCodes: ["85388"],
-    description:
-      "Surprise Farms is one of the newer master-planned communities in the northwest Valley, offering fresh construction, modern floor plans, and a growing list of amenities that attract young families and relocating professionals. The community is built around green spaces, walking paths, and a central park that hosts neighborhood events. Homes feature energy-efficient construction, open-concept layouts, and covered patios designed for Arizona's outdoor lifestyle. The Dysart Unified School District serves the area with expanding campuses. The 303 freeway connects to the broader Valley, and the Prasada retail development nearby is bringing new shopping and dining to the area. White Tank Mountain Regional Park provides weekend hiking options, and Surprise Recreation Campus offers aquatic facilities and sports fields. The value per square foot here remains strong, drawing buyers priced out of the East Valley.",
-    medianHomePrice: 400000,
+    districts: ["Dysart Unified School District"],
+    description: "Surprise Farms is a planned community of nearly 4,000 homes on the west side of Surprise, about four miles from the city center and close to Loop 303.",
+    more: [
+      "It went up quickly, most of it between 2003 and 2009, in a dozen or so subdivisions by different builders. The city's Surprise Farms Community Park has ball fields and a lighted skate park. The White Tank Mountains fill the view to the southwest, and the regional park there has miles of trails.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "New Construction"],
-    vibe: "A fast-growing Surprise community with new construction, modern amenities, and strong value in the northwest Valley.",
-    nearbySchools: [
-      "Valley Vista High School",
-      "Dysart High School",
-      "Surprise Farms Elementary",
-    ],
-    walkScore: 22,
-    highlights: [
-      "New construction homes",
-      "White Tank Mountain Regional Park nearby",
-      "Prasada retail development",
-      "303 freeway access",
-    ],
   },
-
-  // ============================================================
-  // GOODYEAR (citySlug: "goodyear", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "estrella-mountain-ranch",
     name: "Estrella Mountain Ranch",
     citySlug: "goodyear",
     countySlug: "maricopa",
     zipCodes: ["85338"],
-    description:
-      "Estrella Mountain Ranch is the West Valley's answer to the question of whether master-planned communities can feel genuinely connected to the land. Set at the base of the Sierra Estrella Mountains, this community offers direct trail access to Estrella Mountain Regional Park, a lake for fishing and kayaking, and a championship golf course that plays through desert washes and along mountainsides. The Starpointe Residents Club anchors community life with pools, a fitness center, and gathering spaces. Homes range from affordable starter residences to spacious custom lots with mountain views. Agua Fria Union High School District and Litchfield Elementary campuses serve the area. The 303 freeway connects to I-10 for commuting, and Goodyear's PebbleCreek commercial corridor is nearby for daily needs. This is outdoor-focused West Valley living done right.",
-    medianHomePrice: 430000,
+    districts: ["Buckeye Union High School District","Liberty Elementary School District"],
+    description: "Estrella is a planned community of about 20,000 acres south of the Gila River in Goodyear, at the foot of the Sierra Estrella.",
+    more: [
+      "Charles Keating started it in the 1980s, and it stalled when his savings and loan collapsed in 1989. Later owners finished two lakes, a golf course and several thousand houses, and a group led by Toll Brothers bought the remaining land in 2021. The setting is beautiful and somewhat removed, with Estrella Parkway as the main road north to Interstate 10.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "Custom"],
-    vibe: "A mountain-base community with trail access, a community lake, and championship golf in Goodyear's growing west side.",
-    nearbySchools: [
-      "Estrella Foothills High School",
-      "Estrella Mountain Elementary",
-      "Western Sky Middle School",
-    ],
-    walkScore: 20,
-    highlights: [
-      "Estrella Mountain Regional Park",
-      "Community lake",
-      "Golf course",
-      "Starpointe Residents Club",
-    ],
   },
   {
     slug: "palm-valley",
@@ -1366,23 +738,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "goodyear",
     countySlug: "maricopa",
     zipCodes: ["85395"],
-    description:
-      "Palm Valley is Goodyear's most established and sought-after community, centered around the Palm Valley Golf Club and a network of lakes, parks, and tree-lined streets that give the area a mature, settled character. The PebbleCreek commercial corridor along the neighborhood's north side provides grocery stores, restaurants, and medical offices, while the Goodyear Ballpark hosts spring training baseball for the Cleveland Guardians and Cincinnati Reds. Families love the Litchfield Elementary District schools and the community's reputation for safety and neighborliness. Homes range from patio homes and townhomes for empty nesters to larger four- and five-bedroom houses for growing families. The I-10 freeway is minutes south, and the 303 connects to the broader West Valley. Palm Valley has been Goodyear's gold standard for over two decades.",
-    medianHomePrice: 450000,
+    districts: ["Agua Fria Union High School District","Litchfield Elementary School District"],
+    description: "Palm Valley is the planned community along the north side of Interstate 10 in Goodyear, next to Litchfield Park.",
+    more: [
+      "It was farmland belonging to Goodyear until SunCor began developing it, and building has gone on in stages since the 1990s, which is why its subdivisions vary so much in age and size. Two golf courses run through it. McDowell Road has the shops, hospital and offices, and the Goodyear ballpark is a few miles south.",
+    ],
     homeTypes: ["Single-Family", "Patio Home", "Townhome"],
-    vibe: "Goodyear's most established community with a golf club, spring training ballpark, and mature tree-lined streets.",
-    nearbySchools: [
-      "Millennium High School",
-      "Desert Edge High School",
-      "Palm Valley Elementary",
-    ],
-    walkScore: 30,
-    highlights: [
-      "Palm Valley Golf Club",
-      "Goodyear Ballpark (spring training)",
-      "PebbleCreek shopping corridor",
-      "Community lakes and parks",
-    ],
   },
   {
     slug: "canyon-trails",
@@ -1390,23 +751,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "goodyear",
     countySlug: "maricopa",
     zipCodes: ["85338"],
-    description:
-      "Canyon Trails is one of Goodyear's newest master-planned communities, attracting a wave of young families and first-time buyers with its modern homes, community parks, and competitive pricing. The community is built along the Estrella Mountain corridor with mountain views to the south and a growing network of paths, playgrounds, and pocket parks. The Canyon Trails Community Center provides pools, fitness facilities, and event space. Agua Fria Union High School District campuses serve the area, and new school construction is keeping pace with residential growth. The 303 freeway provides commuter access to I-10 and the broader Valley, while the Estrella Mountain Regional Park is a short drive for weekend hiking and biking. Goodyear's rapid commercial development along McDowell Road is adding restaurants, retail, and services that reduce the need to travel east.",
-    medianHomePrice: 400000,
+    districts: ["Agua Fria Union High School District","Avondale Elementary School District"],
+    description: "Canyon Trails is a planned community in Goodyear, about 22 miles west of downtown Phoenix, with Interstate 10 on its north side, Loop 303 on the west and Estrella Parkway on the east.",
+    more: [
+      "The first houses were built around 2000 and builders are still working on the last pieces, with apartments and rental houses among the newest. Having two freeways at the corner is convenient, and it also means that streets near the edges hear them.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "New Construction"],
-    vibe: "A growing Goodyear community with new homes, mountain views, and a young, energetic resident base.",
-    nearbySchools: [
-      "Canyon View High School",
-      "Western Sky Middle School",
-      "Canyon Trails Elementary",
-    ],
-    walkScore: 18,
-    highlights: [
-      "Canyon Trails Community Center",
-      "Estrella Mountain views",
-      "New construction value",
-      "303 freeway access",
-    ],
   },
   {
     slug: "pebblecreek",
@@ -1414,70 +764,38 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "goodyear",
     countySlug: "maricopa",
     zipCodes: ["85395"],
-    description:
-      "PebbleCreek is Goodyear's answer to Sun City, a thriving active-adult community designed for residents 55 and older who want golf, fitness, and a packed social calendar in the West Valley. Two championship golf courses, the Eagle's Nest and the Tuscany Falls, wind through the community, and the Creative Arts Center offers everything from pottery studios to stained glass workshops. The fitness center and resort-style pools rival any commercial gym. Homes are single-level designs with low-maintenance yards and floor plans built for entertaining. The community's Eagle's Nest clubhouse hosts dances, concerts, and holiday events that keep the social scene buzzing year-round. Goodyear Ballpark is nearby for spring training games, and the White Tank Mountains provide a scenic western backdrop. PebbleCreek proves that active retirement in Arizona can be both affordable and abundant.",
-    medianHomePrice: 400000,
-    homeTypes: ["Single-Family", "Patio Home", "Villa"],
-    vibe: "A vibrant 55-plus community with two golf courses, creative arts studios, and a social calendar packed year-round.",
-    nearbySchools: ["Millennium High School", "Palm Valley Elementary"],
-    walkScore: 22,
-    highlights: [
-      "Two championship golf courses",
-      "Creative Arts Center",
-      "Eagle's Nest clubhouse",
-      "Resort-style pools and fitness",
+    districts: ["Agua Fria Union High School District","Litchfield Elementary School District"],
+    description: "PebbleCreek is a gated golf community for residents 55 and older in Goodyear, opened by Robson Communities in 1993 and planned for about 6,200 homes.",
+    more: [
+      "It has 54 holes of golf and two centers for everything else: Eagle's Nest, the original clubhouse, which opened in 1994, and Tuscany Falls, which was added in 2001. More than 10,000 people live here, so there are clubs for almost any interest and a theater for the ones that involve an audience.",
     ],
+    homeTypes: ["Single-Family", "Patio Home", "Villa"],
   },
   {
     slug: "cantamia",
-    name: "Cantamia",
+    name: "CantaMia",
     citySlug: "goodyear",
     countySlug: "maricopa",
     zipCodes: ["85338"],
-    description:
-      "Cantamia is a boutique community within the larger Estrella development in Goodyear, designed for active adults who want a smaller, more intimate neighborhood without sacrificing amenities. The community centers around a stunning clubhouse with a resort pool, fitness center, and outdoor entertaining spaces that take advantage of the Estrella Mountain views. Homes are single-level with modern open floor plans, gourmet kitchens, and covered patios that blur the line between indoor and outdoor living. The trail system connects to Estrella Mountain Regional Park, and the Estrella golf course is minutes away. The I-10 and 303 freeways handle commuting for those who are still working, while the Goodyear and Buckeye commercial corridors provide shopping and dining. Cantamia appeals to downsizers who want quality over quantity and a tight-knit community.",
-    medianHomePrice: 380000,
+    districts: ["Buckeye Union High School District","Liberty Elementary School District"],
+    description: "CantaMia is a gated community for residents 55 and older in the southern part of Estrella, in Goodyear, begun in 2010 and planned for about 1,700 homes.",
+    more: [
+      "The Village Center has indoor and outdoor pools, courts for tennis and pickleball, and a café. It is among the last neighborhoods before the open desert, which means dark skies and quiet nights, along with a drive of 20 minutes or so back to Interstate 10.",
+    ],
     homeTypes: ["Single-Family", "Patio Home"],
-    vibe: "A boutique active-adult community with mountain views, a resort-style clubhouse, and trails to Estrella Mountain Regional Park.",
-    nearbySchools: [
-      "Estrella Foothills High School",
-      "Estrella Mountain Elementary",
-    ],
-    walkScore: 15,
-    highlights: [
-      "Resort-style clubhouse",
-      "Estrella Mountain views",
-      "Trail access",
-      "Intimate community size",
-    ],
   },
-
-  // ============================================================
-  // BUCKEYE (citySlug: "buckeye", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "verrado",
     name: "Verrado",
     citySlug: "buckeye",
     countySlug: "maricopa",
     zipCodes: ["85396"],
-    description:
-      "Verrado is the crown jewel of Buckeye and one of the most thoughtfully designed master-planned communities in the entire Valley. Set against the White Tank Mountains, the community features a walkable Main Street with locally owned shops, restaurants, and a heritage-style downtown that hosts farmers markets and community events. Homes range from starter-sized to custom estates, all designed with front porches, tree-lined streets, and alley-loaded garages that create a pedestrian-friendly environment. The Victory Club amenity center offers pools, splash pads, fitness facilities, and event space. The Agua Fria Union and Buckeye Union school districts serve the area with highly regarded campuses. Skyline Regional Park provides mountain hiking at the community's western edge, and the I-10 freeway connects to the broader Valley. Verrado feels like a small town that happens to sit in a growing metropolis.",
-    medianHomePrice: 450000,
+    districts: ["Agua Fria Union High School District","Litchfield Elementary School District"],
+    description: "Verrado is a planned community at the base of the White Tank Mountains in Buckeye, about 25 miles west of downtown Phoenix, planned for more than 14,000 homes on 8,800 acres.",
+    more: [
+      "Caterpillar tested its tractors on this land before DMB built a town on it. The first residents moved in during 2004. Main Street has restaurants, shops and offices, and the older parts of the community are close enough to walk to it. Two golf courses climb toward the mountains, and Victory, at the upper end, is for residents 55 and older.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "Custom", "Cottage"],
-    vibe: "A walkable Main Street community against the White Tank Mountains with front porches, local shops, and small-town spirit.",
-    nearbySchools: [
-      "Verrado High School",
-      "Verrado Middle School",
-      "Verrado Heritage Elementary",
-    ],
-    walkScore: 35,
-    highlights: [
-      "Walkable Main Street",
-      "White Tank Mountains backdrop",
-      "Victory Club amenity center",
-      "Skyline Regional Park",
-    ],
   },
   {
     slug: "tartesso",
@@ -1485,75 +803,38 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "buckeye",
     countySlug: "maricopa",
     zipCodes: ["85396"],
-    description:
-      "Tartesso is one of Buckeye's fastest-growing communities, drawing families from across the Valley with its new construction homes, competitive pricing, and a location that balances desert openness with growing convenience. The community is built along the I-10 corridor west of Verrado, offering mountain views toward the White Tanks and a community center with pools, playgrounds, and sports courts. Homes are builder-fresh with modern floor plans, energy-efficient features, and the kind of square footage that would cost significantly more in the East Valley. The Buckeye Union School District is expanding rapidly to serve the area, with new campuses coming online to keep pace with growth. Sundance Park and the community trail system provide recreation, and the I-10 corridor is adding retail and services as rooftops multiply. Early buyers here are building equity in one of the Valley's strongest growth corridors.",
-    medianHomePrice: 380000,
+    districts: ["Saddle Mountain Unified School District"],
+    description: "Tartesso is a community in the desert west of the White Tank Mountains in Buckeye, about three and a half miles north of Interstate 10 on Sun Valley Parkway.",
+    more: [
+      "The parkway was built in the 1980s for a development that failed, and for years it was known as the Road to Nowhere. Tartesso began in 2006, stopped at around 2,000 houses in the recession, and has started building again. Owners hold more than 10,000 acres around it, so expect it to look quite different in twenty years. Shops are still a drive away.",
+    ],
     homeTypes: ["Single-Family", "New Construction"],
-    vibe: "A rapidly growing Buckeye community with new construction, competitive prices, and White Tank Mountain views.",
-    nearbySchools: [
-      "Youngker High School",
-      "Tartesso Elementary",
-      "Buckeye Union schools",
-    ],
-    walkScore: 15,
-    highlights: [
-      "New construction value",
-      "White Tank Mountain views",
-      "Community center and pools",
-      "I-10 corridor growth",
-    ],
   },
   {
     slug: "festival-ranch",
     name: "Festival Ranch",
     citySlug: "buckeye",
     countySlug: "maricopa",
-    zipCodes: ["85326"],
-    description:
-      "Festival Ranch is an established Buckeye community that has matured into a comfortable, family-oriented neighborhood with strong community bonds. Located near the intersection of MC 85 and Watson Road, this development offers single-family homes with spacious yards, community parks, and a recreation center with a pool and fitness area. The Buckeye Union School District serves the area, and families appreciate the quiet streets and neighborhood feel that Festival Ranch maintains even as Buckeye grows around it. The nearby Buckeye Hills Regional Park provides weekend hiking with panoramic desert views, and the town of Buckeye's growing commercial corridor along Yuma Road adds new dining and shopping options. Home prices remain among the most affordable in the metro area, making Festival Ranch an ideal entry point for first-time buyers and young families.",
-    medianHomePrice: 370000,
+    zipCodes: ["85396"],
+    districts: [],
+    description: "Festival Ranch is in the far north of Buckeye, about ten miles west of Surprise on Sun Valley Parkway, on the back side of the White Tank Mountains.",
+    more: [
+      "Most of it is Sun City Festival, which Del Webb began in 2006 for residents 55 and older and planned for some 7,200 homes. Festival Foothills, beside it, is open to buyers of any age. The nearest full set of shops and hospitals is in Surprise.",
+    ],
     homeTypes: ["Single-Family", "Starter Home"],
-    vibe: "An affordable, family-friendly Buckeye neighborhood with community parks and strong neighborhood bonds.",
-    nearbySchools: [
-      "Buckeye Union High School",
-      "Buckeye Elementary",
-      "Sundance Elementary",
-    ],
-    walkScore: 12,
-    highlights: [
-      "Affordable home prices",
-      "Community recreation center",
-      "Buckeye Hills Regional Park nearby",
-      "Growing commercial corridor",
-    ],
   },
-
-  // ============================================================
-  // QUEEN CREEK (citySlug: "queen-creek", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "circle-g",
     name: "Circle G at Queen Creek",
     citySlug: "queen-creek",
     countySlug: "maricopa",
     zipCodes: ["85142"],
-    description:
-      "Circle G is one of Queen Creek's original residential communities, and its horse-friendly lots and equestrian lifestyle set it apart from the newer master-planned developments nearby. Many properties here feature horse privileges, allowing residents to keep their animals on-site and ride along the area's equestrian trails. The lots are generous by Valley standards, often a half-acre or more, and the homes reflect a range of styles from updated ranchers to custom Southwest builds. Queen Creek's charming downtown along Ellsworth Road offers farm-to-table dining, a local olive mill, and the Schnepf Farms complex, which hosts seasonal festivals that draw visitors from across Arizona. The Queen Creek Unified School District provides strong academics, and San Tan Mountain Regional Park is a short drive for hiking and mountain biking.",
-    medianHomePrice: 500000,
+    districts: ["Queen Creek Unified School District"],
+    description: "Circle G at Queen Creek is a neighborhood of large houses on half-acre to one-acre lots, west of Hawes Road and north of Chandler Heights Road.",
+    more: [
+      "The first houses were built in 1996 and others were added over the next two decades, so they differ more than they would in a subdivision by one builder. Some lots allow horses. Rules vary by section, and the county or town zoning for an address is the place to check what may be kept there.",
+    ],
     homeTypes: ["Single-Family", "Ranchette", "Custom"],
-    vibe: "A horse-friendly Queen Creek community with large lots, equestrian trails, and proximity to Schnepf Farms.",
-    nearbySchools: [
-      "Queen Creek High School",
-      "Newell Barney Junior High",
-      "Frances Brandon Pickett Elementary",
-    ],
-    walkScore: 15,
-    highlights: [
-      "Equestrian properties",
-      "Schnepf Farms seasonal festivals",
-      "San Tan Mountain Regional Park",
-      "Queen Creek Olive Mill",
-    ],
   },
   {
     slug: "queen-creek-station",
@@ -1561,51 +842,25 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "queen-creek",
     countySlug: "maricopa",
     zipCodes: ["85142"],
-    description:
-      "Queen Creek Station is a newer master-planned community that captures the small-town energy Queen Creek is known for while offering the modern amenities today's families expect. The community includes a central park, splash pad, sports courts, and walking paths that connect neighborhoods to schools and green spaces. Homes are contemporary in design with open floor plans, covered patios, and two-car garages, built by a roster of respected national and regional builders. Queen Creek Unified School District campuses serve the area, and the growing Ellsworth Road corridor brings new dining and retail within easy reach. San Tan Mountain Regional Park offers weekend hiking, and Queen Creek's agricultural heritage remains visible in the farm tours, u-pick events, and roadside produce stands that dot the surrounding landscape.",
-    medianHomePrice: 480000,
+    districts: ["Queen Creek Unified School District"],
+    description: "Queen Creek Station is a neighborhood by Fulton Homes in the north of Queen Creek, near Rittenhouse and Ellsworth roads, that opened in 2015 and was largely complete by 2020.",
+    more: [
+      "The name refers to the railroad beside Rittenhouse Road, the line that gave the town its start. The town center, with most of its restaurants and shops, is a short drive south, and State Route 24 has shortened the drive to Loop 202 since it was extended in 2022.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "New Construction"],
-    vibe: "A modern Queen Creek community with contemporary homes, community parks, and the town's signature small-town charm.",
-    nearbySchools: [
-      "Queen Creek High School",
-      "Queen Creek Middle School",
-      "Jack Barnes Elementary",
-    ],
-    walkScore: 20,
-    highlights: [
-      "Central park and splash pad",
-      "Queen Creek small-town feel",
-      "San Tan Mountain Regional Park",
-      "Ellsworth Road corridor",
-    ],
   },
-
-  // ============================================================
-  // PARADISE VALLEY (citySlug: "paradise-valley", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "paradise-valley-estates",
     name: "Paradise Valley Estates",
     citySlug: "paradise-valley",
     countySlug: "maricopa",
     zipCodes: ["85253"],
-    description:
-      "Paradise Valley Estates represent some of the most coveted real estate in all of Arizona. The town of Paradise Valley, nestled between Camelback Mountain and Mummy Mountain, has no commercial zoning, no streetlights, and a one-acre minimum lot size that preserves its quiet, exclusive character. Estates here feature custom architecture by nationally recognized firms, resort-style pools and outdoor entertaining spaces, and views that encompass the McDowell Mountains, Piestewa Peak, and the city lights below. The Scottsdale Unified School District serves the area, and world-class resorts like The Phoenician, Mountain Shadows, and the Sanctuary are essentially neighbors. This is where Arizona's most prominent business leaders, athletes, and executives live. The privacy is absolute, the landscapes are immaculate, and the sunsets from your own backyard rival any viewpoint in the state.",
-    medianHomePrice: 2500000,
+    districts: [],
+    description: "Paradise Valley Estates is a small group of large houses in the town of Paradise Valley, which incorporated in 1961 so that its residents could keep one-acre lots and keep out most commerce.",
+    more: [
+      "The houses date from the 1970s to the 2000s and are being rebuilt one at a time, as they are all over town. Paradise Valley levies no town property tax and depends instead on its resorts, several of which are a few minutes away.",
+    ],
     homeTypes: ["Luxury Estate", "Custom", "Compound"],
-    vibe: "Arizona's most exclusive residential enclave with one-acre minimums, custom estates, and mountain views in every direction.",
-    nearbySchools: [
-      "Scottsdale Unified School District",
-      "Kiva Elementary",
-      "Chaparral High School",
-    ],
-    walkScore: 8,
-    highlights: [
-      "One-acre minimum lots",
-      "Camelback and Mummy Mountain views",
-      "Adjacent world-class resorts",
-      "Ultra-private residential enclave",
-    ],
   },
   {
     slug: "clearwater-hills",
@@ -1613,155 +868,77 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "paradise-valley",
     countySlug: "maricopa",
     zipCodes: ["85253"],
-    description:
-      "Clearwater Hills is the most prestigious pocket within the already-exclusive town of Paradise Valley. Perched on elevated terrain with commanding views of Camelback Mountain, Mummy Mountain, and the surrounding Valley, the estates here are architectural masterworks set on multi-acre lots with privacy walls, guest houses, and grounds that rival boutique resorts. The neighborhood's winding roads and lack of sidewalks or commercial intrusion create an atmosphere of complete seclusion. Scottsdale's finest dining, shopping, and gallery districts are minutes away, and the Mountain Shadows resort and Camelback Golf Club sit at the base of the hill. Homes in Clearwater Hills rarely come to market, and when they do, they command the highest prices in the state. This is Arizona residential real estate at its absolute pinnacle.",
-    medianHomePrice: 3000000,
+    districts: ["Scottsdale Unified School District"],
+    description: "Clearwater Hills is a guard-gated hillside neighborhood beside the Phoenix Mountains Preserve, with houses built from 1957 to the present.",
+    more: [
+      "It has 217 lots, and 203 of them are on unincorporated county land inside the town of Paradise Valley, an arrangement known as a county island. That changes who issues a building permit and which rules apply to the slope, so it should be one of the first questions about any lot here.",
+    ],
     homeTypes: ["Luxury Estate", "Custom", "Compound"],
-    vibe: "The pinnacle of Paradise Valley living with multi-acre estates, panoramic mountain views, and complete seclusion.",
-    nearbySchools: [
-      "Scottsdale Unified School District",
-      "Kiva Elementary",
-      "Chaparral High School",
-    ],
-    walkScore: 5,
-    highlights: [
-      "Highest home values in Arizona",
-      "Panoramic mountain views",
-      "Multi-acre estate lots",
-      "Complete residential seclusion",
-    ],
   },
-
-  // ============================================================
-  // FOUNTAIN HILLS (citySlug: "fountain-hills", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "firerock",
     name: "FireRock",
     citySlug: "fountain-hills",
     countySlug: "maricopa",
     zipCodes: ["85268"],
-    description:
-      "FireRock is Fountain Hills' premier gated golf community, set high in the McDowell Mountain foothills with sweeping views of Four Peaks, the Mazatzal Mountains, and the red-rock terrain that gives the community its name. The FireRock Country Club features a championship golf course designed by the Gary Panks group, along with dining, fitness, and social amenities that create a true club lifestyle. Homes are custom-built on generous desert lots, with architectural styles ranging from contemporary desert modern to rustic Southwest. The community's elevation provides cooler temperatures than the Valley floor, and the night sky views are spectacular. Fountain Hills' famous 560-foot fountain is a short drive downtown, and the McDowell Mountain Regional Park's trail system offers hiking and biking directly from the community's edge.",
-    medianHomePrice: 900000,
+    districts: ["Fountain Hills Unified School District"],
+    description: "FireRock is a gated golf community of about 800 acres on the hills along Shea Boulevard in Fountain Hills.",
+    more: [
+      "Gary Panks designed the course, which opened in 2000 as the first private one in town and was recently rebuilt. The community was planned with 379 custom house sites and three groups of condominiums, Balera, the Villas and the Overlook. The ridges look east to Four Peaks and the Verde River valley.",
+    ],
     homeTypes: ["Luxury Estate", "Custom", "Golf Villa"],
-    vibe: "A gated golf community in the McDowell Mountain foothills with custom homes and Four Peaks panoramas.",
-    nearbySchools: [
-      "Fountain Hills High School",
-      "Four Peaks Elementary",
-      "Fountain Hills Middle School",
-    ],
-    walkScore: 10,
-    highlights: [
-      "FireRock Country Club",
-      "McDowell Mountain views",
-      "Custom desert homes",
-      "McDowell Mountain Regional Park",
-    ],
   },
   {
     slug: "fountain-hills-downtown",
-    name: "Fountain Hills Downtown",
+    name: "Downtown Fountain Hills",
     citySlug: "fountain-hills",
     countySlug: "maricopa",
     zipCodes: ["85268"],
-    description:
-      "Downtown Fountain Hills is a small-town gem centered around the world-famous Fountain Hills fountain, which shoots water up to 560 feet into the air every hour from the center of a lakeside park. The town's Avenue of the Fountains is lined with shops, galleries, restaurants, and the community center that hosts weekly art fairs and seasonal festivals. The Great Fair, held each fall and spring, draws thousands of visitors with artisan vendors and live music. Housing near downtown includes condos and townhomes along the lake, established single-family homes with desert landscaping, and newer patio homes designed for low-maintenance living. The Fountain Hills Unified School District is small and attentive, and the community's location east of Scottsdale provides a buffer from Valley sprawl while keeping city amenities within a 25-minute drive.",
-    medianHomePrice: 550000,
+    districts: [],
+    description: "Downtown Fountain Hills is beside Fountain Park and the fountain that gave the town its name. It can send water 560 feet into the air.",
+    more: [
+      "Robert McCulloch, who also brought London Bridge to Lake Havasu City, founded the town in 1970 and turned the fountain on that December. It normally runs for 15 minutes at the top of each hour. The Avenue of the Fountains, lined with restaurants, sculpture and two large art fairs a year, leads up from the lake, with condominiums on the blocks nearby.",
+    ],
     homeTypes: ["Single-Family", "Condo", "Townhome", "Patio Home"],
-    vibe: "A charming small town centered around the famous 560-foot fountain, with galleries, restaurants, and a close-knit community.",
-    nearbySchools: [
-      "Fountain Hills High School",
-      "Fountain Hills Middle School",
-      "McDowell Mountain Elementary",
-    ],
-    walkScore: 35,
-    highlights: [
-      "World-famous fountain",
-      "Avenue of the Fountains shops",
-      "The Great Fair",
-      "Fountain Park lakeside setting",
-    ],
   },
-
-  // ============================================================
-  // CAVE CREEK (citySlug: "cave-creek", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "tatum-ranch",
     name: "Tatum Ranch",
     citySlug: "cave-creek",
     countySlug: "maricopa",
     zipCodes: ["85331"],
-    description:
-      "Tatum Ranch is the gateway to Cave Creek's desert lifestyle, a master-planned community along the Tatum Boulevard corridor where suburban convenience meets Sonoran Desert beauty. The community is built around the Rancho Manana Golf Club, and the homes look out toward Black Mountain, Elephant Butte, and the dramatic boulder formations that define the Cave Creek landscape. Tatum Ranch Park provides sports fields, playgrounds, and a community center, while the Tatum Boulevard commercial corridor offers grocery stores, restaurants, and services. Cave Creek's famous Western-themed downtown with its honky-tonk bars, art galleries, and trail rides is just up the road. The Cactus Shadows High School campus serves the area with strong academics and a close-knit campus culture. Tatum Ranch gives you the Cave Creek vibe with the daily conveniences of suburban Phoenix.",
-    medianHomePrice: 650000,
+    districts: ["Cave Creek Unified School District"],
+    description: "Tatum Ranch is a planned community of roughly 1,500 acres and 3,500 homes in the far north of Phoenix. The mail comes to Cave Creek, but the city is Phoenix.",
+    more: [
+      "SunCor developed it in the late 1980s around a golf course by Robert Cupp that opened in 1987. Cave Creek and Carefree are ten minutes north, Desert Ridge about the same to the south, and the schools are those of the Cave Creek district.",
+    ],
     homeTypes: ["Single-Family", "Custom", "Patio Home"],
-    vibe: "A desert master-planned community at the mouth of Cave Creek with golf, mountain views, and a Western-town neighbor.",
-    nearbySchools: [
-      "Cactus Shadows High School",
-      "Black Mountain Elementary",
-      "Sonoran Trails Middle School",
-    ],
-    walkScore: 22,
-    highlights: [
-      "Rancho Manana Golf Club",
-      "Black Mountain views",
-      "Cave Creek downtown nearby",
-      "Tatum Ranch Park",
-    ],
   },
   {
     slug: "cave-creek-downtown",
-    name: "Cave Creek Downtown",
+    name: "Downtown Cave Creek",
     citySlug: "cave-creek",
     countySlug: "maricopa",
     zipCodes: ["85331"],
-    description:
-      "Downtown Cave Creek is the Valley's most authentic Western town, a place where horses are still tied up outside saloons, live country music spills out of Harold's Corral on weekends, and the Spur Cross Ranch Conservation Area preserves thousands of acres of pristine Sonoran Desert. The town center along Cave Creek Road is lined with art galleries, Southwestern boutiques, biker-friendly bars, and restaurants like the Horny Toad that have been feeding locals for decades. Housing around downtown includes custom homes on acre-plus lots, ranchettes with horse privileges, and older properties with the kind of character that new construction cannot replicate. The lifestyle here is deliberately unhurried. Residents keep horses, hike to ancient petroglyphs, and watch coyotes cross their driveways at dusk. Cave Creek is where Phoenix goes to remember what Arizona used to feel like.",
-    medianHomePrice: 700000,
+    districts: [],
+    description: "Cave Creek was settled in 1870 and named for a cave beside the creek, with gold prospectors arriving a few years later.",
+    more: [
+      "Its downtown is a mile or so of Cave Creek Road, with saloons, a rodeo ring, shops selling saddles and metal sculpture, and more hitching posts than most places still need. Harold's and the Buffalo Chip have live music most weekends. Houses are up the washes and hills on either side, usually on an acre or more.",
+    ],
     homeTypes: ["Custom", "Ranchette", "Single-Family"],
-    vibe: "Arizona's most authentic Western town with saloons, galleries, horse properties, and the Spur Cross Conservation Area.",
-    nearbySchools: [
-      "Cactus Shadows High School",
-      "Desert Sun Academy",
-      "Black Mountain Elementary",
-    ],
-    walkScore: 18,
-    highlights: [
-      "Spur Cross Ranch Conservation Area",
-      "Harold's Corral",
-      "Western-town atmosphere",
-      "Horse properties and equestrian trails",
-    ],
   },
-
-  // ============================================================
-  // ANTHEM (citySlug: "anthem", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "anthem-country-club",
     name: "Anthem Country Club",
     citySlug: "anthem",
     countySlug: "maricopa",
     zipCodes: ["85086"],
-    description:
-      "Anthem Country Club is the gated, amenity-rich side of the Anthem master-planned community in north Phoenix. The Persimmon and Ironwood golf courses provide 36 holes of championship golf, and the country club offers dining, fitness, tennis, and a social calendar that rivals any resort. Homes range from elegant patio homes along the fairways to spacious family residences and custom hillside estates with Daisy Mountain views. The community's elevation provides slightly cooler temperatures than the Valley floor, and the desert landscape is particularly stunning during spring wildflower season. Boulder Creek High School and Anthem-area elementary campuses serve families with strong academic programs. The I-17 freeway connects to downtown Phoenix in about 35 minutes, and the New River trail system adds hiking and biking options. Anthem Country Club delivers a resort lifestyle with real community roots.",
-    medianHomePrice: 550000,
+    districts: ["Deer Valley Unified School District"],
+    description: "Anthem Country Club is the gated part of Anthem, the planned community that Del Webb began in 1998 at the base of Daisy Mountain.",
+    more: [
+      "The houses were built from 1999 on, around two private golf courses. Residents of the gated side also have the use of Anthem's community center and parks, and pay dues to the club as well as to the community association, so ask for both figures.",
+    ],
     homeTypes: ["Single-Family", "Custom", "Patio Home", "Golf Villa"],
-    vibe: "A gated golf community in Anthem with 36 holes, country club dining, and Daisy Mountain views.",
-    nearbySchools: [
-      "Boulder Creek High School",
-      "Anthem School",
-      "Diamond Canyon Elementary",
-    ],
-    walkScore: 15,
-    highlights: [
-      "Persimmon and Ironwood golf courses",
-      "Country club amenities",
-      "Daisy Mountain views",
-      "Gated community security",
-    ],
   },
   {
     slug: "anthem-parkside",
@@ -1769,51 +946,25 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "anthem",
     countySlug: "maricopa",
     zipCodes: ["85086"],
-    description:
-      "Anthem Parkside is the family-friendly, non-gated portion of the Anthem master-planned community, and it has earned a reputation as one of the best places to raise kids in the north Valley. The Community Center is a massive amenity complex with water slides, lap pools, sports courts, a rock climbing wall, and event spaces that host everything from movie nights to holiday celebrations. The park system is extensive, with playgrounds, sports fields, and trail connections throughout the community. Boulder Creek High School, Anthem School, and a network of elementary campuses provide strong education options. Homes are well-maintained, mostly built between 2000 and 2010, with traditional and Southwestern architectural styles. The I-17 commute corridor connects to Phoenix and Scottsdale, and the Anthem retail center handles groceries, dining, and everyday needs. Parkside is where Anthem's community spirit lives.",
-    medianHomePrice: 450000,
+    districts: ["Deer Valley Unified School District"],
+    description: "Parkside is the larger, ungated half of Anthem, the planned community that Del Webb began in 1998 at the base of Daisy Mountain.",
+    more: [
+      "Its houses were built mostly in the early 2000s. The 63-acre community park is on this side, with a lake for fishing, a skate park and a small railroad, and so is the community center with its water slides. The outlet mall and Interstate 17 are a few minutes west.",
+    ],
     homeTypes: ["Single-Family", "Townhome"],
-    vibe: "Anthem's family heart with a massive community center, water park amenities, and some of the north Valley's best schools.",
-    nearbySchools: [
-      "Boulder Creek High School",
-      "Anthem School",
-      "Gavilan Peak School",
-    ],
-    walkScore: 22,
-    highlights: [
-      "Anthem Community Center and water park",
-      "Extensive park system",
-      "Boulder Creek High School",
-      "Trail network",
-    ],
   },
-
-  // ============================================================
-  // SAN TAN VALLEY (citySlug: "san-tan-valley", countySlug: "pinal")
-  // ============================================================
   {
     slug: "johnson-ranch",
     name: "Johnson Ranch",
     citySlug: "san-tan-valley",
     countySlug: "pinal",
     zipCodes: ["85143"],
-    description:
-      "Johnson Ranch is San Tan Valley's original master-planned community and remains one of Pinal County's most desirable addresses. The Johnson Ranch Golf Club anchors the community with an affordable but well-maintained 18-hole course, and the community center provides pools, fitness, and gathering spaces. Homes range from starter-sized three-bedrooms to larger family homes with pools and mountain views. The J.O. Combs Unified School District serves the area with campuses that have improved steadily as enrollment has grown. San Tan Mountain Regional Park is practically in the backyard, offering some of the best desert hiking in the southeast Valley. The Hunt Highway corridor connects to the 202 freeway, and commercial development along Ironwood Drive has brought grocery stores, restaurants, and medical offices closer to home. Johnson Ranch offers solid value and a genuine community atmosphere.",
-    medianHomePrice: 380000,
+    districts: ["Florence Unified School District"],
+    description: "Johnson Ranch was the first large housing development in what is now San Tan Valley, named for its developer, George Johnson.",
+    more: [
+      "The golf course opened in 1997 and the houses began soon after. The front nine is on the valley floor and the back nine climbs into the San Tan foothills. There are more than 300 acres of parks and paths. Hunt Highway is the road nearly everyone uses, and it fills up in the morning and again in the evening.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "Patio Home"],
-    vibe: "San Tan Valley's anchor community with a golf club, mountain park access, and strong neighborhood bonds.",
-    nearbySchools: [
-      "Combs High School",
-      "Combs Middle School",
-      "Saddleback Elementary",
-    ],
-    walkScore: 18,
-    highlights: [
-      "Johnson Ranch Golf Club",
-      "San Tan Mountain Regional Park",
-      "Community center and pools",
-      "Affordable family homes",
-    ],
   },
   {
     slug: "pecan-creek",
@@ -1821,23 +972,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "san-tan-valley",
     countySlug: "pinal",
     zipCodes: ["85140"],
-    description:
-      "Pecan Creek is a quiet, affordable community in San Tan Valley that appeals to families and retirees who want space, value, and a slower pace of life. The neighborhood gets its name from the pecan orchards that once dominated this stretch of Pinal County, and some of that agricultural character remains in the area's wide-open feel and generous lot sizes. Homes are mostly single-family construction from the 2000s and 2010s, with practical floor plans and desert landscaping. The community park provides a gathering place for neighborhood events, and the San Tan Mountain Regional Park is nearby for hiking. The J.O. Combs school district campuses serve the area, and the Ironwood corridor provides retail and dining. Pecan Creek delivers honest value in a part of the Valley that is growing steadily without losing its unhurried character.",
-    medianHomePrice: 350000,
+    districts: ["J.O. Combs Unified School District"],
+    description: "Pecan Creek is a neighborhood of about 1,300 houses in the north of San Tan Valley, near Gantzel and Combs roads, in two parts called Pecan Creek and Pecan Creek South.",
+    more: [
+      "Most of the southern half was built by D.R. Horton from 2006 on. Queen Creek is just over the county line, and much of the shopping people here do is on that side.",
+    ],
     homeTypes: ["Single-Family", "Starter Home"],
-    vibe: "A quiet, affordable San Tan Valley neighborhood with generous lots and a connection to the area's agricultural past.",
-    nearbySchools: [
-      "Combs High School",
-      "San Tan Foothills High School",
-      "Bridges Elementary",
-    ],
-    walkScore: 10,
-    highlights: [
-      "Affordable home prices",
-      "San Tan Mountain Regional Park nearby",
-      "Large lots",
-      "Growing retail along Ironwood",
-    ],
   },
   {
     slug: "circle-cross-ranch",
@@ -1845,99 +985,51 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "san-tan-valley",
     countySlug: "pinal",
     zipCodes: ["85143"],
-    description:
-      "Circle Cross Ranch is one of San Tan Valley's newer master-planned communities, designed with modern families in mind and priced to attract buyers who want more home for their money than the East Valley typically allows. The community features a recreation center with pools, sports courts, and community event space, plus a network of walking paths that connect neighborhoods to parks and schools. Homes are contemporary in design with open floor plans and energy-efficient construction. The J.O. Combs Unified School District serves the area with campuses that continue to grow alongside the community. San Tan Mountain Regional Park provides hiking and mountain biking trails, and the commercial development along the Hunt Highway and Bella Vista corridors is bringing new dining and shopping options. Circle Cross Ranch is building equity in a market with strong upside potential.",
-    medianHomePrice: 400000,
+    districts: ["Florence Unified School District"],
+    description: "Circle Cross Ranch is a neighborhood of single-family houses near Gantzel Road and Empire Boulevard in San Tan Valley, built between 2003 and 2019 by D.R. Horton and Pulte.",
+    more: [
+      "Empire Park, in the middle, has ball fields, courts, a playground and picnic shelters. San Tan Mountain Regional Park, with more than 20 miles of trails, is a short drive west.",
+    ],
     homeTypes: ["Single-Family", "New Construction", "Townhome"],
-    vibe: "A modern San Tan Valley community with recreation amenities, new construction, and strong home-value growth potential.",
-    nearbySchools: [
-      "Combs High School",
-      "Combs Middle School",
-      "Circle Cross Ranch Elementary",
-    ],
-    walkScore: 15,
-    highlights: [
-      "Recreation center and pools",
-      "San Tan Mountain Regional Park",
-      "New construction homes",
-      "Growing commercial corridor",
-    ],
   },
-
-  // ============================================================
-  // FLORENCE (citySlug: "florence", countySlug: "pinal")
-  // ============================================================
   {
     slug: "anthem-at-merrill-ranch",
     name: "Anthem at Merrill Ranch",
     citySlug: "florence",
     countySlug: "pinal",
     zipCodes: ["85132"],
-    description:
-      "Anthem at Merrill Ranch brings the popular Anthem brand to Florence with a master-planned community that features a championship golf course, a resort-style community center, and a growing roster of amenities designed to keep residents active and connected. The Merrill Ranch Golf Club provides a scenic 18-hole experience with mountain views, and the community center offers pools, fitness classes, and event space. Homes are mostly newer construction with single-family floor plans ranging from starter to spacious. The community is growing rapidly, with new retail and restaurant development along the Hunt Highway corridor reducing the need to drive into the Phoenix metro. Florence itself has deep Arizona history, with a preserved Main Street and the final resting place of many territorial-era figures. This is an emerging community with small-town roots and modern ambitions.",
-    medianHomePrice: 380000,
+    districts: ["Florence Unified School District"],
+    description: "Anthem at Merrill Ranch is a planned community in Florence that Del Webb and Pulte opened in 2006, a few miles northwest of the old downtown.",
+    more: [
+      "It is divided in two. Sun City Anthem is for residents 55 and older, with its own clubhouse beside the Poston Butte golf course, and Parkside is open to all ages, with a separate recreation center and pool. New houses are still being built. The drive to Phoenix takes about an hour.",
+    ],
     homeTypes: ["Single-Family", "New Construction", "Patio Home"],
-    vibe: "A growing Anthem-branded community in Florence with golf, a community center, and Arizona's small-town heritage nearby.",
-    nearbySchools: [
-      "Poston Butte High School",
-      "Florence Unified schools",
-      "Anthem Elementary",
-    ],
-    walkScore: 15,
-    highlights: [
-      "Merrill Ranch Golf Club",
-      "Community center and pools",
-      "Historic Florence Main Street",
-      "Growing retail development",
-    ],
   },
   {
     slug: "florence-downtown",
-    name: "Florence Downtown",
+    name: "Downtown Florence",
     citySlug: "florence",
     countySlug: "pinal",
     zipCodes: ["85132"],
-    description:
-      "Downtown Florence is one of Arizona's hidden gems, a historic town center that predates Phoenix statehood and has preserved its territorial-era architecture better than almost any community in the state. Main Street features adobe buildings, a restored 1891 courthouse, and the Pinal County Historical Museum, which chronicles the area's mining, ranching, and Native American heritage. The town hosts monthly art walks and seasonal festivals that draw visitors from across the region. Housing near downtown is remarkably affordable, with older adobe and stucco homes alongside newer ranch-style builds. The McFarland State Historic Park preserves one of the oldest buildings in the area. Florence is 60 miles southeast of Phoenix, giving it a true small-town feel. For buyers seeking history, affordability, and a slower pace, Florence's downtown corridor offers something the big city simply cannot.",
-    medianHomePrice: 280000,
+    districts: [],
+    description: "Downtown Florence has a historic district with more than 25 buildings on the National Register of Historic Places. McFarland State Historic Park is at Main and Ruggles streets.",
+    more: [
+      "The town was founded in 1866 and became the county seat in 1875, and the brick courthouse of 1891, whose clock faces were painted on when the money ran out, is still in use. Adobe houses from the first years stand on several streets. They come up for sale from time to time, and an owner should learn what repairs an adobe wall needs before making an offer.",
+    ],
     homeTypes: ["Single-Family", "Ranch", "Adobe", "Historic"],
-    vibe: "One of Arizona's oldest towns with territorial-era architecture, a living Main Street, and deeply affordable housing.",
-    nearbySchools: [
-      "Florence High School",
-      "Florence Junior High",
-      "Florence Elementary",
-    ],
-    walkScore: 40,
-    highlights: [
-      "Territorial-era Main Street",
-      "Pinal County Historical Museum",
-      "McFarland State Historic Park",
-      "Monthly art walks",
-    ],
   },
-
-  // ============================================================
-  // MARICOPA CITY (citySlug: "maricopa-city", countySlug: "pinal")
-  // ============================================================
   {
     slug: "province",
     name: "Province",
     citySlug: "maricopa-city",
     countySlug: "pinal",
     zipCodes: ["85138"],
-    description:
-      "Province is the City of Maricopa's premier active-adult community, designed for residents 55 and older who want resort-level amenities without leaving home. The Province Recreation Center features a state-of-the-art fitness facility, indoor and outdoor pools, tennis and pickleball courts, a creative arts studio, and an event hall that hosts dances, lectures, and holiday celebrations. A championship golf course winds through the community, offering affordable rounds with mountain views. Homes are single-level designs with low-maintenance yards and open floor plans built for entertaining. The social calendar is packed, with over 100 clubs and interest groups ranging from woodworking to hiking to wine tasting. The City of Maricopa's growing retail corridor along John Wayne Parkway handles daily errands, and the I-10/I-8 interchange provides highway access to the broader Valley.",
-    medianHomePrice: 350000,
-    homeTypes: ["Single-Family", "Patio Home", "Villa"],
-    vibe: "Maricopa's flagship 55-plus community with a golf course, 100-plus social clubs, and a packed events calendar.",
-    nearbySchools: ["Maricopa High School", "Maricopa Wells Middle School"],
-    walkScore: 18,
-    highlights: [
-      "Province Recreation Center",
-      "Championship golf course",
-      "100-plus social clubs",
-      "Resort-style pools and fitness",
+    districts: ["Maricopa Unified School District"],
+    description: "Province is a gated community in Maricopa for residents 55 and older, with 2,217 homes planned around 50 acres of lakes.",
+    more: [
+      "Engle Homes opened it in 2004 and Meritage took over four years later. More than 30 percent of the land is parks and open space, the lakes are stocked for catch-and-release fishing, and the main clubhouse looks out over the water. Phoenix is about 38 miles north on State Route 347.",
     ],
+    homeTypes: ["Single-Family", "Patio Home", "Villa"],
   },
   {
     slug: "rancho-el-dorado",
@@ -1945,23 +1037,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "maricopa-city",
     countySlug: "pinal",
     zipCodes: ["85138"],
-    description:
-      "Rancho El Dorado is one of the City of Maricopa's largest and most established master-planned communities. The neighborhood is anchored by the Elements at Rancho El Dorado community center, which offers pools, sports courts, a playground, and event space. The Copper Sky Recreation Complex, Maricopa's crown jewel public facility, is nearby with an aquatic center, multipurpose fields, and a regional park. Homes range from compact starter properties to spacious four- and five-bedroom family homes with pools and covered patios. The Maricopa Unified School District has invested heavily in new campuses, and the community's proximity to the John Wayne Parkway commercial corridor puts grocery stores, dining, and healthcare within a short drive. Home prices remain well below the Phoenix metro average, attracting first-time buyers and families seeking space and value.",
-    medianHomePrice: 340000,
+    districts: ["Maricopa Unified School District"],
+    description: "Rancho El Dorado was the first of the large subdivisions in Maricopa, on ranch land about 35 miles south of Phoenix that John Wayne had once owned a share of.",
+    more: [
+      "Mike Ingram's El Dorado Holdings built it around a golf course called the Duke, and the first houses were finished in the early 2000s, when the whole town had about a thousand residents. By 2020 it had 58,000. State Route 347 is the way to Phoenix, and the traffic on it is something to try for yourself at seven in the morning.",
+    ],
     homeTypes: ["Single-Family", "Townhome"],
-    vibe: "A large, established Maricopa community with a community center, affordable homes, and proximity to Copper Sky Recreation Complex.",
-    nearbySchools: [
-      "Maricopa High School",
-      "Desert Wind Middle School",
-      "Santa Rosa Elementary",
-    ],
-    walkScore: 15,
-    highlights: [
-      "Elements community center",
-      "Copper Sky Recreation Complex",
-      "Affordable home prices",
-      "John Wayne Parkway corridor",
-    ],
   },
   {
     slug: "the-villages-at-rancho-el-dorado",
@@ -1969,47 +1050,25 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "maricopa-city",
     countySlug: "pinal",
     zipCodes: ["85138"],
-    description:
-      "The Villages at Rancho El Dorado is a distinct section within the broader Rancho El Dorado community, offering its own recreation facilities and a slightly different character from the surrounding neighborhoods. The Villages community center provides a pool, splash pad, fitness room, and ramadas for neighborhood gatherings. Homes here are newer than in the original Rancho El Dorado sections, with updated floor plans and modern finishes. The Maricopa Unified School District serves the area, and the community's family-oriented atmosphere shines through in the well-used parks and the neighborhood events organized throughout the year. Copper Sky Recreation Complex is within biking distance, and the John Wayne Parkway corridor continues to add retail options. The Villages delivers Maricopa's value proposition with a slightly more updated housing stock and its own recreation identity.",
-    medianHomePrice: 320000,
+    districts: [],
+    description: "The Villages at Rancho El Dorado is the second of the subdivisions El Dorado Holdings developed in the north of Maricopa, after Rancho El Dorado itself.",
+    more: [
+      "It has its own homeowners association, a community pool and paths around small lakes, along with an elementary school within the neighborhood. The Lakes at Rancho El Dorado, to the north, came later and is still adding houses, so listings that say only Rancho El Dorado could mean any of the three.",
+    ],
     homeTypes: ["Single-Family", "Starter Home"],
-    vibe: "A family-friendly section of Rancho El Dorado with its own recreation center and updated home designs.",
-    nearbySchools: [
-      "Maricopa High School",
-      "Desert Wind Middle School",
-      "Pima Butte Elementary",
-    ],
-    walkScore: 12,
-    highlights: [
-      "Villages community center and pool",
-      "Updated home designs",
-      "Copper Sky Recreation Complex nearby",
-      "Affordable family homes",
-    ],
   },
   {
     slug: "cobblestone-farms",
     name: "Cobblestone Farms",
     citySlug: "maricopa-city",
     countySlug: "pinal",
-    zipCodes: ["85138"],
-    description:
-      "Cobblestone Farms is a well-planned residential community in the City of Maricopa that balances affordability with quality construction and community amenities. The neighborhood features a recreation center with a pool, fitness room, and community gathering space, plus a network of walking paths and pocket parks that connect the community. Homes are mostly single-family construction built in the 2000s and 2010s, with stucco exteriors, tile roofs, and practical floor plans for family living. The Maricopa Unified School District serves the area, and the community's location near the intersection of Honeycutt Road and John Wayne Parkway provides easy access to Maricopa's commercial corridor. The surrounding open desert provides unobstructed views and a sense of space that denser Valley communities lack. Cobblestone Farms is a solid choice for buyers who want quality at a price point that builds long-term financial stability.",
-    medianHomePrice: 360000,
+    zipCodes: ["85138", "85139"],
+    districts: ["Maricopa Unified School District"],
+    description: "Cobblestone Farms is a neighborhood in the north of Maricopa that Fulton Homes built, nearly all of it between 2004 and 2007.",
+    more: [
+      "The Skousen family bought this land around 1950 and farmed it as Maricopa Farms. Having one builder gives the streets a more uniform look than most in town. There is a community pool, and State Route 347 is close by.",
+    ],
     homeTypes: ["Single-Family", "Patio Home"],
-    vibe: "A well-planned Maricopa community with a recreation center, walking paths, and homes priced for long-term value.",
-    nearbySchools: [
-      "Maricopa High School",
-      "Maricopa Wells Middle School",
-      "Butterfield Elementary",
-    ],
-    walkScore: 12,
-    highlights: [
-      "Community recreation center",
-      "Walking paths and parks",
-      "Affordable pricing",
-      "Open desert views",
-    ],
   },
   {
     slug: "glennwilde",
@@ -2017,99 +1076,51 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "maricopa-city",
     countySlug: "pinal",
     zipCodes: ["85138"],
-    description:
-      "Glennwilde is one of the City of Maricopa's family-focused communities, known for its active homeowner association, well-maintained common areas, and a community center that serves as the neighborhood's social hub. The Glennwilde Groves recreation center features pools, sports courts, a fitness room, and event space where holiday parties, movie nights, and community meetings bring neighbors together. Homes are single-family construction with desert landscaping, attached garages, and covered patios built for the Arizona lifestyle. The Maricopa Unified School District serves the area, and Butterfield Elementary is within the community. The surrounding cotton fields and open desert give Glennwilde a rural edge that newer Maricopa developments have begun to lose. The I-10 interchange is nearby for commuting, and the John Wayne Parkway commercial corridor provides grocery stores and restaurants. Glennwilde is Maricopa at its most community-oriented.",
-    medianHomePrice: 330000,
+    districts: ["Maricopa Unified School District"],
+    description: "Glennwilde, also written as Glennwilde Groves, is a neighborhood of about 2,000 houses in Maricopa, most of them built between 2005 and 2012.",
+    more: [
+      "Central Arizona College has its Maricopa campus nearby. Residents share a pool, parks and sports courts. The city's library, recreation center and Copper Sky park, which has a lake and an aquatic center, are a few miles away on the south side of town.",
+    ],
     homeTypes: ["Single-Family", "Starter Home"],
-    vibe: "A community-focused Maricopa neighborhood with an active HOA, a popular recreation center, and a rural desert setting.",
-    nearbySchools: [
-      "Maricopa High School",
-      "Desert Wind Middle School",
-      "Butterfield Elementary",
-    ],
-    walkScore: 10,
-    highlights: [
-      "Glennwilde Groves recreation center",
-      "Active HOA community events",
-      "Affordable family homes",
-      "Rural desert character",
-    ],
   },
-
-  // ============================================================
-  // CASA GRANDE (citySlug: "casa-grande", countySlug: "pinal")
-  // ============================================================
   {
     slug: "mission-royale",
     name: "Mission Royale",
     citySlug: "casa-grande",
     countySlug: "pinal",
     zipCodes: ["85194"],
-    description:
-      "Mission Royale is Casa Grande's standout active-adult community, offering residents 55 and older a full suite of resort-style amenities at prices that are a fraction of what similar communities charge in the Phoenix metro. The Mission Royale clubhouse features a resort pool, fitness center, ballroom, card rooms, and craft studios. An 18-hole championship golf course winds through the community with mountain views toward the Picacho Peak and the Santa Cruz Valley. Homes are single-level with open floor plans, covered patios, and low-maintenance desert yards. The social calendar stays busy with clubs for everything from pickleball to painting to poker. Casa Grande's growing retail corridor along Florence Boulevard provides grocery stores, restaurants, and medical services. The I-10 freeway connects to the Phoenix metro in about 50 minutes, and Tucson is an hour south.",
-    medianHomePrice: 320000,
-    homeTypes: ["Single-Family", "Patio Home", "Villa"],
-    vibe: "Casa Grande's premier 55-plus community with golf, a resort clubhouse, and stunning Picacho Peak views.",
-    nearbySchools: ["Casa Grande Union High School", "Villago Middle School"],
-    walkScore: 12,
-    highlights: [
-      "Championship golf course",
-      "Resort-style clubhouse",
-      "Picacho Peak views",
-      "Active social calendar",
+    districts: ["Casa Grande Union High School District","Casa Grande Elementary School District"],
+    description: "Mission Royale is a community for residents 55 and older on the east side of Casa Grande, near Interstate 10, begun in 2003 and still being built.",
+    more: [
+      "About 1,300 houses are planned around an 18-hole golf course, along with two pools, courts and a clubhouse. Phoenix and Tucson are each about an hour away, which is a large part of the reason people settle in Casa Grande.",
     ],
+    homeTypes: ["Single-Family", "Patio Home", "Villa"],
   },
   {
     slug: "casa-grande-downtown",
-    name: "Casa Grande Downtown",
+    name: "Downtown Casa Grande",
     citySlug: "casa-grande",
     countySlug: "pinal",
     zipCodes: ["85122"],
-    description:
-      "Downtown Casa Grande is a true Arizona small town, with a historic Main Street that tells the story of a community built on cotton farming, copper mining, and the railroad. The restored 1920s-era buildings along Florence Boulevard house local restaurants, shops, and the Casa Grande Art Museum. The Neon Sign Park preserves vintage roadside signage that once guided travelers along the old highway. Housing near downtown is some of the most affordable in southern Arizona, with older ranch homes, adobe-style properties, and newer infill construction available at prices that would be impossible in the Phoenix metro. The Casa Grande Ruins National Monument, preserving a 650-year-old Hohokam great house, is just outside town. The I-10 and I-8 interchange provides highway access in all directions. Downtown Casa Grande is honest, unpretentious, and rich with desert history.",
-    medianHomePrice: 240000,
+    districts: ["Casa Grande Union High School District","Casa Grande Elementary School District"],
+    description: "Casa Grande began in 1879 at the end of the Southern Pacific line. Fires in 1886 and 1893 destroyed the wooden buildings of the early town.",
+    more: [
+      "What was rebuilt in brick and stone is the downtown you see now, on Florence Street and the streets either side. Highway 84 came through in 1928 and brought motor courts and neon, and a set of those signs has been restored in a small park downtown that is best seen after dark. The streets nearby have bungalows and early ranch houses.",
+    ],
     homeTypes: ["Single-Family", "Ranch", "Adobe", "Starter Home"],
-    vibe: "An affordable small-town center with historic Main Street character, vintage neon, and deep Arizona roots.",
-    nearbySchools: [
-      "Casa Grande Union High School",
-      "Casa Grande Middle School",
-      "Cholla Elementary",
-    ],
-    walkScore: 45,
-    highlights: [
-      "Casa Grande Ruins National Monument",
-      "Neon Sign Park",
-      "Historic Florence Boulevard",
-      "Most affordable housing in the region",
-    ],
   },
-
-  // ============================================================
-  // TUCSON (citySlug: "tucson", countySlug: "pima")
-  // ============================================================
   {
     slug: "catalina-foothills",
     name: "Catalina Foothills",
     citySlug: "tucson",
     countySlug: "pima",
     zipCodes: ["85718", "85750"],
-    description:
-      "The Catalina Foothills is Tucson's most coveted residential area, climbing the slopes of the Santa Catalina Mountains above the city with homes that command sweeping views of the Tucson basin, the sunsets over the Tucson Mountains, and the twinkling city lights at night. Skyline Drive and Sunrise Drive wind through neighborhoods that range from midcentury modern gems to contemporary desert estates on multi-acre lots. The Catalina Foothills School District is one of the best in Arizona, and the shopping and dining along the River Road and Campbell Avenue corridors give the area a refined, village-like atmosphere. Ventana Canyon and Sabino Canyon provide world-class hiking access directly from the community. La Encantada, an upscale outdoor shopping center, anchors the retail scene. The Foothills represents Tucson living at its most beautiful and accomplished.",
-    medianHomePrice: 650000,
+    districts: ["Catalina Foothills Unified School District"],
+    description: "Catalina Foothills is an unincorporated community north of Tucson, on the southern slopes below the Santa Catalina Mountains. It has a Tucson mailing address but is outside the city.",
+    more: [
+      "John Murphey bought several thousand acres here in the 1920s and, with his wife Helen and the Swiss-born architect Josias Joesler, set the pattern of low, whitewashed houses on large desert lots. St. Philip's in the Hills church, at River Road and Campbell Avenue, is their work. Sabino Canyon is at the eastern end, and many streets look south over the whole city.",
+    ],
     homeTypes: ["Single-Family", "Luxury Estate", "Custom", "Midcentury Modern"],
-    vibe: "Tucson's premier hillside community with Santa Catalina Mountain views, top schools, and access to Sabino Canyon.",
-    nearbySchools: [
-      "Catalina Foothills High School",
-      "Canyon View Elementary",
-      "Orange Grove Middle School",
-    ],
-    walkScore: 25,
-    highlights: [
-      "Sabino Canyon access",
-      "La Encantada shopping",
-      "Catalina Foothills School District",
-      "Panoramic city and mountain views",
-    ],
   },
   {
     slug: "sam-hughes",
@@ -2117,23 +1128,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "tucson",
     countySlug: "pima",
     zipCodes: ["85719"],
-    description:
-      "Sam Hughes is Tucson's quintessential walkable neighborhood, a tree-shaded pocket between the University of Arizona campus and Reid Park that has been attracting professors, artists, and families for nearly a century. The streets are lined with 1930s and 1940s brick bungalows, Spanish Colonial homes, and mature desert willows that create a canopy rare in the Sonoran Desert. Sam Hughes Elementary is one of Tucson's most beloved schools, and the neighborhood's walkability to campus, Fourth Avenue shops, and the Hi Corbett Field spring training complex makes it one of the most connected areas in southern Arizona. Reid Park Zoo is right next door, and the Saturday morning farmers market on 4th Avenue is a weekly ritual. Sam Hughes rewards residents with the kind of neighborhood character that takes decades to develop and can never be replicated.",
-    medianHomePrice: 450000,
+    districts: ["Tucson Unified School District"],
+    description: "Sam Hughes is the neighborhood just east of the University of Arizona, between Campbell Avenue and Country Club Road, developed from 1921 into the 1950s.",
+    more: [
+      "It takes its name from the elementary school in the middle of it, which honors a merchant who helped start Tucson's public schools. The original historic district has 588 contributing buildings, among them Spanish Colonial and Tudor revivals, Pueblo-style houses and brick bungalows. Himmel Park, with its library and pool, is the green at the center, and Third Street is one of the main bicycle routes to the university.",
+    ],
     homeTypes: ["Single-Family", "Historic Bungalow", "Spanish Colonial", "Ranch"],
-    vibe: "Tucson's most walkable historic neighborhood with tree-lined streets, brick bungalows, and University of Arizona proximity.",
-    nearbySchools: [
-      "Sam Hughes Elementary",
-      "University of Arizona",
-      "Mansfeld Middle School",
-    ],
-    walkScore: 72,
-    highlights: [
-      "Walkable to University of Arizona",
-      "Reid Park and Zoo",
-      "Historic brick bungalows",
-      "4th Avenue shops nearby",
-    ],
   },
   {
     slug: "armory-park",
@@ -2141,23 +1141,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "tucson",
     countySlug: "pima",
     zipCodes: ["85701"],
-    description:
-      "Armory Park is one of Tucson's oldest neighborhoods, a walkable district just south of downtown where territorial-era adobe homes sit alongside Victorian cottages and Craftsman bungalows. The neighborhood takes its name from the former armory building, and the Armory Park itself serves as a community gathering place with a swimming pool, basketball courts, and shaded picnic areas. The Children's Museum Tucson is located here, and the Fourth Avenue commercial district is a short walk north. The Tucson streetcar connects the neighborhood to the University of Arizona and Main Gate Square. Housing ranges from lovingly restored adobes to newer infill townhomes, and the walkability here is among the best in the city. The Saturday morning Mercado San Agustin farmers market nearby is a Tucson institution. Armory Park is for buyers who value history, walkability, and Tucson's distinct cultural personality.",
-    medianHomePrice: 380000,
+    districts: ["Tucson Unified School District"],
+    description: "Armory Park is the historic district just south of downtown Tucson, on land that was a military camp from the 1860s and later the site of the state armory that opened in 1914.",
+    more: [
+      "The arrival of the Southern Pacific in 1880 made it the first American-style neighborhood in an adobe town, and part of the eastern side was company housing for railroad workers. Queen Anne cottages stand beside Sonoran row houses as a result. The Temple of Music and Art and the Children's Museum are at its northern end.",
+    ],
     homeTypes: ["Historic", "Adobe", "Victorian", "Townhome"],
-    vibe: "A historic Tucson neighborhood with territorial-era adobes, streetcar access, and walkable proximity to downtown.",
-    nearbySchools: [
-      "Tucson Magnet High School",
-      "Borton Magnet Elementary",
-      "Safford K-8",
-    ],
-    walkScore: 75,
-    highlights: [
-      "Territorial-era architecture",
-      "Children's Museum Tucson",
-      "Tucson streetcar access",
-      "Fourth Avenue proximity",
-    ],
   },
   {
     slug: "barrio-viejo",
@@ -2165,48 +1154,25 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "tucson",
     countySlug: "pima",
     zipCodes: ["85701"],
-    description:
-      "Barrio Viejo is the soul of Tucson. This historic neighborhood south of the Convention Center is one of the oldest continuously inhabited communities in the country, with adobe row houses dating to the 1880s and streets that reflect the neighborhood's Mexican-American heritage. Colorful murals and hand-painted facades line the narrow streets, and the neighborhood's cultural pride shines through in every restored home and local gathering. Mercado San Agustin, a mixed-use development inspired by traditional Mexican market halls, anchors the neighborhood's western edge with restaurants, a coffee shop, and the celebrated Mercado farmers market. The Tucson streetcar stops nearby, connecting to downtown and the university. Housing is limited and highly sought after, with restored adobes and Sonoran-style row houses fetching premium prices. Barrio Viejo is irreplaceable, and the residents know it.",
-    medianHomePrice: 350000,
+    districts: ["Tucson Unified School District"],
+    description: "Barrio Viejo is what remains of Tucson's old Mexican American neighborhood south of downtown, with adobe houses from the nineteenth century built right up to the sidewalk and painted in strong colors.",
+    more: [
+      "Most of it was demolished in the late 1960s for the Tucson Convention Center. The streets that survived, around Convent and Meyer, are a historic district, and Teatro Carmen, which opened in 1915 as a Spanish-language theater, is being restored. El Tiradito, a shrine where people still leave candles, is on Main Avenue. These are people's homes, so walk it as you would anyone's street.",
+    ],
     homeTypes: ["Adobe", "Historic Row House", "Sonoran", "Townhome"],
-    vibe: "Tucson's cultural heart with 1880s adobe row houses, colorful murals, and the Mercado San Agustin market.",
-    nearbySchools: [
-      "Tucson Magnet High School",
-      "Davis Bilingual Magnet School",
-      "Safford K-8",
-    ],
-    walkScore: 78,
-    highlights: [
-      "Mercado San Agustin",
-      "Historic adobe architecture",
-      "Colorful murals and cultural heritage",
-      "Tucson streetcar access",
-    ],
   },
   {
     slug: "tucson-downtown",
-    name: "Tucson Downtown",
+    name: "Downtown Tucson",
     citySlug: "tucson",
     countySlug: "pima",
-    zipCodes: ["85701", "85702"],
-    description:
-      "Downtown Tucson has experienced one of the most exciting urban revivals in the Southwest. Congress Street is the main artery, lined with locally owned restaurants, live music venues, vintage shops, and the historic Fox Tucson Theatre, a restored 1930s movie palace that now hosts concerts and events. The Tucson streetcar connects downtown to the University of Arizona, and the Hotel Congress bar and courtyard have been a social institution since the 1920s. The Tucson Convention Center and surrounding blocks host events year-round, and the new developments along Broadway are adding residential and commercial density. Housing ranges from loft conversions in historic buildings to new modern condos and infill townhomes. The dining scene here is nationally recognized, befitting Tucson's UNESCO City of Gastronomy designation. Downtown Tucson is where the city's culture, food, and creativity converge.",
-    medianHomePrice: 300000,
+    zipCodes: ["85701"],
+    districts: [],
+    description: "Downtown Tucson is on the Sun Link streetcar line, which opened in July 2014 and also stops at Fourth Avenue, the University of Arizona and the Mercado District.",
+    more: [
+      "The Spanish founded a presidio here in 1775, and part of its adobe wall has been rebuilt as a museum. The Hotel Congress of 1919, the Fox Theatre of 1930 and the old county courthouse of 1929, with its tiled dome, have all been restored. New apartments and restaurants have filled in between them since the streetcar opened.",
+    ],
     homeTypes: ["Condo", "Loft", "Townhome", "Adaptive Reuse"],
-    vibe: "Tucson's vibrant urban core with Congress Street nightlife, the streetcar, and a nationally recognized food scene.",
-    nearbySchools: [
-      "Tucson Magnet High School",
-      "University of Arizona",
-      "Safford K-8",
-    ],
-    walkScore: 82,
-    highlights: [
-      "Congress Street dining and nightlife",
-      "Hotel Congress",
-      "Fox Tucson Theatre",
-      "UNESCO City of Gastronomy",
-      "Tucson streetcar",
-    ],
   },
   {
     slug: "civano",
@@ -2214,23 +1180,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "tucson",
     countySlug: "pima",
     zipCodes: ["85747"],
-    description:
-      "Civano is Tucson's model sustainable community, designed in the 1990s with a vision of reduced energy use, water conservation, and neighborhood connectivity. Homes here are built to exceed energy codes, with passive solar orientation, thick insulated walls, and desert landscaping that minimizes water consumption. The neighborhood is organized around a central commercial hub with a cafe, community center, and small businesses, all reachable on foot from the surrounding homes. Walking paths and bike lanes connect the community, and the design encourages front-porch living and neighborly interaction. The housing stock includes a range of styles from small cottages to larger family homes, all reflecting sustainable design principles. Colossal Cave Mountain Park is nearby for hiking, and the Houghton Road corridor connects to the broader Tucson area. Civano proves that thoughtful planning can create a community that is both environmentally responsible and genuinely livable.",
-    medianHomePrice: 380000,
+    districts: ["Vail Unified School District"],
+    description: "Civano is a planned neighborhood on the southeast side of Tucson, designed in the 1990s to use much less energy and water than an ordinary subdivision.",
+    more: [
+      "The first homes opened in April 1999. The original part has about 720 homes in adobe, straw bale and conventional construction, on narrow streets with shared courtyards. Later sections by Pulte kept the energy standards and are more conventional to look at. Houghton Road connects it to Interstate 10 and to Saguaro National Park East.",
+    ],
     homeTypes: ["Single-Family", "Cottage", "Custom"],
-    vibe: "Tucson's pioneering sustainable community with energy-efficient homes, walkable design, and a strong environmental ethos.",
-    nearbySchools: [
-      "Vail High School",
-      "Esmond Station K-8",
-      "Civano Community School",
-    ],
-    walkScore: 30,
-    highlights: [
-      "Sustainable community design",
-      "Energy-efficient homes",
-      "Walkable neighborhood center",
-      "Colossal Cave Mountain Park nearby",
-    ],
   },
   {
     slug: "rita-ranch",
@@ -2238,23 +1193,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "tucson",
     countySlug: "pima",
     zipCodes: ["85747"],
-    description:
-      "Rita Ranch is southeast Tucson's largest and most established master-planned community, and its family-focused atmosphere has made it one of the most popular neighborhoods on the city's growing east side. The community features multiple parks, a recreation center with pools, and a network of walking paths that connect neighborhoods to schools and green spaces. The Vail School District, one of the fastest-growing in Arizona, serves the area with highly regarded campuses. Homes are mostly single-family construction from the late 1990s and 2000s, well-maintained and priced below the Tucson metro average. The Houghton Road corridor provides easy access to shopping, dining, and the I-10 freeway, while Saguaro National Park's Rincon Mountain District is a short drive east. The Rincon Mountains provide a dramatic eastern backdrop, and sunrises here are unforgettable. Rita Ranch is where southeast Tucson families put down roots.",
-    medianHomePrice: 350000,
+    districts: ["Vail Unified School District"],
+    description: "Rita Ranch is a large planned community on the southeast side of Tucson, along Houghton and Rita roads, built mostly from the 1990s on.",
+    more: [
+      "Purple Heart Park, 37 acres with a pool, ball fields and a skate park, is the center of it. The vanished railroad stop of Esmond was nearby, and in 1903 two trains met head-on close to it, killing 14 people. The University of Arizona's Tech Park is just across the interstate, and Davis-Monthan Air Force Base is about 20 minutes away.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "Patio Home"],
-    vibe: "Southeast Tucson's family community with strong Vail schools, mountain views, and proximity to Saguaro National Park.",
-    nearbySchools: [
-      "Vail High School",
-      "Empire High School",
-      "Esmond Station K-8",
-    ],
-    walkScore: 22,
-    highlights: [
-      "Vail School District",
-      "Saguaro National Park proximity",
-      "Community parks and pools",
-      "Rincon Mountain views",
-    ],
   },
   {
     slug: "tanque-verde-valley",
@@ -2262,119 +1206,51 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "tucson",
     countySlug: "pima",
     zipCodes: ["85749"],
-    description:
-      "The Tanque Verde Valley is Tucson's horse country, a swath of ranchettes, custom homes, and equestrian properties spread across the foothills between the Rincon and Catalina Mountains. Tanque Verde Road winds through the valley past guest ranches, trailheads, and the entrance to Saguaro National Park East. The lots here are generous, often an acre or more, and many properties feature horse facilities, riding arenas, and direct access to trail systems. The Tanque Verde Guest Ranch has been welcoming visitors since the 1920s, and the ranch lifestyle remains the defining character of the area. Tanque Verde Elementary and Sabino High School serve the community. The night sky here is darker than most of Tucson, and the wildlife is abundant, with deer, javelina, and the occasional bobcat crossing the property. This is rural Tucson living at its finest.",
-    medianHomePrice: 550000,
+    districts: [],
+    description: "Tanque Verde is an unincorporated community northeast of Tucson. It has a Tucson mailing address but is outside the city.",
+    more: [
+      "Ranchers settled along the wash in the 1800s, and the school district dates to 1886. Houses came in the 1960s and 1970s, mostly ranch style, with room for horses, and private covenants have kept much of the land open since. Two mountain ranges, the Catalinas and the Rincons, meet the valley, and the roads to Mount Lemmon and to Saguaro National Park East both start nearby.",
+    ],
     homeTypes: ["Single-Family", "Ranchette", "Custom", "Equestrian"],
-    vibe: "Tucson's horse country with ranchettes, mountain views, and trail access to Saguaro National Park East.",
-    nearbySchools: [
-      "Sabino High School",
-      "Tanque Verde Elementary",
-      "Emily Gray Junior High",
-    ],
-    walkScore: 10,
-    highlights: [
-      "Saguaro National Park East",
-      "Equestrian properties",
-      "Tanque Verde Guest Ranch",
-      "Dark sky views",
-    ],
   },
   {
     slug: "broadmoor-broadway",
-    name: "Broadmoor-Broadway",
+    name: "Broadmoor-Broadway Village",
     citySlug: "tucson",
     countySlug: "pima",
-    zipCodes: ["85710", "85711"],
-    description:
-      "Broadmoor-Broadway is a central Tucson neighborhood that delivers an authentic, diverse, and surprisingly affordable urban experience. The Broadway Boulevard corridor is lined with family-owned restaurants representing cuisines from Mexican to Vietnamese to Ethiopian, making this one of the best food stretches in southern Arizona. The Broadmoor neighborhood itself features midcentury ranch homes on tree-lined streets, many of which have been lovingly updated while keeping their original character. Reid Park is nearby for morning jogs and visits to the Reid Park Zoo, and the Tucson Country Club adds a touch of elegance to the area's northern edge. The University of Arizona is a short drive west, and the Broadway streetscape improvement project is bringing new sidewalks, bike lanes, and landscaping to the corridor. This is the Tucson neighborhood that locals recommend when someone asks where to find the real city.",
-    medianHomePrice: 320000,
+    zipCodes: ["85716"],
+    districts: ["Tucson Unified School District"],
+    description: "Broadmoor-Broadway Village is a midtown Tucson neighborhood between Tucson Boulevard and Country Club Road, just south of Broadway, with the wash called Arroyo Chico running through the middle.",
+    more: [
+      "Broadmoor was laid out in 1944 on a former golf course, one of the first subdivisions in the city drawn with the car in mind, and it is a historic district. The Broadway Village shopping center on the corner was designed in 1939 by Josias Joesler for John and Helen Murphey, and it is generally called the first shopping center in Tucson.",
+    ],
     homeTypes: ["Single-Family", "Ranch", "Midcentury Modern"],
-    vibe: "A diverse central Tucson corridor with incredible food, midcentury homes, and the authentic spirit of the city.",
-    nearbySchools: [
-      "Palo Verde Magnet High School",
-      "Naylor Middle School",
-      "Hollinger K-8",
-    ],
-    walkScore: 50,
-    highlights: [
-      "Broadway Boulevard food corridor",
-      "Reid Park and Zoo proximity",
-      "Midcentury architecture",
-      "Diverse dining scene",
-    ],
   },
   {
     slug: "midvale-park",
     name: "Midvale Park",
     citySlug: "tucson",
     countySlug: "pima",
-    zipCodes: ["85716"],
-    description:
-      "Midvale Park is a central Tucson neighborhood that captures the city's low-key charm in a compact, affordable package. Located between Grant Road and Speedway Boulevard along the Country Club Road corridor, this area features modest ranch homes from the 1950s and 1960s on well-established lots with mature landscaping. The neighborhood is close to Tucson Medical Center, the University of Arizona, and the Campbell Avenue shopping district, giving it a central-city convenience that newer outskirt neighborhoods lack. Reid Park is a short drive south, and the El Con Center provides major retail. The housing stock is perfect for first-time buyers and investors, with prices well below the Tucson median and good bones for renovation. Midvale Park does not try to be flashy, and that is precisely its appeal. It is real Tucson for real budgets.",
-    medianHomePrice: 280000,
+    zipCodes: ["85746"],
+    districts: ["Tucson Unified School District"],
+    description: "Midvale Park is a planned community of about 3,550 homes on the southwest side of Tucson, between Interstate 19 and Mission Road from Irvington Road to Valencia Road.",
+    more: [
+      "It was Midvale Farms before the houses were built in the 1980s, on fields watered by the Santa Cruz River. The Loop, the paved path that now circles much of Tucson, follows the river along this side of town, and Mission San Xavier del Bac is about ten minutes south.",
+    ],
     homeTypes: ["Single-Family", "Ranch", "Starter Home"],
-    vibe: "An affordable central Tucson neighborhood with midcentury ranch homes and excellent proximity to hospitals and university.",
-    nearbySchools: [
-      "Tucson High School",
-      "Doolen Middle School",
-      "Soleng Tom Elementary",
-    ],
-    walkScore: 55,
-    highlights: [
-      "Near Tucson Medical Center",
-      "Central city convenience",
-      "Affordable midcentury homes",
-      "Reid Park nearby",
-    ],
   },
   {
     slug: "iron-horse",
     name: "Iron Horse",
     citySlug: "tucson",
     countySlug: "pima",
-    zipCodes: ["85730", "85747"],
-    description:
-      "Iron Horse is a well-established neighborhood in southeast Tucson, named for the railroad heritage that shaped the area's early development. The community sits near the intersection of the Houghton Road corridor and I-10, providing strong commuter access while maintaining a quiet, residential character. Homes are predominantly single-family construction from the early 2000s, with Southwestern-style architecture, stucco exteriors, and desert landscaping. The Vail School District serves the eastern portions, contributing to the area's appeal for families. Julian Wash Greenway, a multi-use path along the Julian Wash drainage, provides a popular route for walkers, joggers, and cyclists. The Houghton Road commercial corridor is adding new retail and services, and Saguaro National Park East is a manageable drive for weekend hiking. Iron Horse is practical, well-located, and a reliable choice for southeast Tucson buyers.",
-    medianHomePrice: 380000,
+    zipCodes: ["85705", "85719"],
+    districts: ["Tucson Unified School District"],
+    description: "Iron Horse is a small historic district between downtown Tucson and the University of Arizona, eight blocks from Fourth Avenue to Euclid Avenue.",
+    more: [
+      "It was built from the 1880s for people who worked on the Southern Pacific, who, by local account, were expected to live within earshot of the train whistle. The houses are modest, many of them brick, and have been on the National Register since 1986. Fourth Avenue's shops and bars and the streetcar are at the western edge. So are the trains, which still run day and night.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "Patio Home"],
-    vibe: "A well-established southeast Tucson community with Julian Wash trails, Vail schools, and solid commuter access.",
-    nearbySchools: [
-      "Vail High School",
-      "Esmond Station K-8",
-      "Mesquite Elementary",
-    ],
-    walkScore: 20,
-    highlights: [
-      "Julian Wash Greenway",
-      "Vail School District",
-      "Houghton Road corridor",
-      "Saguaro National Park access",
-    ],
-  },
-  {
-    slug: "dove-mountain-tucson",
-    name: "Dove Mountain (Tucson Area)",
-    citySlug: "tucson",
-    countySlug: "pima",
-    zipCodes: ["85739"],
-    description:
-      "Dove Mountain is a luxury resort and residential community set in the Tortolita Mountain foothills northwest of Tucson. The Ritz-Carlton Dove Mountain resort anchors the area with world-class spa services, dining, and the Jack Nicklaus-designed golf course at The Gallery. Homes range from attached casitas and patio homes to custom estates on hillside lots with panoramic views of the Tucson basin and surrounding mountain ranges. The community is within the Marana Unified School District, and the growing town of Marana provides nearby shopping and dining. Wild Burro Trail and the Tortolita Mountain Park offer hiking directly from the community, and the sunsets from the elevated homesites paint the sky in shades of pink, orange, and purple every evening. Dove Mountain appeals to buyers who want the Tucson lifestyle elevated by resort amenities and pristine desert surroundings.",
-    medianHomePrice: 300000,
-    homeTypes: ["Condo", "Patio Home", "Single-Family"],
-    vibe: "A resort community in the Tortolita foothills with Ritz-Carlton amenities, Jack Nicklaus golf, and mountain panoramas.",
-    nearbySchools: [
-      "Marana High School",
-      "Dove Mountain CSTEM K-8",
-      "Tortolita Middle School",
-    ],
-    walkScore: 10,
-    highlights: [
-      "Ritz-Carlton Dove Mountain",
-      "The Gallery golf course",
-      "Wild Burro Trail",
-      "Tortolita Mountain views",
-    ],
   },
   {
     slug: "starr-pass",
@@ -2382,51 +1258,25 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "tucson",
     countySlug: "pima",
     zipCodes: ["85745"],
-    description:
-      "Starr Pass is a resort and residential community set into the rugged foothills of the Tucson Mountains on the city's west side. The JW Marriott Starr Pass Resort anchors the area with a championship golf course, spa, multiple pools, and dining that make it a destination in its own right. Homes in the surrounding residential neighborhoods feature mountain and city views, with single-family houses, townhomes, and custom lots available across a range of price points. The Tucson Mountain Park and the Arizona-Sonora Desert Museum are nearby, providing some of the best desert experiences in the state. Gates Pass, the famous overlook with uninterrupted views across the Avra Valley to Kitt Peak, is a short drive. Starr Pass gives residents the feeling of living in a national park while staying within the Tucson city limits.",
-    medianHomePrice: 420000,
+    districts: ["Tucson Unified School District"],
+    description: "Starr Pass is in the foothills of the Tucson Mountains west of downtown, named for Richard Starr, who cut a stagecoach road through here in 1884 to reach the mining camp of Quijotoa.",
+    more: [
+      "The golf course, where the Tucson Open was played from 1987 to 1996, now has 27 holes and belongs to the JW Marriott resort. Houses and townhouses are spread around it in several separate developments. Tucson Mountain Park begins at the back of the resort, and part of Starr's road is a hiking trail there.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "Custom", "Condo"],
-    vibe: "A resort community in the Tucson Mountains with JW Marriott amenities, city views, and desert museum access.",
-    nearbySchools: [
-      "Tucson High School",
-      "Mission View Elementary",
-      "Pueblo Magnet High School",
-    ],
-    walkScore: 15,
-    highlights: [
-      "JW Marriott Starr Pass Resort",
-      "Gates Pass overlook",
-      "Arizona-Sonora Desert Museum nearby",
-      "Tucson Mountain Park",
-    ],
   },
-
-  // ============================================================
-  // ORO VALLEY (citySlug: "oro-valley", countySlug: "pima")
-  // ============================================================
   {
     slug: "rancho-vistoso",
     name: "Rancho Vistoso",
     citySlug: "oro-valley",
     countySlug: "pima",
     zipCodes: ["85755"],
-    description:
-      "Rancho Vistoso is Oro Valley's largest and most established master-planned community, nestled against the Santa Catalina Mountains with views that remind residents daily why they chose southern Arizona. The community offers a championship golf course, miles of walking and biking trails, and multiple community parks that host neighborhood events throughout the year. The Oro Valley Marketplace provides nearby shopping and dining, while the Catalina State Park and its network of trails are practically in the backyard. Amphitheater Unified School District schools serve the area with strong academic records. Homes range from townhomes and patio homes for empty nesters to larger single-family residences for growing families. The community has matured beautifully since its development in the 1990s, with established desert landscaping and a comfortable, unhurried pace. Rancho Vistoso is Oro Valley living at its most complete.",
-    medianHomePrice: 450000,
+    districts: ["Amphitheater Unified School District"],
+    description: "Rancho Vistoso was a ranch when Lloyd Golder III bought it in the 1950s. Oro Valley annexed it in 1987, and it is now a planned community that makes up much of the northern half of the town.",
+    more: [
+      "Sun City Oro Valley, for residents 55 and older, was the first part built, beginning in 1986. Honey Bee Canyon Park, where there are Hohokam petroglyphs, runs through the middle. The golf course closed in 2018, and after a long campaign by neighbors the land became a nature preserve.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "Patio Home"],
-    vibe: "Oro Valley's anchor community with golf, mountain trails, and Catalina State Park access at the Catalina Mountain base.",
-    nearbySchools: [
-      "Canyon del Oro High School",
-      "Pusch Ridge Christian Academy",
-      "Wilson K-8",
-    ],
-    walkScore: 22,
-    highlights: [
-      "Catalina State Park access",
-      "Championship golf course",
-      "Community trail system",
-      "Santa Catalina Mountain views",
-    ],
   },
   {
     slug: "oro-valley-marketplace",
@@ -2434,51 +1284,25 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "oro-valley",
     countySlug: "pima",
     zipCodes: ["85737"],
-    description:
-      "The Oro Valley Marketplace area is the commercial and social heart of Oro Valley, centered around the outdoor shopping center that serves as the town's gathering place. The Marketplace hosts a popular Saturday farmers market, seasonal concerts, and community events on its central lawn. Restaurants and shops line the walkable paths, and the adjacent neighborhoods offer a mix of established single-family homes, townhomes, and newer construction. Oracle Road provides a direct corridor to Tucson, while the Catalina Mountains frame the eastern horizon. The Steam Pump Ranch, a preserved 19th-century homestead, offers a connection to Oro Valley's ranching past. The Amphitheater and Marana school districts serve the area with strong academic options. This is the most accessible part of Oro Valley, with the convenience of town-center living and the natural beauty that defines the community.",
-    medianHomePrice: 420000,
+    districts: [],
+    description: "This is the area around the Oro Valley Marketplace, a 114-acre shopping center at the southwest corner of Oracle and Tangerine roads that is being rebuilt as the Oro Valley Village Center.",
+    more: [
+      "The center never filled up, and the town approved a new plan for it in 2023. Work on the first 320 apartments began in October 2025, with a park, two hotels and more apartments to follow. Catalina State Park is directly across Oracle Road, and the Loop path along the Cañada del Oro passes the property.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "Condo"],
-    vibe: "Oro Valley's town center with the Marketplace, farmers markets, and a walkable village atmosphere beneath the Catalina Mountains.",
-    nearbySchools: [
-      "Canyon del Oro High School",
-      "Ironwood Ridge High School",
-      "Coronado K-8",
-    ],
-    walkScore: 38,
-    highlights: [
-      "Oro Valley Marketplace",
-      "Saturday farmers market",
-      "Steam Pump Ranch",
-      "Oracle Road corridor",
-    ],
   },
-
-  // ============================================================
-  // MARANA (citySlug: "marana", countySlug: "pima")
-  // ============================================================
   {
     slug: "dove-mountain",
     name: "Dove Mountain",
     citySlug: "marana",
     countySlug: "pima",
     zipCodes: ["85658"],
-    description:
-      "Dove Mountain in Marana is a luxury master-planned community in the Tortolita Mountain foothills that has become one of southern Arizona's most desirable addresses. The Ritz-Carlton Dove Mountain provides world-class resort amenities, and the Jack Nicklaus-designed golf courses at The Gallery are consistently ranked among Arizona's best. Homes range from attached villas and casitas in gated enclaves to custom hillside estates with panoramic views stretching from the Santa Catalina Mountains to Picacho Peak. The Wild Burro Trail and Tortolita Mountain Park provide hiking and mountain biking terrain directly from the community. The Marana Unified School District serves the area, and the town of Marana's growing retail corridor along Twin Peaks Road provides convenient shopping. The sunsets here, viewed from the community's elevated terrain, are among the most dramatic in the Tucson metro area.",
-    medianHomePrice: 550000,
+    districts: ["Marana Unified School District"],
+    description: "Dove Mountain is a planned community in Marana, in the foothills of the Tortolita Mountains. It opened in 1998 and covers more than 6,200 acres. Tortolita means little turtle dove in Spanish.",
+    more: [
+      "The Mehl family put the land together over 15 years, starting from a ranch of 1,350 acres. There are about 5,000 homes, among them Heritage Highlands, for residents 55 and older, and houses around the Ritz-Carlton. Two private clubs and one public course have golf, and the town keeps a network of trails into the Tortolitas.",
+    ],
     homeTypes: ["Luxury Estate", "Custom", "Villa", "Single-Family"],
-    vibe: "A luxury Marana community in the Tortolita foothills with Ritz-Carlton living, Nicklaus golf, and desert panoramas.",
-    nearbySchools: [
-      "Marana High School",
-      "Dove Mountain CSTEM K-8",
-      "Mountain View High School",
-    ],
-    walkScore: 8,
-    highlights: [
-      "Ritz-Carlton Dove Mountain",
-      "The Gallery Golf Club",
-      "Wild Burro Trail",
-      "Tortolita Mountain views",
-    ],
   },
   {
     slug: "gladden-farms",
@@ -2486,23 +1310,12 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "marana",
     countySlug: "pima",
     zipCodes: ["85653"],
-    description:
-      "Gladden Farms is Marana's fastest-growing master-planned community, attracting young families with its modern homes, strong schools, and a community atmosphere that balances new development with natural desert surroundings. The community features multiple parks, walking paths, a splash pad, and a recreation center that serves as the social hub. Homes are contemporary construction with energy-efficient features, open floor plans, and covered patios that make the most of Arizona's outdoor climate. The Marana Unified School District serves the area with campuses that have earned solid academic reputations. Saguaro National Park West is visible on the horizon, and the Tucson Mountains provide a stunning western backdrop. The Twin Peaks Road corridor connects to I-10 and the broader Tucson area, while local retail development along Gladden Farms Boulevard is reducing the need to drive into town. This is where Marana's future is taking shape.",
-    medianHomePrice: 380000,
+    districts: ["Marana Unified School District"],
+    description: "Gladden Farms is a planned community of about 1,350 acres in northern Marana, on former farmland beside the Santa Cruz River.",
+    more: [
+      "Engineering began in 2002, and Marana celebrated the neighborhood's twentieth anniversary in 2024. The town hall, the library and the community center are all close by, as are Heritage River Park and its splash pad. Shops have been slow to arrive, though a 14-acre center on Tangerine Road is planned.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "New Construction"],
-    vibe: "Marana's booming family community with new homes, a splash-pad park, and views of Saguaro National Park West.",
-    nearbySchools: [
-      "Marana High School",
-      "Marana Middle School",
-      "Gladden Farms Elementary",
-    ],
-    walkScore: 18,
-    highlights: [
-      "Community parks and splash pad",
-      "Saguaro National Park West views",
-      "New construction value",
-      "Marana Unified schools",
-    ],
   },
   {
     slug: "continental-ranch",
@@ -2510,642 +1323,324 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "marana",
     countySlug: "pima",
     zipCodes: ["85743"],
-    description:
-      "Continental Ranch is one of northwest Tucson's most established master-planned communities, offering a mature neighborhood feel with community pools, parks, and a recreation center that has been bringing neighbors together for over two decades. The community sits near the intersection of I-10 and Cortaro Farms Road, providing strong commuter access to the Tucson metro area. Homes range from starter-sized properties to spacious family residences, many with updated interiors and established desert landscaping. The Marana Unified School District and Amphitheater Unified School District both serve portions of the community. The Tortolita Mountains provide a scenic northern backdrop, and the Santa Cruz River Park trail system is accessible for biking and walking. Continental Reserve, an adjacent newer phase, has added fresh housing stock. Continental Ranch is a reliable, family-friendly neighborhood that has proven its staying power in the northwest Tucson market.",
-    medianHomePrice: 350000,
+    districts: ["Marana Unified School District"],
+    description: "Continental Ranch is a large planned community in the southern part of Marana, between the Santa Cruz River and the Tucson Mountains, developed from 1989 to 2008.",
+    more: [
+      "Del Webb built one section, Sunflower, for residents 55 and older. The rest is conventional single-family housing with parks along the river, where the Loop gives cyclists a paved route into Tucson with no traffic. Shops are at Cortaro Road and Interstate 10.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "Patio Home"],
-    vibe: "An established northwest Tucson community with mature landscaping, community pools, and strong freeway access.",
-    nearbySchools: [
-      "Ironwood Ridge High School",
-      "Continental Ranch K-8",
-      "Tortolita Middle School",
-    ],
-    walkScore: 25,
-    highlights: [
-      "Community recreation center",
-      "Tortolita Mountain views",
-      "I-10 commuter access",
-      "Santa Cruz River Park trail",
-    ],
   },
-
-  // ============================================================
-  // SAHUARITA (citySlug: "sahuarita", countySlug: "pima")
-  // ============================================================
   {
     slug: "rancho-sahuarita",
     name: "Rancho Sahuarita",
     citySlug: "sahuarita",
     countySlug: "pima",
     zipCodes: ["85629"],
-    description:
-      "Rancho Sahuarita is southern Tucson's premier master-planned community, offering a family-focused lifestyle in the growing town of Sahuarita between Tucson and the Santa Rita Mountains. The community is anchored by a private lake club with a beach, pools, water slides, and a clubhouse that serves as the social center. Community parks, sports fields, and walking paths connect the neighborhoods, and the Sahuarita Unified School District serves the area with campuses that families consistently praise. Homes are mostly newer construction with single-family floor plans ranging from starter properties to spacious family residences. The Fry's Marketplace shopping center on Sahuarita Road provides daily conveniences, and the pecan orchards that border the community recall the area's agricultural heritage. The Santa Rita Mountains rise to the south, providing hiking access at Madera Canyon, one of the world's top birding destinations. Rancho Sahuarita is a complete community with roots in the land.",
-    medianHomePrice: 360000,
+    districts: ["Sahuarita Unified School District"],
+    description: "Rancho Sahuarita is a planned community of about 3,000 acres south of Tucson, on farmland that Bob Sharpe bought in the 1990s. The first house closed in 2002.",
+    more: [
+      "More than 20,000 people now live in some 6,000 homes, which is over half the town. Association dues cover a large clubhouse with a pool, a splash park and fitness classes. Sahuarita Lake, with a path around it, is open to the public and stocked with fish, and anyone 10 or older needs a state license to use a rod there.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "New Construction"],
-    vibe: "A family-centered community with a private lake club, top Sahuarita schools, and Santa Rita Mountain views.",
-    nearbySchools: [
-      "Walden Grove High School",
-      "Sahuarita Middle School",
-      "Rancho Sahuarita Elementary",
-    ],
-    walkScore: 22,
-    highlights: [
-      "Private lake club and beach",
-      "Madera Canyon birding nearby",
-      "Santa Rita Mountain views",
-      "Community parks and walking paths",
-    ],
   },
-
-  // ============================================================
-  // GREEN VALLEY (citySlug: "green-valley", countySlug: "pima")
-  // ============================================================
   {
     slug: "quail-creek",
     name: "Quail Creek",
     citySlug: "green-valley",
     countySlug: "pima",
     zipCodes: ["85614"],
-    description:
-      "Quail Creek is Green Valley's premier active-adult community, a 55-plus destination that draws retirees from across the country with its combination of affordable luxury, social vibrancy, and year-round sunshine. The community features two championship golf courses, a resort-style clubhouse with fitness, pools, and dining, and over 100 clubs and activity groups that keep the social calendar packed. Homes are single-level with open floor plans, low-maintenance yards, and mountain views toward the Santa Rita range. The creative arts center, woodworking shop, and stained glass studio cater to the community's creative side. Green Valley's retail corridor along I-19 provides grocery stores, medical offices, and restaurants. Madera Canyon is a short drive for hiking and world-class birding. Quail Creek delivers the retirement lifestyle that people picture when they imagine moving to southern Arizona.",
-    medianHomePrice: 350000,
-    homeTypes: ["Single-Family", "Patio Home", "Villa"],
-    vibe: "Green Valley's premier 55-plus community with two golf courses, a creative arts center, and Santa Rita Mountain views.",
-    nearbySchools: ["Continental Elementary", "Sahuarita High School"],
-    walkScore: 15,
-    highlights: [
-      "Two championship golf courses",
-      "Resort-style clubhouse",
-      "100-plus clubs and activities",
-      "Madera Canyon proximity",
+    districts: ["Continental Elementary School District"],
+    description: "Quail Creek is a gated golf community for residents 55 and older in the south of Sahuarita, though its mailing address is Green Valley.",
+    more: [
+      "It was started in the early 1990s, and Robson Communities bought it in 1999 and planned it for about 4,000 homes. There are 27 holes of golf, and the Madera Clubhouse has the ballroom, restaurant and workshops. The Santa Rita Mountains and the bird-watching trails of Madera Canyon are about half an hour away.",
     ],
+    homeTypes: ["Single-Family", "Patio Home", "Villa"],
   },
   {
     slug: "green-valley-downtown",
-    name: "Green Valley Downtown",
+    name: "Central Green Valley",
     citySlug: "green-valley",
     countySlug: "pima",
     zipCodes: ["85614"],
-    description:
-      "Downtown Green Valley is the commercial and social hub of this unincorporated retirement community south of Tucson. The Green Valley Village shopping center and surrounding commercial corridors along La Canada Drive and Esperanza Boulevard provide grocery stores, medical offices, banks, and restaurants that serve the local population. The community has a strong volunteer culture, with organizations like the Green Valley Recreation centers offering fitness classes, social clubs, and community events. Housing ranges from very affordable 1970s and 1980s single-family homes and townhomes to updated patio homes in gated communities. The Santa Rita Mountains to the east and the desert landscape to the west frame every view. The I-19 freeway connects to Tucson in about 30 minutes. Green Valley downtown is unpretentious, affordable, and deeply community-oriented, a place where neighbors look out for each other and the pace of life is exactly as slow as you want it to be.",
-    medianHomePrice: 220000,
-    homeTypes: ["Single-Family", "Townhome", "Patio Home", "Manufactured"],
-    vibe: "An affordable retirement hub with a strong volunteer culture, mountain views, and a genuine small-town pace of life.",
-    nearbySchools: ["Continental Elementary", "Sahuarita High School"],
-    walkScore: 30,
-    highlights: [
-      "Green Valley Recreation centers",
-      "Extremely affordable housing",
-      "Santa Rita Mountain views",
-      "Strong volunteer community",
+    districts: [],
+    description: "Green Valley is an unincorporated retirement community on the west side of the Santa Cruz River, 20 miles south of Tucson.",
+    more: [
+      "Investors from Chicago bought 2,900 acres of the old Canoa land grant in 1961, and the first apartments opened a few years later. The original center, with the shopping plazas and the first recreation center, is along Continental Road and La Cañada Drive, where golf carts have their own lanes. Most properties belong to Green Valley Recreation, which charges yearly dues and runs more than a dozen centers. The Titan Missile Museum is just north.",
     ],
+    homeTypes: ["Single-Family", "Townhome", "Patio Home", "Manufactured"],
   },
-
-  // ============================================================
-  // APACHE JUNCTION (citySlug: "apache-junction", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "superstition-foothills",
     name: "Superstition Foothills",
-    citySlug: "apache-junction",
-    countySlug: "maricopa",
-    zipCodes: ["85119"],
-    description:
-      "Superstition Foothills is where the Valley meets the wild desert. Located on the eastern edge of Apache Junction at the base of the Superstition Mountains, this area offers custom homes on large lots with unobstructed views of the legendary mountain range that inspired the Lost Dutchman gold mine legend. Lost Dutchman State Park is the primary trailhead, offering hiking trails that wind through cactus-studded hillsides with views stretching across the Valley floor. The Gold Canyon Golf Resort is nearby, and the Apache Trail scenic drive begins just up the road. Homes here are a mix of custom builds, ranchettes, and newer construction, many on lots of an acre or more. The lifestyle is deliberately rural, with dark skies, quiet nights, and the kind of sunset views that stop you in your tracks. This is for buyers who want the Superstitions as their backyard.",
-    medianHomePrice: 380000,
+    citySlug: "gold-canyon",
+    countySlug: "pinal",
+    zipCodes: ["85118"],
+    districts: [],
+    description: "Superstition Foothills is a neighborhood in Gold Canyon, around Kings Ranch Road and the Gold Canyon golf courses, with the Superstition Mountains directly behind it.",
+    more: [
+      "Its several small subdivisions were built mostly between 1998 and 2001, and a few new houses are still going up along Kings Ranch Road. The Dinosaur Mountain course, one of two at the resort, is known for its views and is open to the public. The trailhead for Hieroglyphic Canyon is reached from the same road.",
+    ],
     homeTypes: ["Single-Family", "Custom", "Ranchette"],
-    vibe: "Desert living at the base of the Superstition Mountains with large lots, trail access, and legendary sunsets.",
-    nearbySchools: [
-      "Apache Junction High School",
-      "Desert Vista Elementary",
-      "Four Peaks Elementary",
-    ],
-    walkScore: 8,
-    highlights: [
-      "Lost Dutchman State Park",
-      "Superstition Mountain views",
-      "Apache Trail scenic drive",
-      "Gold Canyon Golf Resort nearby",
-    ],
   },
   {
     slug: "apache-junction-downtown",
-    name: "Apache Junction Downtown",
+    name: "Downtown Apache Junction",
     citySlug: "apache-junction",
-    countySlug: "maricopa",
+    countySlug: "pinal",
     zipCodes: ["85120"],
-    description:
-      "Downtown Apache Junction is a no-frills Western town with a personality all its own. The Apache Boulevard corridor mixes local restaurants, thrift stores, biker bars, and small businesses that serve a community proud of its independent, rural-adjacent character. The Lost Dutchman Days festival each February celebrates the area's gold-rush heritage with rodeo events, a parade, and a carnival. The Apache Junction Farmers Market brings local produce and crafts to town, and the Mining Camp Restaurant serves family-style meals in a re-created mining town setting. Housing is among the most affordable in the greater Phoenix area, with older ranch homes, manufactured housing, and newer starter homes available at entry-level prices. The Superstition Mountains dominate the eastern horizon, providing a dramatic backdrop for daily life. Apache Junction is rough around the edges, real in its bones, and cheaper than anywhere else this close to the mountains.",
-    medianHomePrice: 280000,
+    districts: [],
+    description: "Apache Junction is named for the place where the Apache Trail meets the Old West Highway, about 36 miles east of downtown Phoenix.",
+    more: [
+      "There has never been much of a traditional downtown, and the city has been trying to make one, buying older property at the center and looking for builders. In the meantime the draws are up the road: Goldfield Ghost Town, the Superstition Mountain Museum and Lost Dutchman State Park are all within ten minutes on State Route 88.",
+    ],
     homeTypes: ["Single-Family", "Ranch", "Manufactured", "Starter Home"],
-    vibe: "A no-frills Western town with affordable housing, rodeo heritage, and Superstition Mountain views on the horizon.",
-    nearbySchools: [
-      "Apache Junction High School",
-      "Cactus Canyon Junior High",
-      "Peralta Trail Elementary",
-    ],
-    walkScore: 35,
-    highlights: [
-      "Lost Dutchman Days festival",
-      "Mining Camp Restaurant",
-      "Most affordable metro-area housing",
-      "Superstition Mountain backdrop",
-    ],
   },
-
-  // ============================================================
-  // LITCHFIELD PARK (citySlug: "litchfield-park", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "litchfield-park-historic",
-    name: "Litchfield Park Historic",
+    name: "Old Litchfield Park",
     citySlug: "litchfield-park",
     countySlug: "maricopa",
     zipCodes: ["85340"],
-    description:
-      "Historic Litchfield Park is the West Valley's most charming small town, a place where the Wigwam resort has been hosting guests since the 1920s and the streets are lined with mature trees, historic homes, and a genuine village atmosphere. The town was originally developed by the Goodyear Tire and Rubber Company for its cotton farming operations, and that planned, orderly character remains in the wide streets, green parks, and well-maintained properties. The downtown village features local restaurants, boutiques, and the Litchfield Park Historical Society museum. Homes range from restored original bungalows and ranch houses to newer custom builds on generous lots. The community hosts seasonal festivals, outdoor concerts at the Litchfield Park amphitheater, and a farmers market that draws loyal regulars. This is small-town Arizona at its most refined and welcoming.",
-    medianHomePrice: 550000,
+    districts: [],
+    description: "Litchfield Park is named for Paul Litchfield of Goodyear Tire and Rubber, who came to the valley in 1916 to find land for growing cotton.",
+    more: [
+      "The company laid out the town for its managers and workers, and the oldest houses, on the streets around the Wigwam, are from those years and the decades just after. Palms and citrus line the roads, a paved path system runs through town, and the whole place can be crossed on a bicycle in about ten minutes.",
+    ],
     homeTypes: ["Single-Family", "Historic Bungalow", "Ranch", "Custom"],
-    vibe: "A charming historic small town with the Wigwam resort, village shops, and tree-lined streets rooted in early 1900s Arizona.",
-    nearbySchools: [
-      "Millennium High School",
-      "Litchfield Elementary",
-      "Western Sky Middle School",
-    ],
-    walkScore: 42,
-    highlights: [
-      "Wigwam resort heritage",
-      "Downtown village shops",
-      "Historic tree-lined streets",
-      "Seasonal festivals and concerts",
-    ],
   },
   {
     slug: "wigwam-area",
-    name: "Wigwam Area",
+    name: "The Wigwam",
     citySlug: "litchfield-park",
     countySlug: "maricopa",
     zipCodes: ["85340"],
-    description:
-      "The Wigwam Area encompasses the neighborhoods surrounding the historic Wigwam resort, one of Arizona's original luxury destinations. The resort's three golf courses, spa, and dining options create a resort-adjacent lifestyle for homeowners in the surrounding streets. Homes range from updated ranch properties built in the 1960s and 1970s to newer custom builds that take advantage of golf course and mountain views. The mature landscaping here, including towering palm trees, citrus groves, and manicured lawns, gives the area a lushness that stands out in the West Valley. Litchfield Park Elementary and nearby campuses provide solid education options. The I-10 freeway is accessible via Litchfield Road, connecting to the broader metro area. The Wigwam Area feels like a retreat from the busier corridors, with wide streets, quiet evenings, and the historic resort serving as an elegant anchor for the community.",
-    medianHomePrice: 500000,
+    districts: [],
+    description: "The Wigwam is the resort at the center of Litchfield Park. It began in 1918 as the Organization House, where Goodyear put up executives visiting its cotton farms, and opened to paying guests on Thanksgiving Day 1929.",
+    more: [
+      "Three golf courses surround it, two of them by Robert Trent Jones Sr. from the 1960s, and houses from several decades look onto the fairways. The restaurants and shops on Litchfield Road are within walking distance, and the city has been building a new center of its own next door.",
+    ],
     homeTypes: ["Single-Family", "Ranch", "Custom"],
-    vibe: "Resort-adjacent living near the historic Wigwam with golf course homes, mature landscaping, and a retreat-like atmosphere.",
-    nearbySchools: [
-      "Millennium High School",
-      "Litchfield Elementary",
-      "Wigwam Creek Middle School",
-    ],
-    walkScore: 30,
-    highlights: [
-      "Wigwam resort and golf courses",
-      "Mature palm-lined streets",
-      "Resort-adjacent lifestyle",
-      "Historic Litchfield Park village",
-    ],
   },
-
-  // ============================================================
-  // SUN CITY (citySlug: "sun-city", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "sun-city-center",
-    name: "Sun City Center",
+    name: "Central Sun City",
     citySlug: "sun-city",
     countySlug: "maricopa",
     zipCodes: ["85351"],
-    description:
-      "Sun City Center is the heart of America's original active-adult community, the place that Del Webb built in 1960 and changed retirement forever. The Sun City model, with its recreation centers, golf courses, and age-restricted living, has been copied worldwide, but the original retains a character and community spirit that imitators struggle to match. Seven recreation centers offer pools, fitness, arts and crafts, bowling alleys, and meeting spaces. Eight golf courses provide more holes per capita than almost anywhere in the country. Homes are primarily single-level ranch-style residences with carports, small yards, and prices that make retirement affordable. The Sun City Home Owners Association maintains common areas and organizes events. Grand Avenue provides shopping and dining, and the Luke Air Force Base flyovers add a patriotic soundtrack. Sun City Center is a living piece of Arizona history.",
-    medianHomePrice: 280000,
-    homeTypes: ["Single-Family", "Patio Home", "Ranch"],
-    vibe: "America's original retirement community with seven rec centers, eight golf courses, and a pioneering spirit since 1960.",
-    nearbySchools: ["Peoria Unified School District", "Dysart Unified School District"],
-    walkScore: 30,
-    highlights: [
-      "Seven recreation centers",
-      "Eight golf courses",
-      "Del Webb's original active-adult community",
-      "Affordable retirement living",
+    districts: [],
+    description: "Sun City opened on January 1, 1960, with five model homes, a shopping center, a recreation center and a golf course, and about 100,000 people came to look in the first few days.",
+    more: [
+      "The middle of it, north of Grand Avenue, belongs to the second phase, announced in 1968, with the circular streets that are so easy to recognize from the air. The Lakeview recreation center opened here in 1970. Homes must have a resident who is 55 or older, golf carts are allowed on the streets, and one recreation fee covers all of the centers.",
     ],
+    homeTypes: ["Single-Family", "Patio Home", "Ranch"],
   },
   {
     slug: "sun-city-south",
-    name: "Sun City South",
+    name: "Sun City Phase One",
     citySlug: "sun-city",
     countySlug: "maricopa",
-    zipCodes: ["85373"],
-    description:
-      "Sun City South encompasses the southern portions of Del Webb's original Sun City community, extending toward Grand Avenue and the Agua Fria River corridor. This section offers the same active-adult lifestyle as the rest of Sun City, with recreation center access, golf course privileges, and a community of engaged retirees who fill their days with clubs, classes, and social events. The homes here tend to be slightly larger and newer than those in the original core, with many built in the 1970s and early 1980s. Some properties feature expanded lots and updated interiors. The Sundome Center for the Performing Arts hosts concerts and events that draw audiences from across the West Valley. Bell Road provides shopping and dining access, and the community's western edge offers views toward the White Tank Mountains. Sun City South is the quieter side of the original retirement revolution.",
-    medianHomePrice: 300000,
-    homeTypes: ["Single-Family", "Patio Home", "Ranch"],
-    vibe: "The southern stretch of original Sun City with recreation centers, golf access, and White Tank Mountain views.",
-    nearbySchools: ["Dysart Unified School District", "Peoria Unified School District"],
-    walkScore: 25,
-    highlights: [
-      "Sundome Center for the Performing Arts",
-      "Sun City recreation centers",
-      "Golf course living",
-      "White Tank Mountain views",
+    zipCodes: ["85351"],
+    districts: [],
+    description: "The part of Sun City south of Grand Avenue is the original development, where Del Webb began building in 1959 on cotton fields that had been the Marinette Ranch.",
+    more: [
+      "The streets here are straight, unlike the circles of the later phases. Oakmont was the first recreation center and Fairway, since rebuilt, the second. The houses are the smallest and oldest in Sun City, many of them duplexes and garden apartments with shared lawns, and a great number have been remodeled.",
     ],
+    homeTypes: ["Single-Family", "Patio Home", "Ranch"],
   },
-
-  // ============================================================
-  // SUN CITY WEST (citySlug: "sun-city-west", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "sun-city-west-core",
-    name: "Sun City West Core",
+    name: "Central Sun City West",
     citySlug: "sun-city-west",
     countySlug: "maricopa",
     zipCodes: ["85375"],
-    description:
-      "Sun City West is the sequel to Sun City, and many residents argue it improved on the original. Built in the 1970s and 1980s as Del Webb's next chapter, Sun City West offers four recreation centers, seven golf courses, and a social scene that keeps 30,000-plus residents as busy as they want to be. The R.H. Johnson Recreation Center is the crown jewel, with indoor pools, a fitness center, art studios, and a performing arts theater. The Lizard Acres Pub inside the center has become a beloved local hangout. Homes are single-level ranch and patio-home designs, many updated with modern kitchens and Arizona rooms. The community's western edge borders the White Tank Mountain Regional Park, providing hiking access. Meeker Boulevard and R.H. Johnson Boulevard anchor the commercial corridors with grocery stores, medical offices, and restaurants. Sun City West is active retirement done right.",
-    medianHomePrice: 350000,
-    homeTypes: ["Single-Family", "Patio Home", "Villa"],
-    vibe: "Del Webb's encore community with seven golf courses, four rec centers, and an active-adult lifestyle that never gets old.",
-    nearbySchools: ["Dysart Unified School District", "Nadaburg Unified School District"],
-    walkScore: 28,
-    highlights: [
-      "R.H. Johnson Recreation Center",
-      "Seven golf courses",
-      "White Tank Mountain Regional Park",
-      "Lizard Acres Pub",
+    districts: [],
+    description: "Sun City West is the retirement community Del Webb began in 1978, two miles west of the original Sun City, and finished with about 16,900 homes.",
+    more: [
+      "R. H. Johnson Boulevard is the main street, with the largest of the four recreation centers, the library and the shops along it. There are seven golf courses run by the recreation centers and two private ones. At least one resident of each home must be 55 or older, and the community has no city government, so Maricopa County provides the services.",
     ],
+    homeTypes: ["Single-Family", "Patio Home", "Villa"],
   },
-
-  // ============================================================
-  // GOLD CANYON (citySlug: "gold-canyon", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "gold-canyon-east",
     name: "Gold Canyon East",
     citySlug: "gold-canyon",
-    countySlug: "maricopa",
+    countySlug: "pinal",
     zipCodes: ["85118"],
-    description:
-      "Gold Canyon East is the more developed side of this Superstition Mountain foothill community, home to the Superstition Mountain Golf and Country Club and residential neighborhoods with direct views of the legendary mountain range. The club offers two championship courses, a clubhouse, fitness, and dining that create a self-contained lifestyle. Homes range from golf villas and patio homes to custom estates on elevated lots with panoramic mountain views. The Lost Dutchman State Park is minutes away for hiking, and the Apache Trail scenic drive begins at the community's edge. The community atmosphere is relaxed and neighborly, with a mix of full-time residents and seasonal visitors who come for the winter sunshine. Shopping and dining along the US-60 corridor serve daily needs, and the drive to Mesa and the broader East Valley takes about 30 minutes. Gold Canyon East is mountain-town living without the altitude.",
-    medianHomePrice: 450000,
+    districts: ["Apache Junction Unified School District"],
+    description: "Gold Canyon East is the part of Gold Canyon toward Peralta Road, southeast of the golf resorts, where houses date from 1996 to the present.",
+    more: [
+      "It is a mixture of gated subdivisions and custom houses on an acre or more. Peralta Road ends at one of the most used trailheads in the Superstition Mountains, and the new Peralta Regional Park is off the same road. US 60 is the only highway, and it carries everyone going to the Renaissance Festival on February and March weekends.",
+    ],
     homeTypes: ["Single-Family", "Custom", "Golf Villa", "Patio Home"],
-    vibe: "A Superstition Mountain foothill community with championship golf, custom homes, and access to the Apache Trail.",
-    nearbySchools: [
-      "Apache Junction High School",
-      "Gold Canyon Elementary",
-      "Peralta Trail Elementary",
-    ],
-    walkScore: 10,
-    highlights: [
-      "Superstition Mountain Golf and Country Club",
-      "Lost Dutchman State Park",
-      "Apache Trail scenic drive",
-      "Superstition Mountain panoramas",
-    ],
   },
   {
     slug: "mountainbrook-village",
-    name: "Mountainbrook Village",
+    name: "MountainBrook Village",
     citySlug: "gold-canyon",
-    countySlug: "maricopa",
+    countySlug: "pinal",
     zipCodes: ["85118"],
-    description:
-      "Mountainbrook Village is a master-planned community in Gold Canyon that offers an accessible entry point into the Superstition Mountain foothill lifestyle. The community features a recreation center with a pool, fitness room, and gathering space, plus walking paths and parks that take advantage of the desert scenery. Homes are mostly single-family construction with single-level floor plans popular with retirees and families alike. The Superstition Mountains dominate the eastern view from nearly every property, and the proximity to Lost Dutchman State Park makes weekend hiking a regular activity. The US-60 corridor provides access to Mesa and the broader Valley, while Gold Canyon's local shops and restaurants handle daily needs. The community atmosphere is quiet and welcoming, with a pace of life that reflects Gold Canyon's small-town character. Mountainbrook Village is the neighborhood for buyers who want mountain living at a reasonable price.",
-    medianHomePrice: 400000,
+    districts: [],
+    description: "MountainBrook Village is a community for residents 55 and older in Gold Canyon, with 1,659 homes that Shea Homes and UDC built between 1989 and 2001.",
+    more: [
+      "It has its own 18-hole golf course and a clubhouse with two pools, workshops and a ballroom. The cliffs of the Superstitions rise directly to the north. Everything for sale is a resale, so the age of the roof and the air conditioning matters more than the floor plan.",
+    ],
     homeTypes: ["Single-Family", "Patio Home"],
-    vibe: "An accessible Gold Canyon community with a recreation center, mountain views, and a quiet, small-town pace.",
-    nearbySchools: [
-      "Apache Junction High School",
-      "Gold Canyon Elementary",
-      "Cactus Canyon Junior High",
-    ],
-    walkScore: 12,
-    highlights: [
-      "Superstition Mountain views",
-      "Community recreation center",
-      "Lost Dutchman State Park nearby",
-      "Small-town atmosphere",
-    ],
   },
-
-  // ============================================================
-  // WICKENBURG (citySlug: "wickenburg", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "wickenburg-ranch",
     name: "Wickenburg Ranch",
     citySlug: "wickenburg",
     countySlug: "maricopa",
     zipCodes: ["85390"],
-    description:
-      "Wickenburg Ranch is a luxury master-planned community that brings resort-style amenities to the historic ranching town of Wickenburg, about an hour northwest of Phoenix. The community centers around the Big Wick Golf Course, a championship layout with mountain views and desert terrain, and the Clubhouse provides dining, fitness, pools, and social spaces. Homes are single-level designs with open floor plans, covered patios, and desert landscaping that blends with the surrounding High Sonoran terrain. The Hassayampa River runs nearby, and the Vulture Peak Trail offers one of the region's most rewarding hikes. Downtown Wickenburg's western heritage is alive in the Desert Caballeros Western Museum, the guest ranches, and the annual Gold Rush Days celebration. Wickenburg Ranch appeals to retirees and remote workers who want luxury living in a genuine Arizona ranching town with room to breathe.",
-    medianHomePrice: 420000,
+    districts: ["Wickenburg Unified School District"],
+    description: "Wickenburg Ranch is a golf community a few miles north of Wickenburg on US 93. It is part of the town but across the line in Yavapai County.",
+    more: [
+      "The golf course, Big Wick, was finished in 2008, sat closed through the recession and opened in 2015, when Shea Homes began selling houses as Trilogy at Wickenburg Ranch. Two thousand or so homes are planned, some in the section for residents 55 and older and some open to everyone. The clubhouse restaurant is open to the public.",
+    ],
     homeTypes: ["Single-Family", "Patio Home", "Villa"],
-    vibe: "A luxury golf community in the historic ranching town of Wickenburg with desert vistas and a genuine Western heritage.",
-    nearbySchools: [
-      "Wickenburg High School",
-      "Hassayampa Elementary",
-      "Vulture Peak Middle School",
-    ],
-    walkScore: 8,
-    highlights: [
-      "Big Wick Golf Course",
-      "Desert Caballeros Western Museum",
-      "Vulture Peak Trail",
-      "Hassayampa River access",
-    ],
   },
   {
     slug: "wickenburg-downtown",
-    name: "Wickenburg Downtown",
+    name: "Downtown Wickenburg",
     citySlug: "wickenburg",
     countySlug: "maricopa",
     zipCodes: ["85390"],
-    description:
-      "Downtown Wickenburg is one of Arizona's best-preserved Western towns, a place where the Jail Tree still stands on the main street and the Desert Caballeros Western Museum houses one of the finest collections of Western art in the country. Frontier Street is lined with boutiques, antique stores, galleries, and restaurants that cater to both locals and the tourists who discover this town an hour northwest of Phoenix. The historic dude ranches in the surrounding area continue to offer horseback riding and cowboy experiences. Housing near downtown includes older ranch homes, territorial-style houses, and ranchettes on larger lots. The Hassayampa River Preserve provides birding and nature trails. Annual events like Gold Rush Days and the Bluegrass Festival fill the town with energy. Wickenburg downtown is for buyers who want to live in a place that feels like the real Arizona rather than a Sun Belt development.",
-    medianHomePrice: 320000,
+    districts: [],
+    description: "Wickenburg is named for Henry Wickenburg, the prospector who found the Vulture Mine in 1863. The mine worked, on and off, until 1942.",
+    more: [
+      "Downtown is a few blocks around Frontier and Tegner streets, with the 1895 railroad depot now the visitor center and the Desert Caballeros Western Museum around the corner. Team ropers fill the town in winter, and it is normal to be behind a horse trailer in the drive-through. Older houses are on the streets above, and land for horses is on the edges in every direction.",
+    ],
     homeTypes: ["Single-Family", "Ranch", "Ranchette", "Historic"],
-    vibe: "A preserved Western town with galleries, dude ranches, and the authentic Arizona frontier spirit an hour from Phoenix.",
-    nearbySchools: [
-      "Wickenburg High School",
-      "Hassayampa Elementary",
-      "Festival Foothills Elementary",
-    ],
-    walkScore: 45,
-    highlights: [
-      "Desert Caballeros Western Museum",
-      "Historic Frontier Street",
-      "Hassayampa River Preserve",
-      "Gold Rush Days festival",
-    ],
   },
-
-  // ============================================================
-  // TOLLESON (citySlug: "tolleson", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "tolleson-center",
-    name: "Tolleson Center",
+    name: "Central Tolleson",
     citySlug: "tolleson",
     countySlug: "maricopa",
     zipCodes: ["85353"],
-    description:
-      "Tolleson is a small, tight-knit community in the heart of the West Valley that has been quietly growing while maintaining its strong sense of identity. The town was founded in 1912 as a farming community, and that agricultural heritage still shows in the flat, open landscape and the pride residents take in their schools and local institutions. Tolleson Union High School and the local elementary campuses serve as community anchors. The Van Buren corridor and 91st Avenue provide commercial services, and the I-10 freeway is close for commuting. Housing is predominantly single-family homes and newer subdivisions with prices that remain among the most affordable in the metro area. The Tolleson Community Center hosts events and recreation programs, and the city has invested in park improvements and streetscape upgrades. Tolleson rewards buyers who value community roots and honest pricing over polish.",
-    medianHomePrice: 310000,
+    districts: ["Tolleson Union High School District","Fowler Elementary School District"],
+    description: "Tolleson began as a 160-acre ranch at 91st Avenue and Van Buren Street, which its owners divided into lots in 1912.",
+    more: [
+      "The town still covers only about six square miles, and warehouses take up a good share of them, which gives it far more jobs than houses. The old center along Van Buren has been rebuilt with wider sidewalks and shade. Interstate 10 is half a mile north, and downtown Phoenix is about 15 minutes away outside rush hour.",
+    ],
     homeTypes: ["Single-Family", "Starter Home", "Ranch"],
-    vibe: "A small, proud West Valley community with agricultural roots, affordable homes, and a strong local identity.",
-    nearbySchools: [
-      "Tolleson Union High School",
-      "Tolleson Elementary",
-      "Arizona Desert Elementary",
-    ],
-    walkScore: 35,
-    highlights: [
-      "Affordable West Valley pricing",
-      "Community center and parks",
-      "I-10 freeway access",
-      "Agricultural heritage",
-    ],
   },
-
-  // ============================================================
-  // EL MIRAGE (citySlug: "el-mirage", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "el-mirage-center",
-    name: "El Mirage Center",
+    name: "Central El Mirage",
     citySlug: "el-mirage",
     countySlug: "maricopa",
     zipCodes: ["85335"],
-    description:
-      "El Mirage is a small West Valley city that offers some of the most affordable housing in the Phoenix metro area. Located between Glendale and Surprise along El Mirage Road, the city has a compact footprint with a mix of older ranch homes, newer subdivision builds, and manufactured housing that serves a diverse, working-class community. The El Mirage Community Center and adjacent park provide recreation and gathering spaces, and the city's annual events, including the holiday light parade, bring neighbors together. The Dysart Unified School District serves the area. Shopping along Bell Road and Grand Avenue is nearby, and the 303 freeway provides commuter access to the broader Valley. Luke Air Force Base, one of the region's largest employers, is adjacent. El Mirage is for practical buyers who want to own a home in the metro area without stretching their budget to the breaking point.",
-    medianHomePrice: 330000,
+    districts: [],
+    description: "El Mirage was settled by farm workers in the 1930s on the west bank of the Agua Fria River, and became a city in 1951.",
+    more: [
+      "The oldest streets are near Grand Avenue and El Mirage Road, with small houses from the farm years. Most of the rest was built in the early 2000s, when the population more than tripled in a decade. Luke Air Force Base is a few miles south, and its jets are part of daily life.",
+    ],
     homeTypes: ["Single-Family", "Ranch", "Manufactured", "Starter Home"],
-    vibe: "An affordable West Valley city near Luke Air Force Base with a diverse community and practical home prices.",
-    nearbySchools: [
-      "Dysart High School",
-      "El Mirage Elementary",
-      "Luke Elementary",
-    ],
-    walkScore: 30,
-    highlights: [
-      "Most affordable metro-area homes",
-      "Luke Air Force Base proximity",
-      "Community center and parks",
-      "303 freeway access",
-    ],
   },
-
-  // ============================================================
-  // YOUNGTOWN (citySlug: "youngtown", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "youngtown-center",
-    name: "Youngtown Center",
+    name: "Central Youngtown",
     citySlug: "youngtown",
     countySlug: "maricopa",
     zipCodes: ["85363"],
-    description:
-      "Youngtown holds the distinction of being the first age-restricted community ever built in the United States, predating even Sun City. Founded in 1954, this tiny West Valley town covers just over a square mile and maintains a quiet, unhurried character that longtime residents cherish. The homes are modest ranch-style properties from the 1950s and 1960s, many of which have been updated while retaining their original character. Youngtown's age restrictions have been relaxed over the years, and the community now welcomes all ages. The town park and community center serve as gathering places, and the proximity to Sun City and Sun City West provides access to additional recreation and shopping. Grand Avenue and 111th Avenue handle daily needs. Housing here is deeply affordable, making Youngtown a smart choice for first-time buyers, retirees, and investors. History and value intersect in this overlooked West Valley gem.",
-    medianHomePrice: 280000,
+    districts: [],
+    description: "Youngtown opened in 1954 as the first planned retirement community in the United States, six years ahead of Sun City next door.",
+    more: [
+      "Ben Schleifer started it on 320 acres of farmland and set out to build small, affordable houses. The town dropped its age limit in 1998, after a dispute over a teenager living with his grandparents. Maricopa Lake and the park around it are at the center, and the houses are mostly the original small block ranches.",
+    ],
     homeTypes: ["Single-Family", "Ranch", "Starter Home"],
-    vibe: "America's first age-restricted community, now open to all ages, with deeply affordable midcentury homes and quiet streets.",
-    nearbySchools: [
-      "Peoria Unified School District",
-      "Dysart Unified School District",
-    ],
-    walkScore: 35,
-    highlights: [
-      "First age-restricted community in the US",
-      "Deeply affordable housing",
-      "Sun City and Sun City West proximity",
-      "Quiet small-town character",
-    ],
   },
-
-  // ============================================================
-  // COOLIDGE (citySlug: "coolidge", countySlug: "pinal")
-  // ============================================================
   {
     slug: "coolidge-center",
-    name: "Coolidge Center",
+    name: "Central Coolidge",
     citySlug: "coolidge",
     countySlug: "pinal",
     zipCodes: ["85128"],
-    description:
-      "Coolidge is a small agricultural city in Pinal County that offers some of the most affordable housing in all of southern Arizona. Named after President Calvin Coolidge, who dedicated the nearby Coolidge Dam in 1930, the town has deep roots in cotton farming and irrigation that shaped the region's economy. Central Avenue serves as the main commercial corridor with local businesses, restaurants, and the Coolidge Historical Museum. The Casa Grande Ruins National Monument, preserving the 650-year-old Hohokam great house, is located just outside town. Housing is primarily single-family ranch homes and newer subdivision builds at prices that make homeownership accessible for almost any budget. The Coolidge Unified School District serves the area. The I-10 freeway is accessible via the Florence Highway, connecting to the Phoenix metro in about an hour. Coolidge is for buyers who value land, affordability, and a small-town lifestyle.",
-    medianHomePrice: 260000,
+    districts: ["Coolidge Unified School District"],
+    description: "Coolidge was founded in 1925 and is home to Casa Grande Ruins National Monument.",
+    more: [
+      "R. J. Jones laid out the original 80 acres when the Southern Pacific's main line was coming through, and named the town for the president. The old business street is Main, near Arizona Boulevard, and the earliest houses are on the blocks beside it. The ruins, a four-story earthen building from about 1350, are on the north side of town.",
+    ],
     homeTypes: ["Single-Family", "Ranch", "Manufactured", "Starter Home"],
-    vibe: "A small Pinal County farm town with deeply affordable housing, Hohokam ruins nearby, and authentic rural Arizona character.",
-    nearbySchools: [
-      "Coolidge High School",
-      "Coolidge Junior High",
-      "West Elementary",
-    ],
-    walkScore: 35,
-    highlights: [
-      "Casa Grande Ruins National Monument nearby",
-      "Most affordable housing in the region",
-      "Agricultural heritage",
-      "Coolidge Historical Museum",
-    ],
   },
-
-  // ============================================================
-  // VAIL (citySlug: "vail", countySlug: "pima")
-  // ============================================================
   {
     slug: "vail-center",
-    name: "Vail Center",
+    name: "Central Vail",
     citySlug: "vail",
     countySlug: "pima",
     zipCodes: ["85641"],
-    description:
-      "Vail is a fast-growing community southeast of Tucson that has become one of the most sought-after family destinations in Pima County, driven primarily by the Vail Unified School District's outstanding reputation. The Vail schools consistently rank among the top in Arizona, and families relocate specifically for the educational opportunities. The Colossal Cave Mountain Park provides nearby recreation, and the Rincon Mountains form a dramatic eastern backdrop. The community is primarily residential, with newer master-planned neighborhoods, ranch properties, and scattered custom homes. The I-10 corridor connects to Tucson in about 20 minutes, and local retail along the Houghton Road extension is growing to meet demand. The Cienega Creek Natural Preserve provides riparian habitat and walking trails unique to the area. Vail has the energy of a community still coming into its own, with excellent schools as the foundation.",
-    medianHomePrice: 380000,
+    districts: [],
+    description: "Vail began as a siding and water stop on the Southern Pacific Railroad, on land given by the brothers Edward and Walter Vail, who owned the Empire Ranch.",
+    more: [
+      "The shrine of Santa Rita in the Desert, built in 1935, and the old post office are most of what remains of the first town. Vail has no city government and no downtown to speak of, and its center is wherever the schools and shops are, chiefly along Colossal Cave Road and Mary Ann Cleveland Way. Trains pass through often, at street level.",
+    ],
     homeTypes: ["Single-Family", "Ranchette", "New Construction"],
-    vibe: "A fast-growing family community southeast of Tucson built around Arizona's top-rated Vail School District.",
-    nearbySchools: [
-      "Cienega High School",
-      "Vail Academy and High School",
-      "Esmond Station K-8",
-    ],
-    walkScore: 15,
-    highlights: [
-      "Top-rated Vail School District",
-      "Colossal Cave Mountain Park",
-      "Rincon Mountain views",
-      "Cienega Creek Natural Preserve",
-    ],
   },
-
-  // ============================================================
-  // CAREFREE (citySlug: "carefree", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "carefree-center",
-    name: "Carefree Center",
+    name: "Carefree Town Center",
     citySlug: "carefree",
     countySlug: "maricopa",
     zipCodes: ["85377"],
-    description:
-      "Carefree is one of the most unique small towns in Arizona, a planned community founded in the 1950s with street names like Nonchalant Avenue, Easy Street, and Reckless Road that reflect the laid-back desert lifestyle its founders envisioned. The town center features the iconic Carefree Sundial, one of the largest in the Western Hemisphere, and the surrounding plaza hosts galleries, boutiques, and seasonal events like the Carefree Fine Art and Wine Festival. The Boulders Resort, a luxury destination set among massive granite boulder formations, borders the town. Homes in Carefree are primarily custom desert estates on large lots, with architectural styles that respect the Sonoran landscape. The town enforces strict building codes that preserve dark skies and natural views. Cave Creek's Western town center is next door. Carefree is for buyers who want refined desert living in a place that takes its name seriously.",
-    medianHomePrice: 950000,
+    districts: [],
+    description: "Carefree was planned in the 1950s, and its first houses went up in 1958.",
+    more: [
+      "Tom Darlington and K. T. Palmer, who worked together in Scottsdale, laid it out and gave the streets names such as Ho Hum Road and Easy Street. The town center surrounds a desert garden with one of the largest sundials in the country. It has restaurants, galleries and a few condominiums, and the houses are out among the boulders on large lots.",
+    ],
     homeTypes: ["Custom", "Luxury Estate", "Single-Family"],
-    vibe: "A thoughtfully planned desert town with the iconic Sundial, Boulders Resort, and custom estates on boulder-studded lots.",
-    nearbySchools: [
-      "Cactus Shadows High School",
-      "Desert Sun Academy",
-      "Black Mountain Elementary",
-    ],
-    walkScore: 20,
-    highlights: [
-      "Carefree Sundial",
-      "Boulders Resort",
-      "Fine Art and Wine Festival",
-      "Dark sky preserve",
-    ],
   },
-
-  // ============================================================
-  // SOUTH TUCSON (citySlug: "south-tucson", countySlug: "pima")
-  // ============================================================
   {
     slug: "south-tucson-center",
-    name: "South Tucson Center",
+    name: "Central South Tucson",
     citySlug: "south-tucson",
     countySlug: "pima",
     zipCodes: ["85713"],
-    description:
-      "South Tucson is a one-square-mile city surrounded by Tucson that packs more culinary firepower per block than almost anywhere in the Southwest. The South 12th Avenue and South 6th Avenue corridors are lined with family-owned Mexican restaurants, taquerias, bakeries, and markets that have been serving the community for generations. Mi Nidito, famously visited by President Clinton, is the most well-known, but locals will tell you a dozen other spots are just as good. The community is predominantly Mexican-American, with a strong cultural identity reflected in the murals, the music, and the neighborhood gatherings. Housing is deeply affordable, with small single-family homes and older properties available at prices that are a fraction of the Tucson average. The area has real challenges, but it also has real soul. South Tucson is the cultural and culinary heart of southern Arizona for those who know where to look.",
-    medianHomePrice: 150000,
+    districts: [],
+    description: "South Tucson is a separate city of about one square mile, completely surrounded by Tucson.",
+    more: [
+      "It incorporated in 1936, was dissolved, and incorporated again before the decade was out, mostly to stay clear of Tucson's taxes and rules. South Fourth Avenue and South Sixth Avenue have the Mexican restaurants that people cross town for, and murals cover many of the walls between them. Most of the houses are small and were built before 1960.",
+    ],
     homeTypes: ["Single-Family", "Ranch", "Starter Home"],
-    vibe: "A one-square-mile culinary powerhouse with legendary Mexican restaurants, deep cultural roots, and the most affordable homes in the Tucson area.",
-    nearbySchools: [
-      "Pueblo Magnet High School",
-      "Mission View Elementary",
-      "Ochoa Community Magnet",
-    ],
-    walkScore: 60,
-    highlights: [
-      "Legendary Mexican food corridor",
-      "Mi Nidito restaurant",
-      "Most affordable Tucson homes",
-      "Strong Mexican-American cultural identity",
-    ],
   },
-
-  // ============================================================
-  // CATALINA (citySlug: "catalina", countySlug: "pima")
-  // ============================================================
   {
     slug: "saddlebrooke",
     name: "SaddleBrooke",
     citySlug: "catalina",
     countySlug: "pima",
     zipCodes: ["85739"],
-    description:
-      "SaddleBrooke is a premier active-adult community north of Tucson, nestled between the Santa Catalina Mountains and the Tortolita range in the unincorporated community of Catalina. The community offers two clubhouses, multiple golf courses, tennis and pickleball complexes, pools, fitness centers, and over 100 clubs that keep residents socially engaged. The MountainView course and the SaddleBrooke courses provide championship-caliber golf with mountain panoramas. Homes are single-level designs ranging from attached villas to spacious custom-feel residences, all with low-maintenance desert yards. The Catalina State Park is nearby for hiking and nature photography, and the Biosphere 2 science facility is just up the road. Oracle Road connects to Tucson in about 30 minutes. SaddleBrooke has earned a reputation as one of the top retirement communities in Arizona, and residents consistently cite the mountain views, the social scene, and the year-round sunshine as reasons they stay.",
-    medianHomePrice: 400000,
-    homeTypes: ["Single-Family", "Villa", "Patio Home"],
-    vibe: "A top-tier 55-plus community between two mountain ranges with championship golf, 100-plus clubs, and year-round sunshine.",
-    nearbySchools: ["Catalina Unified School District", "Oracle schools"],
-    walkScore: 10,
-    highlights: [
-      "Multiple golf courses",
-      "Two clubhouses",
-      "Catalina State Park proximity",
-      "Biosphere 2 nearby",
+    districts: ["Oracle Elementary School District"],
+    description: "SaddleBrooke is a retirement community north of Catalina, across the line in Pinal County, on land that was once part of Golder Ranch.",
+    more: [
+      "Robson Communities opened it in 1987. It has more than 5,000 homes in two parts, SaddleBrooke One and SaddleBrooke Two, each with its own association, golf and clubhouses, so the dues and rules depend on which side a house is on. At around 3,300 feet it is noticeably cooler than Tucson, and the north face of the Catalinas is the view from much of it.",
     ],
+    homeTypes: ["Single-Family", "Villa", "Patio Home"],
   },
-
-  // ============================================================
-  // CHANDLER - additional (citySlug: "chandler", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "sun-lakes",
     name: "Sun Lakes",
     citySlug: "chandler",
     countySlug: "maricopa",
     zipCodes: ["85248"],
-    description:
-      "Sun Lakes is south Chandler's established active-adult community, a collection of age-restricted neighborhoods that together form one of the Valley's most popular retirement destinations. The community includes multiple recreation centers, golf courses, pools, and club facilities spread across several distinct villages including Cottonwood, Palo Verde, Ironwood, and Oakwood. Each village has its own personality and amenity set, giving residents options that range from modest and social to upscale and golf-oriented. Homes are primarily single-level with desert landscaping and floor plans designed for comfortable one-story living. The community's location near the Chandler/Gilbert border provides easy access to shopping, dining, and medical services along the Alma School and Arizona Avenue corridors. The Gila River runs along the community's southern edge, and the nearby Rawhide Western Town adds a touch of Arizona fun. Sun Lakes is proven, popular, and perennially in demand.",
-    medianHomePrice: 400000,
-    homeTypes: ["Single-Family", "Patio Home", "Villa"],
-    vibe: "An established Chandler retirement community with multiple villages, golf courses, and recreation centers in the heart of the East Valley.",
-    nearbySchools: ["Chandler Unified School District", "Kyrene School District"],
-    walkScore: 20,
-    highlights: [
-      "Multiple recreation centers",
-      "Several golf courses",
-      "Village-style community design",
-      "Rawhide Western Town nearby",
+    districts: ["Chandler Unified School District"],
+    description: "Sun Lakes is an unincorporated retirement community south of Chandler, made up of five country club communities: Oakwood, IronWood, Palo Verde, Cottonwood and Sun Lakes 1.",
+    more: [
+      "Ed Robson and his partners bought 2,560 acres of farmland here in 1972, and houses were built until 2006. It was the first of the Robson retirement communities, and at least one resident of most homes must be 55 or older. Because it is outside any city, Maricopa County handles planning and the sheriff handles policing.",
     ],
+    homeTypes: ["Single-Family", "Patio Home", "Villa"],
   },
-
-  // ============================================================
-  // MESA - additional (citySlug: "mesa", countySlug: "maricopa")
-  // ============================================================
   {
     slug: "the-groves",
     name: "The Groves",
     citySlug: "mesa",
     countySlug: "maricopa",
-    zipCodes: ["85212"],
-    description:
-      "The Groves is a newer community in southeast Mesa that has earned a devoted following among families who want quality construction, community amenities, and the kind of neighborhood design that encourages connection. The community features a central park, walking paths, playgrounds, and a splash pad that serves as the summer gathering point. Homes are contemporary in design with open floor plans, covered patios, and energy-efficient features standard in modern Arizona construction. The Higley Unified School District serves the area with campuses that consistently rank among the best in the state. The 202 Santan Freeway provides commuter access to Chandler's tech corridor and the broader Valley, while the Eastmark commercial developments nearby add dining and shopping options. The agricultural heritage of southeast Mesa is still visible in the citrus groves and farm fields that border the community's edges, lending the area a character that pure subdivisions lack.",
-    medianHomePrice: 500000,
+    zipCodes: ["85213"],
+    districts: [],
+    description: "The Groves is in northeast Mesa, in the citrus belt north of Brown Road, where many streets are still lined with orange trees.",
+    more: [
+      "Growers planted this high ground because cold air drains away from it on winter nights. Houses have been built among the groves since the 1940s, often on an acre or more, and a number of owners still water their trees by flood irrigation. In March the smell of the blossoms carries for blocks, and produce stands along Val Vista Drive sell the fruit all winter.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "New Construction"],
-    vibe: "A newer southeast Mesa community with citrus-grove heritage, Higley schools, and family-centered park design.",
-    nearbySchools: [
-      "Higley High School",
-      "Higley Traditional Academy",
-      "Power Ranch Elementary",
-    ],
-    walkScore: 22,
-    highlights: [
-      "Central park and splash pad",
-      "Higley Unified School District",
-      "202 Santan Freeway access",
-      "Citrus grove heritage",
-    ],
   },
   {
     slug: "cadence-at-gateway",
@@ -3153,46 +1648,24 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     citySlug: "mesa",
     countySlug: "maricopa",
     zipCodes: ["85212"],
-    description:
-      "Cadence at Gateway is one of southeast Mesa's newest master-planned communities, positioned near the Phoenix-Mesa Gateway Airport and the burgeoning employment corridor along the Elliot Road and Power Road intersection. The community was designed for modern living with parks, trails, a community center, and gathering spaces that promote an active, social lifestyle. Homes feature contemporary architecture with smart-home technology, energy-efficient construction, and floor plans that maximize indoor-outdoor living. Multiple builders offer a range of sizes and price points, giving buyers flexibility. The Gateway employment corridor, anchored by the airport and surrounding business parks, is drawing new companies and jobs to the area. The 202 freeway connects to the broader Valley, and Eastmark's retail and entertainment options are nearby. Cadence represents the future of Mesa's southeast growth, combining location, value, and modern community design.",
-    medianHomePrice: 460000,
+    districts: ["Queen Creek Unified School District"],
+    description: "Cadence at Gateway is a 464-acre planned community in southeast Mesa, near Phoenix-Mesa Gateway Airport, that opened in October 2018.",
+    more: [
+      "Harvard Investments planned it for about 1,800 houses and 400 attached homes, and most of the houses were built by 2022. The community center, which residents call the Square, has pools, a gym and courts. The airport is growing, so stand outside for a while at different hours before settling on a street.",
+    ],
     homeTypes: ["Single-Family", "Townhome", "New Construction"],
-    vibe: "A modern Mesa community near the Gateway Airport corridor with smart-home technology and contemporary community design.",
-    nearbySchools: [
-      "Eastmark High School",
-      "Sequoia Pathway Academy",
-      "Gateway Pointe Elementary",
-    ],
-    walkScore: 18,
-    highlights: [
-      "Gateway Airport employment corridor",
-      "Smart-home technology",
-      "Community parks and trails",
-      "202 freeway access",
-    ],
   },
-
-  // ============================================================
-  // ELOY (citySlug: "eloy", countySlug: "pinal")
-  // ============================================================
   {
     slug: "robson-ranch",
-    name: "Robson Ranch",
+    name: "Robson Ranch Arizona",
     citySlug: "eloy",
     countySlug: "pinal",
     zipCodes: ["85131"],
-    description:
-      "Robson Ranch is an active-adult community in Eloy that offers a surprising amount of resort-style living in the agricultural heartland of Pinal County. The community centers around a championship golf course with mountain views toward Picacho Peak, and the clubhouse provides dining, fitness, pools, and a packed calendar of social events. The creative arts center, woodworking shop, and activity rooms support the interests of a resident community that stays impressively engaged. Homes are single-level with low-maintenance desert yards, open floor plans, and covered patios designed for entertaining. The community's location along the I-10 corridor between Phoenix and Tucson puts both metro areas within an hour's drive. Picacho Peak State Park is nearby for hiking, and the annual Civil War reenactment at the park draws visitors from across the state. Robson Ranch proves that quality retirement living does not require a big-city address.",
-    medianHomePrice: 320000,
-    homeTypes: ["Single-Family", "Patio Home", "Villa"],
-    vibe: "A resort-style 55-plus community in Pinal County with championship golf, Picacho Peak views, and a vibrant social scene.",
-    nearbySchools: ["Eloy Elementary School District", "Santa Cruz Valley Union High School"],
-    walkScore: 5,
-    highlights: [
-      "Championship golf course",
-      "Picacho Peak State Park nearby",
-      "Resort-style clubhouse",
-      "Between Phoenix and Tucson on I-10",
+    districts: ["Casa Grande Union High School District","Toltec Elementary School District"],
+    description: "Robson Ranch Arizona is a gated community in Eloy for residents 55 and older, begun by Robson Communities in 2005, with about 4,600 homes planned.",
+    more: [
+      "It has an 18-hole golf course, a clubhouse with a restaurant, pools and pickleball courts, and houses are still being built. Interstates 8 and 10 meet a few miles away, and Casa Grande, about 15 minutes northwest, has the nearest large stores and hospital.",
     ],
+    homeTypes: ["Single-Family", "Patio Home", "Villa"],
   },
 ];
