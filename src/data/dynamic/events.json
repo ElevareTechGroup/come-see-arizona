@@ -1,23 +1,6 @@
 {
-  "lastUpdated": "2026-12-26",
+  "lastUpdated": "2026-12-27",
   "events": [
-    {
-      "id": "evt-20261223-1",
-      "title": "Downtown Phoenix Farmers Market",
-      "startDate": "2026-12-26",
-      "endDate": null,
-      "time": "8:00 AM - 1:00 PM",
-      "venueName": "Downtown Phoenix Farmers Market, Arizona Center",
-      "venueCity": "Phoenix",
-      "venueAddress": "455 N 3rd St, Phoenix, AZ 85004",
-      "category": "Food and Drink",
-      "description": "The Downtown Phoenix Farmers Market sets up at Arizona Center with local growers, prepared food vendors and craft goods. The market runs every Saturday morning year round.",
-      "sourceUrl": "https://dtphx.org/do/downtown-phoenix-farmers-market",
-      "source": "manual",
-      "imageKeyword": "farmers market produce stalls",
-      "lat": null,
-      "lng": null
-    },
     {
       "id": "evt-20260911-6",
       "title": "Matt Rife: Stay Golden World Tour, Live in the Round",
@@ -32,23 +15,6 @@
       "sourceUrl": "https://mortgagematchupcenter.com/events/matt-rife/",
       "source": "manual",
       "imageKeyword": "stand up comedy arena show",
-      "lat": null,
-      "lng": null
-    },
-    {
-      "id": "evt-20261220-1",
-      "title": "Uptown Farmers Market",
-      "startDate": "2026-12-26",
-      "endDate": null,
-      "time": "8:00 AM - 1:00 PM (also Wed 9am-1pm, Fri 5-9pm)",
-      "venueName": "Uptown Farmers Market, North Phoenix Baptist Church",
-      "venueCity": "Phoenix",
-      "venueAddress": "5757 N Central Ave, Phoenix, AZ 85012",
-      "category": "Food and Drink",
-      "description": "Uptown Farmers Market gathers Arizona growers and food artisans at North Phoenix Baptist Church, with produce, handmade foods and crafted goods. The market runs year round on Wednesdays, Fridays and Saturdays.",
-      "sourceUrl": "https://uptownmarketaz.com/pages/about-us",
-      "source": "manual",
-      "imageKeyword": "farmers market produce stalls",
       "lat": null,
       "lng": null
     },
@@ -1868,6 +1834,23 @@
       "sourceUrl": "https://www.chandleraz.gov/index.php/events/chandler-jazz-festival-day-1",
       "source": "manual",
       "imageKeyword": "outdoor jazz festival live music",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "evt-20270131-korra-foxtucson",
+      "title": "The Legend of Korra in Concert",
+      "startDate": "2027-01-31",
+      "endDate": null,
+      "time": "7:00 PM",
+      "venueName": "Fox Tucson Theatre",
+      "venueCity": "Tucson",
+      "venueAddress": "17 W Congress St, Tucson, AZ 85701",
+      "category": "Music",
+      "description": "A live orchestra performs Jeremy Zuckerman score in sync with a roughly two hour screening of The Legend of Korra, marking 15 years since the animated series premiered. The show keeps the original dialogue and sound effects while the music plays live at the historic Fox Tucson Theatre.",
+      "sourceUrl": "https://foxtucson.com/event/korra/",
+      "source": "manual",
+      "imageKeyword": "orchestra concert movie screening theater",
       "lat": null,
       "lng": null
     }
