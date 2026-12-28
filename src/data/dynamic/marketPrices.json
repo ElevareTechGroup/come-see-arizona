@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-26",
+  "lastUpdated": "2026-12-28",
   "method": "Median sale price, all home types, latest three months, from the Redfin housing market page for each place (scripts/market-refresh.ts).",
   "sourceNames": [
     "redfin.com"
@@ -7,8 +7,8 @@
   "counties": {
     "maricopa": {
       "medianHomePrice": 473414,
-      "pricePerSqFt": 261,
-      "avgDaysOnMarket": 61,
+      "pricePerSqFt": null,
+      "avgDaysOnMarket": null,
       "yearOverYearChange": "-2.4%",
       "homesSold": 3452,
       "asOf": "2026-11",
@@ -60,8 +60,8 @@
   "cities": {
     "phoenix": {
       "medianHomePrice": 451173,
-      "pricePerSqFt": 276,
-      "avgDaysOnMarket": 60,
+      "pricePerSqFt": null,
+      "avgDaysOnMarket": null,
       "yearOverYearChange": "-1.3%",
       "homesSold": 3358,
       "asOf": "2026-11",
@@ -71,8 +71,8 @@
     },
     "scottsdale": {
       "medianHomePrice": 923930,
-      "pricePerSqFt": null,
-      "avgDaysOnMarket": 63,
+      "pricePerSqFt": 418,
+      "avgDaysOnMarket": null,
       "yearOverYearChange": "+6.2%",
       "homesSold": 1141,
       "asOf": "2026-11",
@@ -82,7 +82,7 @@
     },
     "mesa": {
       "medianHomePrice": 464663,
-      "pricePerSqFt": null,
+      "pricePerSqFt": 262,
       "avgDaysOnMarket": 56,
       "yearOverYearChange": "-0.6%",
       "homesSold": 1097,
@@ -93,8 +93,8 @@
     },
     "chandler": {
       "medianHomePrice": 509630,
-      "pricePerSqFt": 287,
-      "avgDaysOnMarket": 52,
+      "pricePerSqFt": null,
+      "avgDaysOnMarket": null,
       "yearOverYearChange": "-3.5%",
       "homesSold": 563,
       "asOf": "2026-11",
@@ -104,7 +104,7 @@
     },
     "gilbert": {
       "medianHomePrice": 579580,
-      "pricePerSqFt": 273,
+      "pricePerSqFt": null,
       "avgDaysOnMarket": 59,
       "yearOverYearChange": "+1.7%",
       "homesSold": 669,
@@ -115,7 +115,7 @@
     },
     "tempe": {
       "medianHomePrice": 459667,
-      "pricePerSqFt": 299,
+      "pricePerSqFt": 298,
       "avgDaysOnMarket": 53,
       "yearOverYearChange": "-4.2%",
       "homesSold": 266,
@@ -127,7 +127,7 @@
     "glendale": {
       "medianHomePrice": 419696,
       "pricePerSqFt": 224,
-      "avgDaysOnMarket": null,
+      "avgDaysOnMarket": 62,
       "yearOverYearChange": "-2.4%",
       "homesSold": 439,
       "asOf": "2026-11",
@@ -137,7 +137,7 @@
     },
     "peoria": {
       "medianHomePrice": 492643,
-      "pricePerSqFt": 249,
+      "pricePerSqFt": null,
       "avgDaysOnMarket": 59,
       "yearOverYearChange": "-6.2%",
       "homesSold": 534,
@@ -159,7 +159,7 @@
     },
     "goodyear": {
       "medianHomePrice": 469657,
-      "pricePerSqFt": null,
+      "pricePerSqFt": 226,
       "avgDaysOnMarket": null,
       "yearOverYearChange": "-1.1%",
       "homesSold": 406,
@@ -170,8 +170,8 @@
     },
     "avondale": {
       "medianHomePrice": 428493,
-      "pricePerSqFt": 227,
-      "avgDaysOnMarket": 66,
+      "pricePerSqFt": null,
+      "avgDaysOnMarket": null,
       "yearOverYearChange": "+1.2%",
       "homesSold": 211,
       "asOf": "2026-11",
@@ -181,8 +181,8 @@
     },
     "buckeye": {
       "medianHomePrice": 398711,
-      "pricePerSqFt": null,
-      "avgDaysOnMarket": 83,
+      "pricePerSqFt": 217,
+      "avgDaysOnMarket": null,
       "yearOverYearChange": "-1.6%",
       "homesSold": 629,
       "asOf": "2026-11",
@@ -224,19 +224,19 @@
       ]
     },
     "cave-creek": {
-      "medianHomePrice": 1299096,
-      "pricePerSqFt": null,
-      "avgDaysOnMarket": 110,
+      "medianHomePrice": 1086712,
+      "pricePerSqFt": 384,
+      "avgDaysOnMarket": null,
       "yearOverYearChange": null,
-      "homesSold": 26,
-      "asOf": "2026-10",
+      "homesSold": 20,
+      "asOf": "2026-11",
       "citations": [
         "https://www.redfin.com/city/2922/AZ/Cave-Creek/housing-market"
       ]
     },
     "carefree": {
       "medianHomePrice": 1026633,
-      "pricePerSqFt": 350,
+      "pricePerSqFt": null,
       "avgDaysOnMarket": 140,
       "yearOverYearChange": null,
       "homesSold": 27,
@@ -269,7 +269,7 @@
     },
     "tolleson": {
       "medianHomePrice": 368744,
-      "pricePerSqFt": null,
+      "pricePerSqFt": 259,
       "avgDaysOnMarket": 29,
       "yearOverYearChange": null,
       "homesSold": 8,
@@ -280,7 +280,7 @@
     },
     "el-mirage": {
       "medianHomePrice": 344836,
-      "pricePerSqFt": null,
+      "pricePerSqFt": 255,
       "avgDaysOnMarket": 49,
       "yearOverYearChange": "-1.5%",
       "homesSold": 60,
@@ -290,9 +290,9 @@
       ]
     },
     "youngtown": {
-      "medianHomePrice": 327000,
+      "medianHomePrice": 327272,
       "pricePerSqFt": null,
-      "avgDaysOnMarket": null,
+      "avgDaysOnMarket": 56,
       "yearOverYearChange": null,
       "homesSold": 14,
       "asOf": "2026-10",
@@ -302,8 +302,8 @@
     },
     "sun-city": {
       "medianHomePrice": 263309,
-      "pricePerSqFt": null,
-      "avgDaysOnMarket": 65,
+      "pricePerSqFt": 179,
+      "avgDaysOnMarket": null,
       "yearOverYearChange": "-0.64%",
       "homesSold": 278,
       "asOf": "2026-11",
@@ -313,7 +313,7 @@
     },
     "sun-city-west": {
       "medianHomePrice": 366734,
-      "pricePerSqFt": null,
+      "pricePerSqFt": 219,
       "avgDaysOnMarket": null,
       "yearOverYearChange": "+3.3%",
       "homesSold": 190,
@@ -325,7 +325,7 @@
     "wickenburg": {
       "medianHomePrice": 386687,
       "pricePerSqFt": 253,
-      "avgDaysOnMarket": 145,
+      "avgDaysOnMarket": null,
       "yearOverYearChange": "+3.1%",
       "homesSold": 48,
       "asOf": "2026-09",
@@ -335,7 +335,7 @@
     },
     "apache-junction": {
       "medianHomePrice": 409705,
-      "pricePerSqFt": null,
+      "pricePerSqFt": 244,
       "avgDaysOnMarket": 55,
       "yearOverYearChange": "-2.5%",
       "homesSold": 199,
@@ -347,7 +347,7 @@
     "gold-canyon": {
       "medianHomePrice": 469526,
       "pricePerSqFt": null,
-      "avgDaysOnMarket": null,
+      "avgDaysOnMarket": 106,
       "yearOverYearChange": "-1.2%",
       "homesSold": 77,
       "asOf": "2026-09",
@@ -358,7 +358,7 @@
     "san-tan-valley": {
       "medianHomePrice": 414699,
       "pricePerSqFt": null,
-      "avgDaysOnMarket": 81,
+      "avgDaysOnMarket": null,
       "yearOverYearChange": "-0.79%",
       "homesSold": 547,
       "asOf": "2026-11",
@@ -368,8 +368,8 @@
     },
     "florence": {
       "medianHomePrice": 324764,
-      "pricePerSqFt": 177,
-      "avgDaysOnMarket": 88,
+      "pricePerSqFt": null,
+      "avgDaysOnMarket": null,
       "yearOverYearChange": "-7.7%",
       "homesSold": 93,
       "asOf": "2026-11",
@@ -389,9 +389,9 @@
       ]
     },
     "casa-grande": {
-      "medianHomePrice": 318769,
-      "pricePerSqFt": 177,
-      "avgDaysOnMarket": 70,
+      "medianHomePrice": 319000,
+      "pricePerSqFt": null,
+      "avgDaysOnMarket": null,
       "yearOverYearChange": "-1.9%",
       "homesSold": 165,
       "asOf": "2026-11",
@@ -401,8 +401,8 @@
     },
     "coolidge": {
       "medianHomePrice": 278362,
-      "pricePerSqFt": 162,
-      "avgDaysOnMarket": 65,
+      "pricePerSqFt": null,
+      "avgDaysOnMarket": null,
       "yearOverYearChange": "-4%",
       "homesSold": 87,
       "asOf": "2026-09",
@@ -412,8 +412,8 @@
     },
     "eloy": {
       "medianHomePrice": 383717,
-      "pricePerSqFt": null,
-      "avgDaysOnMarket": 82,
+      "pricePerSqFt": 205,
+      "avgDaysOnMarket": null,
       "yearOverYearChange": null,
       "homesSold": 51,
       "asOf": "2026-09",
@@ -434,8 +434,8 @@
     },
     "tucson": {
       "medianHomePrice": 304779,
-      "pricePerSqFt": 205,
-      "avgDaysOnMarket": 64,
+      "pricePerSqFt": null,
+      "avgDaysOnMarket": null,
       "yearOverYearChange": "-4.8%",
       "homesSold": 935,
       "asOf": "2026-11",
@@ -457,7 +457,7 @@
     "marana": {
       "medianHomePrice": 434685,
       "pricePerSqFt": 227,
-      "avgDaysOnMarket": null,
+      "avgDaysOnMarket": 74,
       "yearOverYearChange": "+6%",
       "homesSold": 296,
       "asOf": "2026-11",
@@ -467,7 +467,7 @@
     },
     "sahuarita": {
       "medianHomePrice": 349746,
-      "pricePerSqFt": null,
+      "pricePerSqFt": 176,
       "avgDaysOnMarket": null,
       "yearOverYearChange": "+3.9%",
       "homesSold": 181,
@@ -478,10 +478,10 @@
     },
     "green-valley": {
       "medianHomePrice": 259812,
-      "pricePerSqFt": null,
-      "avgDaysOnMarket": 61,
+      "pricePerSqFt": 192,
+      "avgDaysOnMarket": null,
       "yearOverYearChange": "-9.24%",
-      "homesSold": 187,
+      "homesSold": null,
       "asOf": "2026-11",
       "citations": [
         "https://www.redfin.com/city/23055/AZ/Green-Valley/housing-market"
@@ -491,8 +491,8 @@
       "medianHomePrice": 212149,
       "pricePerSqFt": 155,
       "avgDaysOnMarket": 106,
-      "yearOverYearChange": null,
-      "homesSold": 4,
+      "yearOverYearChange": "-13.8%",
+      "homesSold": null,
       "asOf": "2026-09",
       "citations": [
         "https://www.redfin.com/city/17625/AZ/South-Tucson/housing-market"
