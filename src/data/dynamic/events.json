@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30",
+  "lastUpdated": "2026-12-31",
   "events": [
     {
       "id": "evt-20261230-1",
@@ -66,57 +66,6 @@
       "sourceUrl": "https://runsignup.com/Race/AZ/Flagstaff/FreakinFreezinKFlagstaff",
       "source": "manual",
       "imageKeyword": "winter trail race snow runners",
-      "lat": null,
-      "lng": null
-    },
-    {
-      "id": "evt-20260812-7",
-      "title": "Decadence Arizona: Sands of Eternity",
-      "startDate": "2026-12-30",
-      "endDate": "2026-12-31",
-      "time": "Doors 6:00 PM, curfew 3:00 AM",
-      "venueName": "Phoenix Raceway",
-      "venueCity": "Avondale",
-      "venueAddress": "7602 Jimmie Johnson Dr, Avondale, AZ 85323",
-      "category": "Festival",
-      "description": "The Southwest largest New Year electronic dance music festival returns to Phoenix Raceway for two nights, presented by Relentless Beats. The 2026 Sands of Eternity edition features headliners including Chris Lake, Slander and KETTAMA across multiple stages, and is 18 and up.",
-      "sourceUrl": "https://decadencearizona.com/",
-      "source": "manual",
-      "imageKeyword": "electronic dance music festival night stage",
-      "lat": null,
-      "lng": null
-    },
-    {
-      "id": "evt-20261106-4",
-      "title": "Phoenix Suns vs. Philadelphia 76ers",
-      "startDate": "2026-12-30",
-      "endDate": null,
-      "time": "7:00 PM",
-      "venueName": "Mortgage Matchup Center",
-      "venueCity": "Phoenix",
-      "venueAddress": "201 E Jefferson St, Phoenix, AZ 85004",
-      "category": "Sports",
-      "description": "The Phoenix Suns host the Philadelphia 76ers at Mortgage Matchup Center. Tip-off is scheduled for 7:00 PM.",
-      "sourceUrl": "https://www.nba.com/suns/schedule",
-      "source": "manual",
-      "imageKeyword": "NBA basketball arena game",
-      "lat": null,
-      "lng": null
-    },
-    {
-      "id": "vrbo-fiesta-bowl-college-football-playoff-quarterfinal-2026-12-30",
-      "title": "Vrbo Fiesta Bowl - College Football Playoff Quarterfinal",
-      "startDate": "2026-12-30",
-      "endDate": null,
-      "time": "5:30 PM MST",
-      "venueName": "State Farm Stadium",
-      "venueCity": "Glendale",
-      "venueAddress": "1 Cardinals Dr, Glendale, AZ 85305",
-      "category": "Sports",
-      "description": "The Vrbo Fiesta Bowl hosts a College Football Playoff quarterfinal at State Farm Stadium on December 30, 2026, the only CFP game played that day, giving Arizona an exclusive national spotlight.",
-      "sourceUrl": "https://www.fiestabowl.org/",
-      "source": "manual",
-      "imageKeyword": "football stadium",
       "lat": null,
       "lng": null
     },
@@ -1972,6 +1921,21 @@
       "imageKeyword": "small town parade community celebration",
       "lat": null,
       "lng": null
+    },
+    {
+      "id": "evt-20261231-1",
+      "title": "Into the Canyon: Jim Waid's American West",
+      "startDate": "2027-02-17",
+      "endDate": "2027-06-13",
+      "time": null,
+      "venueName": "Phoenix Art Museum",
+      "venueCity": "Phoenix",
+      "venueAddress": "1625 North Central Ave., Phoenix, AZ 85004",
+      "category": "Arts",
+      "description": "Phoenix Art Museum presents the first major survey of Tucson based painter Jim Waid, tracing nearly five decades of abstract work inspired by the Arizona desert. The exhibition runs in the Second Floor Katz Wing through June 13, 2027.",
+      "sourceUrl": "https://phxart.org/?p=36081",
+      "source": "manual",
+      "imageKeyword": "art museum exhibition"
     }
   ]
 }
